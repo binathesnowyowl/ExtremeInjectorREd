@@ -1,0 +1,103 @@
+using System;
+using System.ComponentModel;
+using System.Windows.Forms;
+
+internal sealed class Form2 : Form
+{
+	private IContainer icontainer_0;
+
+	internal GroupBox groupBox_0;
+
+	internal CheckBox checkBox_0;
+
+	internal CheckBox checkBox_1;
+
+	internal GroupBox groupBox_1;
+
+	internal CheckBox checkBox_2;
+
+	internal CheckBox checkBox_3;
+
+	public Form2()
+	{
+		Class171.smethod_228(this);
+		smethod_0(checkBox_2, Class12.class12_0.class14_0.class13_0.bool_0);
+		smethod_0(checkBox_1, Class12.class12_0.class14_0.class13_0.bool_1);
+		smethod_0(checkBox_0, Class12.class12_0.class14_0.class13_0.bool_2);
+		smethod_0(checkBox_3, Class12.class12_0.class14_0.class13_0.bool_3);
+	}
+
+	internal void method_0(object sender, EventArgs e)
+	{
+		if (smethod_1((Control)this))
+		{
+			Class12.class12_0.class14_0.class13_0.bool_0 = smethod_2(checkBox_2);
+		}
+	}
+
+	internal void method_1(object sender, EventArgs e)
+	{
+		if (smethod_1((Control)this))
+		{
+			Class12.class12_0.class14_0.class13_0.bool_1 = smethod_2(checkBox_1);
+		}
+	}
+
+	internal void method_2(object sender, EventArgs e)
+	{
+		if (smethod_1((Control)this))
+		{
+			if (smethod_2(checkBox_0) && smethod_3(Class178.smethod_0(1371), Class178.smethod_0(599), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.No)
+			{
+				smethod_0(checkBox_0, bool_0: false);
+			}
+			Class12.class12_0.class14_0.class13_0.bool_2 = smethod_2(checkBox_0);
+		}
+	}
+
+	internal void method_3(object sender, EventArgs e)
+	{
+		if (smethod_1((Control)this))
+		{
+			if (smethod_2(checkBox_3) && smethod_3(Class178.smethod_0(1541), Class178.smethod_0(599), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.No)
+			{
+				smethod_0(checkBox_3, bool_0: false);
+			}
+			Class12.class12_0.class14_0.class13_0.bool_3 = smethod_2(checkBox_3);
+		}
+	}
+
+	protected override void Dispose(bool disposing)
+	{
+		if (disposing && icontainer_0 != null)
+		{
+			smethod_4((IDisposable)icontainer_0);
+		}
+		Dispose(disposing);
+	}
+
+	static void smethod_0(CheckBox checkBox_4, bool bool_0)
+	{
+		checkBox_4.Checked = bool_0;
+	}
+
+	static bool smethod_1(Control control_0)
+	{
+		return control_0.Visible;
+	}
+
+	static bool smethod_2(CheckBox checkBox_4)
+	{
+		return checkBox_4.Checked;
+	}
+
+	static DialogResult smethod_3(string string_0, string string_1, MessageBoxButtons messageBoxButtons_0, MessageBoxIcon messageBoxIcon_0)
+	{
+		return MessageBox.Show(string_0, string_1, messageBoxButtons_0, messageBoxIcon_0);
+	}
+
+	static void smethod_4(IDisposable idisposable_0)
+	{
+		idisposable_0.Dispose();
+	}
+}

@@ -1,0 +1,39 @@
+using System;
+using System.Diagnostics;
+using System.Reflection;
+using System.Windows.Forms;
+
+internal static class Class18
+{
+	internal static bool bool_0;
+
+	[STAThread]
+	private static void Main(string[] args)
+	{
+		Class171.smethod_354();
+		if (!Class171.smethod_267() && Class171.smethod_69())
+		{
+			ProcessStartInfo startInfo = new ProcessStartInfo(Assembly.GetExecutingAssembly().Location)
+			{
+				Verb = Class178.smethod_0(119),
+				UseShellExecute = true
+			};
+			try
+			{
+				Process.Start(startInfo);
+				Environment.Exit(0);
+			}
+			catch (Exception)
+			{
+			}
+		}
+		Application.EnableVisualStyles();
+		Application.SetCompatibleTextRenderingDefault(defaultValue: false);
+		GForm0 mainForm = new GForm0();
+		if (args.Length == 1)
+		{
+			Class171.smethod_349(args);
+		}
+		Application.Run(mainForm);
+	}
+}

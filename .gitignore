@@ -1,0 +1,21 @@
+# Decompiled intermediate dumps (kept locally for reference, not in repo)
+decompiled/
+
+# Tools we built locally (only src/ goes into the repo)
+tools/
+
+# Visual Studio / Rider / VSCode
+.vs/
+.idea/
+.vscode/
+
+# Build output
+src/**/bin/
+src/**/obj/
+[Bb]in/
+[Oo]bj/
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store

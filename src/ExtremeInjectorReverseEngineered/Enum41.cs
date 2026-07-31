@@ -1,0 +1,41 @@
+using System;
+
+[Flags]
+internal enum Enum41 : uint
+{
+	flag_0 = 8u,
+	flag_1 = 0x20u,
+	flag_2 = 0x40u,
+	flag_3 = 0x80u,
+	flag_4 = 0x100u,
+	flag_5 = 0x200u,
+	flag_6 = 0x800u,
+	flag_7 = 0x1000u,
+	flag_8 = 0x4000u,
+	flag_9 = 0x8000u,
+	flag_10 = 0x20000u,
+	flag_11 = 0x40000u,
+	flag_12 = 0x80000u,
+	flag_13 = 0x100000u,
+	flag_14 = 0x200000u,
+	flag_15 = 0x300000u,
+	flag_16 = 0x400000u,
+	flag_17 = 0x500000u,
+	flag_18 = 0x600000u,
+	flag_19 = 0x700000u,
+	flag_20 = 0x800000u,
+	flag_21 = 0x900000u,
+	flag_22 = 0xA00000u,
+	flag_23 = 0xB00000u,
+	flag_24 = 0xC00000u,
+	flag_25 = 0xD00000u,
+	flag_26 = 0xE00000u,
+	flag_27 = 0x1000000u,
+	flag_28 = 0x2000000u,
+	flag_29 = 0x4000000u,
+	flag_30 = 0x8000000u,
+	flag_31 = 0x10000000u,
+	flag_32 = 0x20000000u,
+	flag_33 = 0x40000000u,
+	flag_34 = 0x80000000u
+}
