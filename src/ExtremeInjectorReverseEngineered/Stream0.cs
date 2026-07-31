@@ -94,11 +94,11 @@ internal sealed class Stream0 : Stream, Interface0
 	{
 		if (intptr_2 == IntPtr.Zero)
 		{
-			throw smethod_0(Class178.smethod_0(8595), Class178.smethod_0(8692));
+			throw smethod_0("hProcess cannot be IntPtr.Zero. Ensure the process or handle is valid.", "hProcess");
 		}
 		if (long_2 < -1L)
 		{
-			throw smethod_0(Class178.smethod_0(8705), Class178.smethod_0(8746));
+			throw smethod_0("length cannot be less than -1.", "length");
 		}
 		enum15_0 = enum15_1;
 		long_0 = ((long_2 == -1L) ? Class171.smethod_400(this, intptr_3) : long_2);
@@ -134,18 +134,18 @@ internal sealed class Stream0 : Stream, Interface0
 				long_1 = offset;
 				break;
 			}
-			throw smethod_1(Class178.smethod_0(8755));
+			throw smethod_1("An attempt was made to move the position before the beginning of the stream.");
 		case SeekOrigin.Current:
 			if (long_1 + offset >= 0L)
 			{
 				long_1 += offset;
 				break;
 			}
-			throw smethod_1(Class178.smethod_0(8755));
+			throw smethod_1("An attempt was made to move the position before the beginning of the stream.");
 		case SeekOrigin.End:
 			if (long_0 + offset < 0L)
 			{
-				throw smethod_1(Class178.smethod_0(8755));
+				throw smethod_1("An attempt was made to move the position before the beginning of the stream.");
 			}
 			long_1 = long_0 + offset;
 			break;
@@ -163,15 +163,15 @@ internal sealed class Stream0 : Stream, Interface0
 	{
 		if (buffer == null)
 		{
-			throw smethod_2(Class178.smethod_0(8860));
+			throw smethod_2("buffer");
 		}
 		if (offset < 0)
 		{
-			throw smethod_3(Class178.smethod_0(8869));
+			throw smethod_3("offset");
 		}
 		if (count < 0)
 		{
-			throw smethod_3(Class178.smethod_0(8878));
+			throw smethod_3("count");
 		}
 		if (buffer.Length - offset >= count)
 		{
@@ -199,22 +199,22 @@ internal sealed class Stream0 : Stream, Interface0
 				long_1 += num2;
 				return num2;
 			}
-			throw smethod_6(Class178.smethod_0(8960));
+			throw smethod_6("Read is currently not supported.");
 		}
-		throw smethod_4(Class178.smethod_0(8887));
+		throw smethod_4("Offset and length are out of the bounds of the array.");
 	}
 
 	public override unsafe void Write(byte[] buffer, int offset, int count)
 	{
 		if (buffer == null)
 		{
-			throw smethod_2(Class178.smethod_0(8860));
+			throw smethod_2("buffer");
 		}
 		if (offset >= 0)
 		{
 			if (count < 0)
 			{
-				throw smethod_3(Class178.smethod_0(8878));
+				throw smethod_3("count");
 			}
 			if (buffer.Length - offset >= count)
 			{
@@ -238,11 +238,11 @@ internal sealed class Stream0 : Stream, Interface0
 					}
 					return;
 				}
-				throw smethod_6(Class178.smethod_0(9005));
+				throw smethod_6("Write is currently not supported.");
 			}
-			throw smethod_4(Class178.smethod_0(8887));
+			throw smethod_4("Offset and length are out of the bounds of the array.");
 		}
-		throw smethod_3(Class178.smethod_0(8869));
+		throw smethod_3("offset");
 	}
 
 	public bool imethod_0(long long_2)

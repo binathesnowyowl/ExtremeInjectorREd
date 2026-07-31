@@ -78,7 +78,7 @@ internal sealed class Form5 : Form
 		{
 			smethod_6((IDisposable)icontainer_0);
 		}
-		Dispose(disposing);
+		base.Dispose(disposing);
 	}
 
 	static void smethod_0(Form form_0, DialogResult dialogResult_0)

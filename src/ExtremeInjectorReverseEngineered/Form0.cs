@@ -76,7 +76,7 @@ internal sealed class Form0 : Form
 
 	internal void method_4(object sender, EventArgs e)
 	{
-		smethod_1(smethod_0(comboBox_0), (object)Class178.smethod_0(394));
+		smethod_1(smethod_0(comboBox_0), (object)"");
 		int int_ = 0;
 		if (method_2().method_14() != null)
 		{
@@ -93,9 +93,9 @@ internal sealed class Form0 : Form
 			}
 		}
 		smethod_4((ListControl)comboBox_0, int_);
-		smethod_1(smethod_0(comboBox_1), (object)Class178.smethod_0(395));
-		smethod_1(smethod_0(comboBox_1), (object)Class178.smethod_0(408));
-		smethod_1(smethod_0(comboBox_1), (object)Class178.smethod_0(417));
+		smethod_1(smethod_0(comboBox_1), (object)"StdCall");
+		smethod_1(smethod_0(comboBox_1), (object)"Cdecl");
+		smethod_1(smethod_0(comboBox_1), (object)"FastCall");
 		if (method_0().callingConvention_0 != 0)
 		{
 			if (method_0().callingConvention_0 == CallingConvention.StdCall)
@@ -115,13 +115,13 @@ internal sealed class Form0 : Form
 		{
 			smethod_4((ListControl)comboBox_1, 0);
 		}
-		smethod_1(smethod_0(comboBox_2), (object)Class178.smethod_0(430));
-		smethod_1(smethod_0(comboBox_2), (object)Class178.smethod_0(439));
-		smethod_1(smethod_0(comboBox_2), (object)Class178.smethod_0(452));
-		smethod_1(smethod_0(comboBox_2), (object)Class178.smethod_0(461));
-		smethod_1(smethod_0(comboBox_2), (object)Class178.smethod_0(470));
-		smethod_1(smethod_0(comboBox_2), (object)Class178.smethod_0(479));
-		smethod_1(smethod_0(comboBox_2), (object)Class178.smethod_0(488));
+		smethod_1(smethod_0(comboBox_2), (object)"LPCSTR");
+		smethod_1(smethod_0(comboBox_2), (object)"LPCWSTR");
+		smethod_1(smethod_0(comboBox_2), (object)"BYTE");
+		smethod_1(smethod_0(comboBox_2), (object)"WORD");
+		smethod_1(smethod_0(comboBox_2), (object)"DWORD");
+		smethod_1(smethod_0(comboBox_2), (object)"QWORD");
+		smethod_1(smethod_0(comboBox_2), (object)"FLOAT");
 		if (method_0().list_0 == null)
 		{
 			return;
@@ -230,7 +230,7 @@ internal sealed class Form0 : Form
 		{
 			smethod_17((IDisposable)icontainer_0);
 		}
-		Dispose(disposing);
+		base.Dispose(disposing);
 	}
 
 	static ComboBox.ObjectCollection smethod_0(ComboBox comboBox_3)

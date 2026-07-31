@@ -102,7 +102,7 @@ public sealed class GForm0 : Form
 			{
 				class24_0 = this
 			};
-			Class171.smethod_208(gform0_0, Class12.class12_0.class14_0.int_1, Class178.smethod_0(3411));
+			Class171.smethod_208(gform0_0, Class12.class12_0.class14_0.int_1, "Waiting {0} seconds before injection...");
 			closure8_0.bool_0 = false;
 			Class21[] array = class21_0;
 			IntPtr intptr_ = default(IntPtr);
@@ -117,10 +117,7 @@ public sealed class GForm0 : Form
 					continue;
 				}
 				closure8_1.string_0 = smethod_1(Class171.smethod_238(@class));
-				smethod_2((Control)gform0_0, (Delegate)(Action)delegate
-				{
-					Class25.smethod_1((Control)closure8_1.class26_0.class24_0.gform0_0.label_1, Class25.smethod_0(Class178.smethod_0(3602), closure8_1.string_0, Class178.smethod_0(1864)));
-				});
+				smethod_2((Control)gform0_0, new Action(closure8_1.method_0));
 				GForm0 gForm = gform0_0;
 				string string_ = Class171.smethod_238(@class);
 				Enum3 @enum = enum3_0;
@@ -130,27 +127,20 @@ public sealed class GForm0 : Form
 				}
 				if (closure8_1.class26_0.bool_0 && !smethod_3(@class.method_0().string_1))
 				{
-					smethod_2((Control)gform0_0, (Delegate)(Action)delegate
-					{
-						Class25.smethod_1((Control)closure8_1.class26_0.class24_0.gform0_0.label_1, Class25.smethod_0(Class178.smethod_0(3619), closure8_1.string_0, Class178.smethod_0(3656)));
-					});
+					smethod_2((Control)gform0_0, new Action(closure8_1.method_1));
 					try
 					{
 						closure8_1.class26_0.bool_0 = Class171.smethod_37(@class, intptr_, gform0_0);
 					}
 					catch (Exception exception_)
 					{
-						Class171.smethod_157(gform0_0, Class178.smethod_0(3464), exception_);
+						Class171.smethod_157(gform0_0, "An error occurred while running the export routine.", exception_);
 						closure8_1.class26_0.bool_0 = false;
 					}
 				}
-				Class171.smethod_208(gform0_0, Class12.class12_0.class14_0.int_2, Class178.smethod_0(3533));
+				Class171.smethod_208(gform0_0, Class12.class12_0.class14_0.int_2, "Waiting {0} seconds before injecting the next DLL..");
 			}
-			smethod_2((Control)gform0_0, (Delegate)(Action)delegate
-			{
-				GForm0 gForm2 = closure8_0.class24_0.gform0_0;
-				Class171.smethod_345(closure8_0.bool_0, gForm2);
-			});
+			smethod_2((Control)gform0_0, new Action(closure8_0.method_0));
 		}
 
 		static bool smethod_0(string string_0)
@@ -183,12 +173,12 @@ public sealed class GForm0 : Form
 
 		internal void method_0()
 		{
-			smethod_1((Control)class26_0.class24_0.gform0_0.label_1, smethod_0(Class178.smethod_0(3602), string_0, Class178.smethod_0(1864)));
+			smethod_1((Control)class26_0.class24_0.gform0_0.label_1, smethod_0("Injecting ", string_0, "..."));
 		}
 
 		internal void method_1()
 		{
-			smethod_1((Control)class26_0.class24_0.gform0_0.label_1, smethod_0(Class178.smethod_0(3619), string_0, Class178.smethod_0(3656)));
+			smethod_1((Control)class26_0.class24_0.gform0_0.label_1, smethod_0("Running export routine... (", string_0, ")"));
 		}
 
 		static string smethod_0(string string_1, string string_2, string string_3)
@@ -262,14 +252,14 @@ public sealed class GForm0 : Form
 		{
 			smethod_2((IWin32Window)class30_0.gform0_0, smethod_1(new string[9]
 			{
-				Class178.smethod_0(3661),
-				string_0, smethod_0(3738),
+				"Platform mismatch detected. You are trying to inject a ",
+				string_0, " DLL (",
 				smethod_0(class30_0.string_0),
-				Class178.smethod_0(3747),
-				string_1, smethod_0(3760),
+				") into a ",
+				string_1, " process (",
 				class30_0.gform0_0.gclass2_0.method_2(),
-				Class178.smethod_0(3777)
-			}), Class178.smethod_0(599), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+				") which is not supported."
+			}), "Extreme Injector v3", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 		}
 
 		static string smethod_0(string string_2)
@@ -307,7 +297,7 @@ public sealed class GForm0 : Form
 
 		internal void method_0()
 		{
-			smethod_0((IWin32Window)gform0_0, Class171.smethod_340(string_0, exception_0, bool_0: true), Class178.smethod_0(599), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+			smethod_0((IWin32Window)gform0_0, Class171.smethod_340(string_0, exception_0, bool_0: true), "Extreme Injector v3", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 		}
 
 		static DialogResult smethod_0(IWin32Window iwin32Window_0, string string_1, string string_2, MessageBoxButtons messageBoxButtons_0, MessageBoxIcon messageBoxIcon_0)
@@ -494,7 +484,7 @@ public sealed class GForm0 : Form
 		OpenFileDialog openFileDialog = smethod_14();
 		try
 		{
-			smethod_15((FileDialog)openFileDialog, Class178.smethod_0(497));
+			smethod_15((FileDialog)openFileDialog, "DLL Files|*.dll");
 			if (smethod_16((CommonDialog)openFileDialog) == DialogResult.OK)
 			{
 				Class171.smethod_344(bool_0: true, (Class16)null, bool_1: true, this, smethod_17((FileDialog)openFileDialog));
@@ -571,16 +561,16 @@ public sealed class GForm0 : Form
 		{
 			if (!Class12.class12_0.class14_0.bool_0)
 			{
-				smethod_31(Class178.smethod_0(859), Class178.smethod_0(599), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+				smethod_31("You have not selected or entered a process that is currently running.", "Extreme Injector v3", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 			}
 			else
 			{
-				smethod_31(smethod_32(Class178.smethod_0(628), smethod_29((Control)textBox_0), Class178.smethod_0(705)), Class178.smethod_0(599), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+				smethod_31(smethod_32("Extreme Injector is waiting for the specified process (", smethod_29((Control)textBox_0), ") to start because you selected auto-inject. Extreme Injector will automatically inject when the process starts."), "Extreme Injector v3", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
 			}
 		}
 		else
 		{
-			smethod_31(Class178.smethod_0(518), Class178.smethod_0(599), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+			smethod_31("You have not selected or entered a process to be injected.", "Extreme Injector v3", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 		}
 	}
 
@@ -590,7 +580,7 @@ public sealed class GForm0 : Form
 		{
 			smethod_18((IDisposable)icontainer_0);
 		}
-		Dispose(disposing);
+		base.Dispose(disposing);
 	}
 
 	[CompilerGenerated]

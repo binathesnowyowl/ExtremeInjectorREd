@@ -28,17 +28,17 @@ internal sealed class Form1 : Form
 	{
 		Class171.smethod_302(this);
 		Version version_ = smethod_2(smethod_1(smethod_0()));
-		smethod_6((Control)label_0, smethod_5((object)smethod_3(version_), (object)Class178.smethod_0(952), (object)smethod_4(version_)));
+		smethod_6((Control)label_0, smethod_5((object)smethod_3(version_), (object)".", (object)smethod_4(version_)));
 		if (smethod_7(version_) != 0)
 		{
 			Label control_ = label_0;
-			smethod_6((Control)control_, smethod_5((object)smethod_8((Control)control_), (object)Class178.smethod_0(952), (object)smethod_7(version_)));
+			smethod_6((Control)control_, smethod_5((object)smethod_8((Control)control_), (object)".", (object)smethod_7(version_)));
 		}
 	}
 
 	internal void method_0(object sender, LinkLabelLinkClickedEventArgs e)
 	{
-		smethod_9(Class178.smethod_0(957));
+		smethod_9("https://github.com/master131/ExtremeInjector");
 	}
 
 	protected override void Dispose(bool disposing)
@@ -47,7 +47,7 @@ internal sealed class Form1 : Form
 		{
 			smethod_10((IDisposable)icontainer_0);
 		}
-		Dispose(disposing);
+		base.Dispose(disposing);
 	}
 
 	static Assembly smethod_0()

@@ -26,7 +26,7 @@ internal sealed class Class126<T> : Random where T : RandomNumberGenerator, new(
 	{
 		if (maxValue < minValue)
 		{
-			throw new ArgumentOutOfRangeException(Class178.smethod_0(9605));
+			throw new ArgumentOutOfRangeException("maxValue must be greater than or equal to minValue");
 		}
 		return minValue + base.Next(maxValue - minValue);
 	}

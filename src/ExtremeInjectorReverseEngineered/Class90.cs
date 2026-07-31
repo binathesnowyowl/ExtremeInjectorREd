@@ -12,7 +12,7 @@ internal sealed class Class90 : Class85
 	{
 	}
 
-	void ________________________________________()
+	protected override void ________________________________________()
 	{
 		if (method_2() == IntPtr.Zero && method_0() != -1)
 		{
@@ -24,7 +24,7 @@ internal sealed class Class90 : Class85
 	{
 		if (Class127.bool_0 && !Class127.bool_1)
 		{
-			throw smethod_7(Class178.smethod_0(30373));
+			throw smethod_7("Thread hijack is not supported on 64-bit versions of XP.");
 		}
 		if (!smethod_8(string_0))
 		{
@@ -34,21 +34,21 @@ internal sealed class Class90 : Class85
 		{
 			if (method_8(method_19().method_0()))
 			{
-				GClass1 gclass1_ = Class171.smethod_42(method_19())[Class178.smethod_0(8503)] ?? throw smethod_12(Class178.smethod_0(28636));
-				IntPtr intPtr = Class171.smethod_221(gclass1_, Class178.smethod_0(28709), bool_0: false);
+				GClass1 gclass1_ = Class171.smethod_42(method_19())["kernel32.dll"] ?? throw smethod_12("Unable to find kernel32.dll in the specified process.");
+				IntPtr intPtr = Class171.smethod_221(gclass1_, "LoadLibraryW", bool_0: false);
 				if (intPtr == IntPtr.Zero)
 				{
-					throw smethod_14(Class178.smethod_0(28726));
+					throw smethod_14("Unable to find the LoadLibraryW function inside the specified process.");
 				}
-				IntPtr intPtr2 = Class171.smethod_221(gclass1_, Class178.smethod_0(30450), bool_0: false);
+				IntPtr intPtr2 = Class171.smethod_221(gclass1_, "GetLastError", bool_0: false);
 				if (intPtr2 == IntPtr.Zero)
 				{
-					throw smethod_14(Class178.smethod_0(30467));
+					throw smethod_14("Unable to find the GetLastError function inside the specified process.");
 				}
 				List<Class75> list = Class171.smethod_178(method_19());
 				if (list.Count == 0)
 				{
-					throw smethod_15(Class178.smethod_0(30564));
+					throw smethod_15("There are no valid threads to hijack.");
 				}
 				Class75 @class = list[0];
 				Class124.Enum31 @enum = Class124.Enum31.flag_1 | Class124.Enum31.flag_2 | Class124.Enum31.flag_3;
@@ -59,11 +59,11 @@ internal sealed class Class90 : Class85
 				IntPtr intPtr3 = Class171.OpenThread(@enum, bool_0: false, @class.method_0());
 				if (intPtr3 == IntPtr.Zero)
 				{
-					throw smethod_13(Class178.smethod_0(30617));
+					throw smethod_13("Unable to open the main thread of the specified process.");
 				}
 				if (Class171.SuspendThread(intPtr3) != -1)
 				{
-					byte[] byte_ = smethod_18(smethod_16(), smethod_17(string_0, Class178.smethod_0(12219)));
+					byte[] byte_ = smethod_18(smethod_16(), smethod_17(string_0, "\u0000"));
 					int int_;
 					int int_2;
 					int int_3;
@@ -71,7 +71,7 @@ internal sealed class Class90 : Class85
 					if (Class171.ResumeThread(intPtr3) == -1)
 					{
 						Class171.smethod_108((Class83)this, intPtr3);
-						throw smethod_13(Class178.smethod_0(30775));
+						throw smethod_13("Unable to resume the main thread of the specified process, it may be in a corrupt/broken state now.");
 					}
 					bool flag;
 					while (!(flag = Class171.smethod_297(method_19())) && method_11<uint>(intptr_.smethod_8(int_)) == 0)
@@ -80,14 +80,14 @@ internal sealed class Class90 : Class85
 					}
 					if (flag)
 					{
-						throw smethod_20(Class178.smethod_0(28330));
+						throw smethod_20("The target process exited before injection could complete.");
 					}
 					int num = method_11<int>(intptr_.smethod_8(int_3));
 					if (num != 0)
 					{
 						vmethod_6(intptr_);
 						Class171.smethod_108((Class83)this, intPtr3);
-						throw smethod_22(Class178.smethod_0(30909), (Exception)smethod_21(num));
+						throw smethod_22("LoadLibrary returned NULL in the target process.", (Exception)smethod_21(num));
 					}
 					IntPtr result = (Class171.smethod_419(method_19()) ? ((IntPtr)method_11<uint>(intptr_.smethod_8(int_2))) : method_11<IntPtr>(intptr_.smethod_8(int_2)));
 					vmethod_6(intptr_);
@@ -95,15 +95,16 @@ internal sealed class Class90 : Class85
 					return result;
 				}
 				Class171.smethod_108((Class83)this, intPtr3);
-				throw smethod_13(Class178.smethod_0(30694));
+				throw smethod_13("Unable to suspend the main thread of the specified process.");
 			}
-			throw smethod_13(Class178.smethod_0(12662));
+			throw smethod_13("Unable to open the specified process for injection.");
 		}
-		throw smethod_12(smethod_11(Class178.smethod_0(28151), string_0, Class178.smethod_0(3656)));
+		throw smethod_12(smethod_11("Unable to find the specified file for injection. (", string_0, ")"));
 	}
 
 	private IntPtr method_24(IntPtr intptr_1, IntPtr intptr_2, IntPtr intptr_3, byte[] byte_0, out int int_1, out int int_2, out int int_3)
 	{
+		int_3 = 0;
 		Class124.Struct53 @struct = default(Class124.Struct53);
 		@struct.enum21_0 = Class124.Enum21.flag_2;
 		Class124.Struct53 struct53_ = @struct;
@@ -111,17 +112,17 @@ internal sealed class Class90 : Class85
 		{
 			Class171.ResumeThread(intptr_1);
 			Class171.smethod_108((Class83)this, intptr_1);
-			throw smethod_13(Class178.smethod_0(30974));
+			throw smethod_13("Unable to obtain the context of the main thread.");
 		}
 		if (struct53_.uint_18 != 51)
 		{
-			IntPtr intPtr = Class171.smethod_141(this, intptr_2, intptr_3, byte_0, out struct53_, out int_1, out int_2, ref int_3);
+			IntPtr intPtr = Class171.smethod_141(this, intptr_2, intptr_3, byte_0, ref struct53_, out int_1, out int_2, ref int_3);
 			if (intPtr == IntPtr.Zero)
 			{
 				vmethod_6(intPtr);
 				Class171.ResumeThread(intptr_1);
 				Class171.smethod_108((Class83)this, intptr_1);
-				throw smethod_15(Class178.smethod_0(31039));
+				throw smethod_15("Unable to allocate memory in the target process or code generation failed.");
 			}
 			struct53_.uint_17 = (uint)(int)intPtr;
 			if (!(Class127.bool_0 ? Class171.Wow64SetThreadContext(intptr_1, ref struct53_) : Class171.SetThreadContext_1(intptr_1, ref struct53_)))
@@ -129,7 +130,7 @@ internal sealed class Class90 : Class85
 				vmethod_6(intPtr);
 				Class171.ResumeThread(intptr_1);
 				Class171.smethod_108((Class83)this, intptr_1);
-				throw smethod_13(Class178.smethod_0(31140));
+				throw smethod_13("Unable to set the context of the main thread.");
 			}
 			return intPtr;
 		}
@@ -141,6 +142,7 @@ internal sealed class Class90 : Class85
 
 	private IntPtr method_25(IntPtr intptr_1, IntPtr intptr_2, IntPtr intptr_3, byte[] byte_0, out int int_1, out int int_2, out int int_3)
 	{
+		int_3 = 0;
 		Class124.Struct54 @struct = default(Class124.Struct54);
 		@struct.enum22_0 = Class124.Enum22.flag_1;
 		Class124.Struct54 struct54_ = @struct;
@@ -148,9 +150,9 @@ internal sealed class Class90 : Class85
 		{
 			Class171.ResumeThread(intptr_1);
 			Class171.smethod_108((Class83)this, intptr_1);
-			throw smethod_13(Class178.smethod_0(30974));
+			throw smethod_13("Unable to obtain the context of the main thread.");
 		}
-		IntPtr intPtr = Class171.smethod_177(this, intptr_2, intptr_3, byte_0, out struct54_, out int_1, out int_2, ref int_3);
+		IntPtr intPtr = Class171.smethod_177(this, intptr_2, intptr_3, byte_0, ref struct54_, out int_1, out int_2, ref int_3);
 		if (!(intPtr == IntPtr.Zero))
 		{
 			struct54_.ulong_28 = (ulong)(long)intPtr;
@@ -159,14 +161,14 @@ internal sealed class Class90 : Class85
 				vmethod_6(intPtr);
 				Class171.ResumeThread(intptr_1);
 				Class171.smethod_108((Class83)this, intptr_1);
-				throw smethod_13(Class178.smethod_0(31140));
+				throw smethod_13("Unable to set the context of the main thread.");
 			}
 			return intPtr;
 		}
 		vmethod_6(intPtr);
 		Class171.ResumeThread(intptr_1);
 		Class171.smethod_108((Class83)this, intptr_1);
-		throw smethod_15(Class178.smethod_0(31039));
+		throw smethod_15("Unable to allocate memory in the target process or code generation failed.");
 	}
 
 	static PlatformNotSupportedException smethod_7(string string_0)

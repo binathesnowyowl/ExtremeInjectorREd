@@ -13,7 +13,7 @@ internal sealed class Class11 : NativeWindow
 		smethod_2((NativeWindow)this, smethod_1((Control)tabControl_1));
 	}
 
-	void WndProc(ref Message m)
+	protected override void WndProc(ref Message m)
 	{
 		if (m.Msg == 4904)
 		{

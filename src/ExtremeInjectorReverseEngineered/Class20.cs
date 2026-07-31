@@ -27,15 +27,15 @@ internal sealed class Class20 : WebClient
 		cookieContainer_0 = cookieContainer_1;
 	}
 
-	WebRequest GetWebRequest(Uri address)
+	protected override WebRequest GetWebRequest(Uri address)
 	{
 		WebRequest webRequest = base.GetWebRequest(address);
 		if (webRequest is HttpWebRequest httpWebRequest)
 		{
-			smethod_1(httpWebRequest, Class178.smethod_0(128));
-			smethod_2(httpWebRequest, Class178.smethod_0(225));
-			smethod_4((NameValueCollection)smethod_3((WebRequest)httpWebRequest), Class178.smethod_0(310), Class178.smethod_0(331));
-			smethod_4((NameValueCollection)smethod_3((WebRequest)httpWebRequest), Class178.smethod_0(352), Class178.smethod_0(373));
+			smethod_1(httpWebRequest, "Mozilla/5.0 (Windows NT 6.3; WOW64; rv:27.0) Gecko/20100101 Firefox/27.0");
+			smethod_2(httpWebRequest, "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8");
+			smethod_4((NameValueCollection)smethod_3((WebRequest)httpWebRequest), "Accept-Encoding", "gzip, deflate");
+			smethod_4((NameValueCollection)smethod_3((WebRequest)httpWebRequest), "Accept-Language", "en-US,en;q=0.5");
 			smethod_5(httpWebRequest, method_0());
 			smethod_7(smethod_6(httpWebRequest), bool_0: false);
 			smethod_8(httpWebRequest, bool_0: true);
@@ -44,14 +44,14 @@ internal sealed class Class20 : WebClient
 		return webRequest;
 	}
 
-	WebResponse GetWebResponse(WebRequest request, IAsyncResult result)
+	protected override WebResponse GetWebResponse(WebRequest request, IAsyncResult result)
 	{
 		WebResponse webResponse = base.GetWebResponse(request, result);
 		Class171.smethod_334(this, webResponse);
 		return webResponse;
 	}
 
-	WebResponse GetWebResponse(WebRequest request)
+	protected override WebResponse GetWebResponse(WebRequest request)
 	{
 		WebResponse webResponse = base.GetWebResponse(request);
 		Class171.smethod_334(this, webResponse);

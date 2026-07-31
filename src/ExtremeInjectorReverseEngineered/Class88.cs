@@ -10,7 +10,7 @@ internal sealed class Class88 : Class85
 	{
 	}
 
-	void ________________________________________()
+	protected override void ________________________________________()
 	{
 		if (method_2() == IntPtr.Zero && method_0() != -1)
 		{
@@ -28,12 +28,12 @@ internal sealed class Class88 : Class85
 		{
 			if (!method_8(method_19().method_0()))
 			{
-				throw smethod_12(Class178.smethod_0(12662));
+				throw smethod_12("Unable to open the specified process for injection.");
 			}
-			IntPtr intPtr = Class171.smethod_221(Class171.smethod_42(method_19())[Class178.smethod_0(8549)] ?? throw smethod_11(Class178.smethod_0(12731)), Class178.smethod_0(28220), bool_0: false);
+			IntPtr intPtr = Class171.smethod_221(Class171.smethod_42(method_19())["ntdll.dll"] ?? throw smethod_11("Unable to find ntdll.dll in the specified process."), "LdrLoadDll", bool_0: false);
 			if (intPtr == IntPtr.Zero)
 			{
-				throw smethod_13(Class178.smethod_0(28237));
+				throw smethod_13("Unable to find the LdrLoadDll function inside the specified process.");
 			}
 			int int_;
 			int int_2;
@@ -48,7 +48,7 @@ internal sealed class Class88 : Class85
 					if (num != 0)
 					{
 						vmethod_6(intptr_);
-						throw new Exception(Class178.smethod_0(28411) + num.ToString(Class178.smethod_0(28492)) + Class178.smethod_0(3656), Class171.smethod_209(num, (Class84)this));
+						throw new Exception("LdrLoadDll failed to load the specified DLL. (NT Status: 0x" + num.ToString("X8") + ")", Class171.smethod_209(num, (Class84)this));
 					}
 					IntPtr result = (Class171.smethod_419(method_19()) ? ((IntPtr)method_11<uint>(intptr_.smethod_8(int_))) : method_11<IntPtr>(intptr_.smethod_8(int_)));
 					vmethod_6(intptr_);
@@ -56,12 +56,12 @@ internal sealed class Class88 : Class85
 					return result;
 				}
 				vmethod_6(intptr_);
-				throw smethod_15(Class178.smethod_0(28330));
+				throw smethod_15("The target process exited before injection could complete.");
 			}
 			vmethod_6(intptr_);
-			throw smethod_14(Class178.smethod_0(12914));
+			throw smethod_14("Unable to create thread in the specified process.");
 		}
-		throw smethod_11(smethod_10(Class178.smethod_0(28151), string_0, Class178.smethod_0(3656)));
+		throw smethod_11(smethod_10("Unable to find the specified file for injection. (", string_0, ")"));
 	}
 
 	private IntPtr method_24(IntPtr intptr_1, string string_0, out int int_1, out int int_2)
@@ -69,7 +69,7 @@ internal sealed class Class88 : Class85
 		IntPtr intPtr = Class171.smethod_174((Class82)this, 4096L, Class124.Enum34.flag_2);
 		if (intPtr == IntPtr.Zero)
 		{
-			throw smethod_14(Class178.smethod_0(28957));
+			throw smethod_14("Unable to allocate memory for the LdrLoadDll code.");
 		}
 		Class53 @class = new Class53();
 		Class47 class2 = new Class47(@class, method_19());
@@ -102,7 +102,7 @@ internal sealed class Class88 : Class85
 		Class171.smethod_431(@class, 0u);
 		Class171.smethod_223(class47_);
 		IntPtr intPtr2 = intPtr.smethod_8(Class171.smethod_247(@class));
-		byte[] array = smethod_18(smethod_16(), smethod_17(string_0, Class178.smethod_0(12219)));
+		byte[] array = smethod_18(smethod_16(), smethod_17(string_0, "\u0000"));
 		Class171.smethod_315(@class, array);
 		Class171.smethod_223(class47_);
 		Class171.smethod_36(@class, class58_2);
@@ -113,7 +113,7 @@ internal sealed class Class88 : Class85
 		if (Class171.smethod_435(intPtr, @class, (Class84)this) == IntPtr.Zero)
 		{
 			vmethod_6(intPtr);
-			throw smethod_19(Class178.smethod_0(28571));
+			throw smethod_19("Unable to generate code for the LdrLoadDll stub.");
 		}
 		return intPtr;
 	}

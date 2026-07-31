@@ -2,6 +2,10 @@ using System;
 
 internal sealed class Class115 : Class114
 {
+	private Class115()
+	{
+	}
+
 	static Class115()
 	{
 		Class96.smethod_6<Class115>(new Class168[3]

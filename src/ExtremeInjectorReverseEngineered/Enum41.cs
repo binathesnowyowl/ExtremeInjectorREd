@@ -1,7 +1,7 @@
 using System;
 
 [Flags]
-internal enum Enum41 : uint
+public enum Enum41 : uint
 {
 	flag_0 = 8u,
 	flag_1 = 0x20u,

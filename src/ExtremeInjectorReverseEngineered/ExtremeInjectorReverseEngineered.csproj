@@ -1,12 +1,23 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net48</TargetFramework>
+    <TargetFramework>net40</TargetFramework>
     <LangVersion>latest</LangVersion>
     <RootNamespace>ExtremeInjectorReverseEngineered</RootNamespace>
-    <AssemblyName>ExtremeInjectorReverseEngineered</AssemblyName>
+    <AssemblyName>Extreme Injector</AssemblyName>
+    <AssemblyTitle>Extreme Injector</AssemblyTitle>
+    <Product>Extreme Injector</Product>
+    <Company>master131</Company>
+    <Copyright>Copyright © 2017</Copyright>
+    <Trademark>master131</Trademark>
+    <Version>3.7.3.0</Version>
     <Nullable>disable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
+    <Platforms>AnyCPU</Platforms>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+    <ApplicationIcon>Resources\OriginalWin32\ExtremeInjector.ico</ApplicationIcon>
+    <ApplicationManifest>Resources\OriginalWin32\ExtremeInjector.exe.manifest</ApplicationManifest>
     <GenerateResourceUsePreserializedResources>true</GenerateResourceUsePreserializedResources>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <EnableDefaultEmbeddedResourceItems>false</EnableDefaultEmbeddedResourceItems>
@@ -15,6 +26,12 @@
     <Deterministic>false</Deterministic>
     <AssemblyVersion>3.7.3.0</AssemblyVersion>
     <FileVersion>3.7.3.0</FileVersion>
+    <GenerateAssemblyConfigurationAttribute>false</GenerateAssemblyConfigurationAttribute>
+    <GenerateAssemblyDescriptionAttribute>false</GenerateAssemblyDescriptionAttribute>
+    <GenerateAssemblyInformationalVersionAttribute>false</GenerateAssemblyInformationalVersionAttribute>
+    <!-- XML 1.0 cannot contain U+0014 literally. Evaluate it after project parsing
+         so the original one-character manifest-resource name is preserved. -->
+    <OriginalControlResourceName>$([System.Char]::ConvertFromUtf32(20))</OriginalControlResourceName>
   </PropertyGroup>
 
   <ItemGroup>
@@ -23,12 +40,75 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Reference Include="System.IO.Compression" />
-    <Reference Include="System.IO.Compression.FileSystem" />
+    <!-- Exact original reference identity: Ionic.Zip.Reduced 1.9.1.8. -->
+    <PackageReference Include="DotNetZip.Reduced" Version="1.9.1.8" />
   </ItemGroup>
 
   <ItemGroup>
-    <!-- DotNetZip (Ionic.Zip) - used by Form3 for ZIP handling -->
-    <PackageReference Include="DotNetZip" Version="1.16.0" />
+    <!-- Benign assembly metadata present in the original binary but not emitted by
+         the SDK from standard project properties. Obfuscator-only attributes are
+         deliberately not restored. -->
+    <AssemblyAttribute Include="System.Reflection.AssemblyConfigurationAttribute">
+      <_Parameter1></_Parameter1>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Reflection.AssemblyDescriptionAttribute">
+      <_Parameter1></_Parameter1>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Runtime.InteropServices.ComVisibleAttribute">
+      <_Parameter1>false</_Parameter1>
+      <_Parameter1_TypeName>System.Boolean</_Parameter1_TypeName>
+    </AssemblyAttribute>
+    <AssemblyAttribute Include="System.Runtime.InteropServices.GuidAttribute">
+      <_Parameter1>7447e695-485b-4cc8-ab57-4205be79ef7a</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Exact embedded-resource bytes from ExtremeInjector-stage1b-crx-bl.exe.
+         Form resource logical names are normalized to the reconstructed type names
+         so ComponentResourceManager can resolve them at runtime. The provenance
+         document records every original obfuscated logical name. -->
+    <EmbeddedResource Include="Resources\OriginalManifest\manifest-000.bin">
+      <LogicalName><![CDATA[{f4f5d655-d3f5-4ecf-9a53-3a2fe4afba9b}]]></LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\OriginalManifest\manifest-001.bin">
+      <LogicalName><![CDATA[Form1.resources]]></LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\OriginalManifest\manifest-002.bin">
+      <LogicalName><![CDATA[Form4.resources]]></LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\OriginalManifest\manifest-003.bin">
+      <LogicalName><![CDATA[?18Z\,YcTt5!\+UrJh7sHJBcb9(.resources]]></LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\OriginalManifest\manifest-004.bin">
+      <LogicalName><![CDATA[Form2.resources]]></LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\OriginalManifest\manifest-005.bin">
+      <LogicalName><![CDATA[Form3.resources]]></LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\OriginalManifest\manifest-006.bin">
+      <LogicalName><![CDATA[Form5.resources]]></LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\OriginalManifest\manifest-007.bin">
+      <LogicalName><![CDATA[ExtremeInjector.Properties.Resources.resources]]></LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\OriginalManifest\manifest-008.bin">
+      <LogicalName><![CDATA[{c61cd46d-9d75-437f-8270-5249854f931f}]]></LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\OriginalManifest\manifest-009.bin">
+      <LogicalName><![CDATA[GForm0.resources]]></LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\OriginalManifest\manifest-010.bin">
+      <LogicalName>$(OriginalControlResourceName)</LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\OriginalManifest\manifest-011.bin">
+      <LogicalName><![CDATA[GForm1.resources]]></LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\OriginalManifest\manifest-012.bin">
+      <LogicalName><![CDATA[{5a3e54c3-0556-4780-bd19-e692c4c55323}]]></LogicalName>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Resources\OriginalManifest\manifest-013.bin">
+      <LogicalName><![CDATA[GForm2.resources]]></LogicalName>
+    </EmbeddedResource>
   </ItemGroup>
 </Project>

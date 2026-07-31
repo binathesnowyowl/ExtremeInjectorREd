@@ -8,7 +8,7 @@ internal sealed class Class91 : Class84
 		method_8(gclass2_1.method_0());
 	}
 
-	void ________________________________________()
+	protected override void ________________________________________()
 	{
 		if (method_2() == IntPtr.Zero && method_0() != -1)
 		{

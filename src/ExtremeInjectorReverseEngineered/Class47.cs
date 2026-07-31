@@ -100,7 +100,7 @@ internal sealed class Class47
 				{
 					if (int_0 != 1)
 					{
-						throw smethod_1(Class178.smethod_0(4473));
+						throw smethod_1("Unknown return type.");
 					}
 					Class171.smethod_75(class53_0, Class171.smethod_285(class58_0, 0L, this), Class49.class63_37);
 				}

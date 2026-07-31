@@ -10,7 +10,7 @@ internal static class Class67
 
 	static Class67()
 	{
-		delegate44_0 = (Delegate44)smethod_1(new Class123(Class127.bool_0 ? Class171.smethod_99() : Class171.smethod_179()).method_2(Class127.bool_0 ? Class178.smethod_0(8489) : Class178.smethod_0(8476)), smethod_0(typeof(Delegate44).TypeHandle));
+		delegate44_0 = (Delegate44)smethod_1(new Class123(Class127.bool_0 ? Class171.smethod_99() : Class171.smethod_179()).method_2(Class127.bool_0 ? "Disasm" : "_Disasm@4"), smethod_0(typeof(Delegate44).TypeHandle));
 	}
 
 	static Type smethod_0(RuntimeTypeHandle runtimeTypeHandle_0)

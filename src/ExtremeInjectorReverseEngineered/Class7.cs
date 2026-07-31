@@ -7,7 +7,7 @@ internal sealed class Class7 : Class6
 	{
 	}
 
-	void ________________________________________()
+	protected override void ________________________________________()
 	{
 		class154_0.method_11(Class171.smethod_24(class154_0, (Class5)this));
 	}

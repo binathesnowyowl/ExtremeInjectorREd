@@ -2,7 +2,7 @@ using System;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
 
-public sealed class GClass3 : Class84
+internal sealed class GClass3 : Class84
 {
 	[Serializable]
 	[CompilerGenerated]
@@ -14,7 +14,7 @@ public sealed class GClass3 : Class84
 
 		internal bool method_0(GClass5 gclass5_0)
 		{
-			return smethod_0(gclass5_0.method_0(), Class178.smethod_0(31201));
+			return smethod_0(gclass5_0.method_0(), ".text");
 		}
 
 		static bool smethod_0(string string_0, string string_1)
@@ -81,7 +81,7 @@ public sealed class GClass3 : Class84
 		Class171.smethod_352(this);
 	}
 
-	void ________________________________________()
+	protected override void ________________________________________()
 	{
 		if (method_2() == IntPtr.Zero && method_0() != -1)
 		{
@@ -160,7 +160,7 @@ public sealed class GClass3 : Class84
 							}
 							Class171.smethod_114(@class);
 							Class171.smethod_15(class3);
-							Class171.smethod_54(class3, new Class57(Class171.smethod_221(Class171.smethod_42(method_19())[Class178.smethod_0(8549)], Class178.smethod_0(8562), bool_0: false)), CallingConvention.StdCall, new object[1] { intPtr });
+							Class171.smethod_54(class3, new Class57(Class171.smethod_221(Class171.smethod_42(method_19())["ntdll.dll"], "RtlEncodeSystemPointer", bool_0: false)), CallingConvention.StdCall, new object[1] { intPtr });
 							class3.method_4<IntPtr>();
 							Class171.smethod_222(class3, -1);
 							IntPtr intPtr2 = method_21<IntPtr>(class3);

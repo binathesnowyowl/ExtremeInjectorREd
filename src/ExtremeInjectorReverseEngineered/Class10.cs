@@ -12,7 +12,7 @@ internal sealed class Class10 : IMessageFilter
 		public int int_1;
 	}
 
-	private enum Enum0 : uint
+	internal enum Enum0 : uint
 	{
 		const_0,
 		const_1,

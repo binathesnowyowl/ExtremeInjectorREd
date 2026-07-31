@@ -3,7 +3,7 @@ using System.Drawing;
 using System.Runtime.Serialization;
 using ExtremeInjector;
 
-[DataContract(Namespace = "")]
+[DataContract(Name = "\u206B\u202E\u200F\u200E\u206D\u202A\u200D\u206A\u206B\u200E\u206C\u206B\u206D\u200D\u200F\u206C\u200E\u202C\u200F\u202E\u200F\u200C\u206E\u202D\u202A\u206B\u206D\u202C\u200F\u202D\u200C\u202A\u202D\u200E\u206A\u202D\u202E\u202A\u200E\u202E\u202E", Namespace = "")]
 internal sealed class Class14
 {
 	[DataMember(Name = "Method")]

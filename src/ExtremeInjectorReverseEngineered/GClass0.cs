@@ -75,7 +75,7 @@ public sealed class GClass0<T, U> : IDictionary<T, U>, ICollection<KeyValuePair<
 		{
 			if (int_0 < 0 || int_0 >= class41_0.Count)
 			{
-				throw new ArgumentOutOfRangeException(string.Format(Class178.smethod_0(4179), int_0));
+				throw new ArgumentOutOfRangeException(string.Format("The index is outside the bounds of the dictionary: {0}", int_0));
 			}
 			return class41_0[int_0].Value;
 		}
@@ -83,7 +83,7 @@ public sealed class GClass0<T, U> : IDictionary<T, U>, ICollection<KeyValuePair<
 		{
 			if (int_0 < 0 || int_0 >= class41_0.Count)
 			{
-				throw new ArgumentOutOfRangeException(string.Format(Class178.smethod_0(4179), int_0));
+				throw new ArgumentOutOfRangeException(string.Format("The index is outside the bounds of the dictionary: {0}", int_0));
 			}
 			KeyValuePair<T, U> value2 = new KeyValuePair<T, U>(class41_0[int_0].Key, value);
 			class41_0[int_0] = value2;
@@ -96,7 +96,7 @@ public sealed class GClass0<T, U> : IDictionary<T, U>, ICollection<KeyValuePair<
 		{
 			if (!class41_0.Contains(key))
 			{
-				throw new ArgumentOutOfRangeException(string.Format(Class178.smethod_0(4252), key));
+				throw new ArgumentOutOfRangeException(string.Format("The given key is not present in the dictionary: {0}", key));
 			}
 			return class41_0[key].Value;
 		}
@@ -386,7 +386,7 @@ public sealed class GClass0<T, U> : IDictionary<T, U>, ICollection<KeyValuePair<
 	{
 		if (int_0 < 0 || int_0 >= class41_0.Count)
 		{
-			throw new ArgumentOutOfRangeException(string.Format(Class178.smethod_0(4321), int_0));
+			throw new ArgumentOutOfRangeException(string.Format("The index was outside the bounds of the dictionary: {0}", int_0));
 		}
 		return class41_0[int_0];
 	}
@@ -405,7 +405,7 @@ public sealed class GClass0<T, U> : IDictionary<T, U>, ICollection<KeyValuePair<
 	{
 		if (index < 0 || index >= class41_0.Count)
 		{
-			throw new ArgumentOutOfRangeException(string.Format(Class178.smethod_0(4321), index));
+			throw new ArgumentOutOfRangeException(string.Format("The index was outside the bounds of the dictionary: {0}", index));
 		}
 		class41_0.RemoveAt(index);
 	}

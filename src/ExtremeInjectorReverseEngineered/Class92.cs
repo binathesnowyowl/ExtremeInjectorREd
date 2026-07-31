@@ -19,7 +19,7 @@ internal sealed class Class92 : Class84
 		public Struct69[] struct69_0;
 	}
 
-	internal byte[] byte_0;
+	internal byte[] byte_0 = smethod_8();
 
 	internal IntPtr intptr_1;
 
@@ -28,15 +28,19 @@ internal sealed class Class92 : Class84
 	internal IntPtr intptr_3;
 
 	public Class92(GClass2 gclass2_1)
+		: base(gclass2_1)
 	{
-		byte[] array_ = new byte[366];
-		smethod_7((Array)array_, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
-		byte_0 = array_;
-		base..ctor(gclass2_1);
 		method_8(gclass2_1.method_0());
 	}
 
-	void ________________________________________()
+	static byte[] smethod_8()
+	{
+		byte[] array = new byte[366];
+		smethod_7(array, Class173.struct77_0);
+		return array;
+	}
+
+	protected override void ________________________________________()
 	{
 		if (method_2() == IntPtr.Zero && method_0() != -1)
 		{
@@ -44,8 +48,8 @@ internal sealed class Class92 : Class84
 		}
 	}
 
-	static void smethod_7(Array array_0, RuntimeFieldHandle runtimeFieldHandle_0)
+	static void smethod_7(Array array_0, byte[] byte_0)
 	{
-		RuntimeHelpers.InitializeArray(array_0, runtimeFieldHandle_0);
+		Buffer.BlockCopy(byte_0, 0, array_0, 0, byte_0.Length);
 	}
 }

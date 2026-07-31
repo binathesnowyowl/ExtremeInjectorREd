@@ -47,7 +47,7 @@ internal sealed class Form2 : Form
 	{
 		if (smethod_1((Control)this))
 		{
-			if (smethod_2(checkBox_0) && smethod_3(Class178.smethod_0(1371), Class178.smethod_0(599), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.No)
+			if (smethod_2(checkBox_0) && smethod_3("Are you sure you want to disable exception support? Disabling it might cause some DLLs to crash when they are manual mapped.", "Extreme Injector v3", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.No)
 			{
 				smethod_0(checkBox_0, bool_0: false);
 			}
@@ -59,7 +59,7 @@ internal sealed class Form2 : Form
 	{
 		if (smethod_1((Control)this))
 		{
-			if (smethod_2(checkBox_3) && smethod_3(Class178.smethod_0(1541), Class178.smethod_0(599), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.No)
+			if (smethod_2(checkBox_3) && smethod_3("Are you sure you want to disable SEH handler validation? Disabling it is only recommended on OSes that are not supported officially yet that might not be compatible with the manual map code (eg. anything newer than Windows 10).", "Extreme Injector v3", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.No)
 			{
 				smethod_0(checkBox_3, bool_0: false);
 			}
@@ -73,7 +73,7 @@ internal sealed class Form2 : Form
 		{
 			smethod_4((IDisposable)icontainer_0);
 		}
-		Dispose(disposing);
+		base.Dispose(disposing);
 	}
 
 	static void smethod_0(CheckBox checkBox_4, bool bool_0)

@@ -10,7 +10,7 @@ internal static class Class127
 
 	private static class Class128<T>
 	{
-		public static readonly int int_0 = Class171.smethod_18(Class128<T>._________________________________________(typeof(T).TypeHandle));
+		public static readonly int int_0 = Class171.smethod_18(typeof(T));
 	}
 
 	public static readonly bool bool_0;
@@ -77,9 +77,9 @@ internal static class Class127
 		bool_10 = Class171.smethod_290(0, (ushort)0, 10, 16299);
 		bool_11 = Class171.smethod_290(1, (ushort)0, 10, -1);
 		string_0 = Class171.smethod_263();
-		string_1 = smethod_6(string_0, Class178.smethod_0(9674));
-		string_2 = smethod_6(string_0, Class178.smethod_0(9687));
-		string_3 = smethod_6(string_0, Class178.smethod_0(9700));
+		string_1 = smethod_6(string_0, "System32");
+		string_2 = smethod_6(string_0, "SysWOW64");
+		string_3 = smethod_6(string_0, "System");
 		delegate47_0 = Class171.smethod_271(-1);
 		delegate47_1 = Class171.smethod_271(1);
 		delegate47_2 = Class171.smethod_271(2);
@@ -95,7 +95,7 @@ internal static class Class127
 		{
 			if (num <= 90)
 			{
-				if (Class171.QueryDosDevice((char)num + Class178.smethod_0(9709), stringBuilder, stringBuilder.Capacity) != 0)
+				if (Class171.QueryDosDevice((char)num + ":", stringBuilder, stringBuilder.Capacity) != 0)
 				{
 					text = stringBuilder.ToString();
 					if (string_4.StartsWith(text, StringComparison.OrdinalIgnoreCase))
@@ -108,7 +108,7 @@ internal static class Class127
 			}
 			return string.Empty;
 		}
-		return (char)num + Class178.smethod_0(9709) + string_4.Substring(text.Length, string_4.Length - text.Length);
+		return (char)num + ":" + string_4.Substring(text.Length, string_4.Length - text.Length);
 	}
 
 	public static int smethod_1<T>()

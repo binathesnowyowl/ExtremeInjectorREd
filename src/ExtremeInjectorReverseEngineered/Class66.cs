@@ -5,7 +5,7 @@ using System.Linq;
 
 internal sealed class Class66 : TypeConverter
 {
-	bool CanConvertFrom(ITypeDescriptorContext context, Type sourceType)
+	public override bool CanConvertFrom(ITypeDescriptorContext context, Type sourceType)
 	{
 		if (!new Type[14]
 		{
@@ -30,7 +30,7 @@ internal sealed class Class66 : TypeConverter
 		return true;
 	}
 
-	object ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, object value)
+	public override object ConvertFrom(ITypeDescriptorContext context, CultureInfo culture, object value)
 	{
 		if (value is Class57)
 		{

@@ -147,7 +147,7 @@ public sealed class GForm2 : Form
 
 	private void method_5()
 	{
-		FieldInfo[] array = ((GForm2)(object)smethod_6(typeof(InjectorScrambleOptions).TypeHandle)).method_16();
+		FieldInfo[] array = typeof(InjectorScrambleOptions).GetFields();
 		if (smethod_7((ListControl)comboBox_1) == 0)
 		{
 			FieldInfo[] array2 = array;
@@ -168,7 +168,7 @@ public sealed class GForm2 : Form
 			FieldInfo[] array2 = array;
 			foreach (FieldInfo fieldInfo in array2)
 			{
-				object obj = smethod_11((MemberInfo)fieldInfo, bool_0: false).FirstOrDefault((object object_0) => Class37.smethod_2(Class37.smethod_0(object_0), Class37.smethod_1(typeof(Attribute0).TypeHandle)));
+				object obj = smethod_11((MemberInfo)fieldInfo, bool_0: false).FirstOrDefault((object object_0) => object_0.GetType() == typeof(Attribute0));
 				if (obj != null)
 				{
 					int num2 = (int)((Attribute0)obj).method_0();
@@ -185,7 +185,7 @@ public sealed class GForm2 : Form
 
 	internal void method_7(object sender, EventArgs e)
 	{
-		if (smethod_12(Class178.smethod_0(2869), Class178.smethod_0(599), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.Yes)
+		if (smethod_12("Are you sure you want to reset the settings?", "Extreme Injector v3", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.Yes)
 		{
 			Class12.class12_0 = new Class12();
 			Class12.smethod_1();
@@ -213,12 +213,12 @@ public sealed class GForm2 : Form
 		if (!Class12.class12_0.class15_0.bool_2)
 		{
 			Class12.class12_0.class15_0.bool_2 = true;
-			smethod_12(Class178.smethod_0(2930), Class178.smethod_0(599), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			smethod_12("Extreme Injector v3 automatically scrambles DLLs on injection. You only need to use this if you are using another injector.", "Extreme Injector v3", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
 		}
 		OpenFileDialog openFileDialog = smethod_14();
 		try
 		{
-			smethod_15((FileDialog)openFileDialog, Class178.smethod_0(497));
+			smethod_15((FileDialog)openFileDialog, "DLL Files|*.dll");
 			if (smethod_16((CommonDialog)openFileDialog) != DialogResult.OK)
 			{
 				return;
@@ -237,7 +237,7 @@ public sealed class GForm2 : Form
 					{
 						smethod_15((FileDialog)saveFileDialog, smethod_19((FileDialog)openFileDialog));
 						smethod_21((FileDialog)saveFileDialog, smethod_20(smethod_17((FileDialog)openFileDialog)));
-						smethod_24((FileDialog)saveFileDialog, smethod_23(smethod_22(smethod_17((FileDialog)openFileDialog)), Class178.smethod_0(3096)));
+						smethod_24((FileDialog)saveFileDialog, smethod_23(smethod_22(smethod_17((FileDialog)openFileDialog)), "_Scrambled.dll"));
 						if (smethod_16((CommonDialog)saveFileDialog) != DialogResult.OK)
 						{
 							return;
@@ -263,7 +263,7 @@ public sealed class GForm2 : Form
 						{
 							Class171.smethod_95(gClass);
 							Class171.smethod_362(smethod_17((FileDialog)saveFileDialog), gClass);
-							smethod_12(Class178.smethod_0(3117), Class178.smethod_0(599), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+							smethod_12("The specified DLL has been successfully scrambled!", "Extreme Injector v3", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
 						}
 						finally
 						{
@@ -291,7 +291,7 @@ public sealed class GForm2 : Form
 			}
 			catch (Exception exception_)
 			{
-				smethod_12(smethod_23(Class178.smethod_0(3186), smethod_26(exception_)), Class178.smethod_0(599), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+				smethod_12(smethod_23("An error occurred while trying to scramble the specified file:\n\n", smethod_26(exception_)), "Extreme Injector v3", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 			}
 		}
 		finally
@@ -319,22 +319,22 @@ public sealed class GForm2 : Form
 			try
 			{
 				Class171.smethod_95(gClass);
-				string string_ = Class178.smethod_0(3275);
+				string string_ = "Extreme Injector";
 				Encoding encoding_ = smethod_27();
 				Class171.smethod_262(encoding_, gClass, string_);
-				string_ = Class178.smethod_0(3300);
+				string_ = "ExtremeInjector";
 				encoding_ = smethod_27();
 				Class171.smethod_262(encoding_, gClass, string_);
-				string string_2 = Class178.smethod_0(3321);
+				string string_2 = "master131";
 				Encoding encoding_2 = smethod_27();
 				Class171.smethod_184(encoding_2, gClass, string_2);
-				string_2 = Class178.smethod_0(3321);
+				string_2 = "master131";
 				encoding_2 = smethod_28();
 				Class171.smethod_184(encoding_2, gClass, string_2);
-				string_2 = Class178.smethod_0(3275);
+				string_2 = "Extreme Injector";
 				encoding_2 = smethod_28();
 				Class171.smethod_184(encoding_2, gClass, string_2);
-				string string_3 = Class171.smethod_146(Class178.smethod_0(93));
+				string string_3 = Class171.smethod_146(".exe");
 				Class12.smethod_1();
 				MemoryStream memoryStream = smethod_29();
 				Class171.smethod_58(gClass, (Stream)memoryStream);
@@ -345,7 +345,7 @@ public sealed class GForm2 : Form
 			}
 			catch (Exception exception_)
 			{
-				smethod_12(smethod_23(Class178.smethod_0(3334), smethod_26(exception_)), Class178.smethod_0(599), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+				smethod_12(smethod_23("An error occurred while trying to start in secure mode:\n\n", smethod_26(exception_)), "Extreme Injector v3", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 			}
 			finally
 			{
@@ -400,7 +400,7 @@ public sealed class GForm2 : Form
 		{
 			smethod_25((IDisposable)icontainer_0);
 		}
-		Dispose(disposing);
+		base.Dispose(disposing);
 	}
 
 	static Assembly smethod_0()
@@ -436,11 +436,6 @@ public sealed class GForm2 : Form
 	static Type smethod_6(RuntimeTypeHandle runtimeTypeHandle_0)
 	{
 		return Type.GetTypeFromHandle(runtimeTypeHandle_0);
-	}
-
-	FieldInfo[] method_16()
-	{
-		return ((Type)(object)this).GetFields();
 	}
 
 	static int smethod_7(ListControl listControl_0)

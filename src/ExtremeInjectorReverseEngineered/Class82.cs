@@ -96,7 +96,7 @@ internal abstract class Class82
 			{
 				Class171.smethod_383(this);
 			}
-			Class82.________________________________________();
+			________________________________________();
 		}
 		return method_2() != IntPtr.Zero;
 	}
@@ -126,9 +126,9 @@ internal abstract class Class82
 			{
 				return;
 			}
-			throw smethod_0(Class178.smethod_0(10167));
+			throw smethod_0("Unable to read entire buffer from the specified pointer.");
 		}
-		throw smethod_0(Class178.smethod_0(10098));
+		throw smethod_0("Unable to read memory from the specified pointer.");
 	}
 
 	protected void method_9(IntPtr intptr_1, IntPtr intptr_2, UIntPtr uintptr_0)
@@ -138,7 +138,7 @@ internal abstract class Class82
 
 	protected internal unsafe T[] method_10<T>(IntPtr intptr_1, int int_1)
 	{
-		Class82.________________________________________();
+		________________________________________();
 		Type type = smethod_1(typeof(T).TypeHandle);
 		if ((object)type != smethod_1(typeof(byte).TypeHandle))
 		{
@@ -169,7 +169,7 @@ internal abstract class Class82
 
 	protected object method_12(Type type_0, IntPtr intptr_1)
 	{
-		Class82.________________________________________();
+		________________________________________();
 		int num = Class171.smethod_227(type_0);
 		IntPtr intPtr = smethod_2(num);
 		method_9(intptr_1, intPtr, (UIntPtr)(ulong)num);
@@ -180,7 +180,7 @@ internal abstract class Class82
 
 	protected internal bool method_13<T>(IntPtr intptr_1, T gparam_0)
 	{
-		Class82.________________________________________();
+		________________________________________();
 		int num = Class127.smethod_1<T>();
 		IntPtr intptr_2 = smethod_2(num);
 		smethod_5((object)gparam_0, intptr_2, bool_1: false);
@@ -206,7 +206,7 @@ internal abstract class Class82
 		{
 			if (!vmethod_3(intptr_2, (long)(ulong)uintptr_0, Class124.Enum34.flag_2, out var enum34_) || !vmethod_1(intptr_1, intptr_2, uintptr_0) || !method_14(intptr_2, (long)(ulong)uintptr_0, enum34_))
 			{
-				throw smethod_0(Class178.smethod_0(10244));
+				throw smethod_0("Unable to write buffer to the specified pointer.");
 			}
 			result = true;
 		}
@@ -263,7 +263,7 @@ internal abstract class Class82
 
 	protected internal unsafe bool method_16<T>(IntPtr intptr_1, T[] gparam_0)
 	{
-		Class82.________________________________________();
+		________________________________________();
 		int num = gparam_0.Length;
 		int num2 = Class127.smethod_1<T>();
 		if ((object)smethod_1(typeof(T).TypeHandle) != smethod_1(typeof(byte).TypeHandle))

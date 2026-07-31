@@ -305,7 +305,7 @@ internal sealed class Class89 : Class85
 		exception_0 = exception_1;
 	}
 
-	void ________________________________________()
+	protected override void ________________________________________()
 	{
 		if (method_2() == IntPtr.Zero && method_0() != -1)
 		{
@@ -329,12 +329,12 @@ internal sealed class Class89 : Class85
 		if (!smethod_10(string_0))
 		{
 			Class171.smethod_254(this);
-			throw smethod_12(smethod_11(Class178.smethod_0(28151), string_0, Class178.smethod_0(3656)));
+			throw smethod_12(smethod_11("Unable to find the specified file for injection. (", string_0, ")"));
 		}
 		if (!method_8(method_19().method_0()))
 		{
 			Class171.smethod_254(this);
-			throw smethod_13(Class178.smethod_0(12662));
+			throw smethod_13("Unable to open the specified process for injection.");
 		}
 		if (!method_19().method_8())
 		{
@@ -375,11 +375,11 @@ internal sealed class Class89 : Class85
 
 	private bool method_37(Class172 class172_0, uint uint_0)
 	{
-		GClass1 gClass = Class171.smethod_42(method_19())[Class178.smethod_0(8549)];
+		GClass1 gClass = Class171.smethod_42(method_19())["ntdll.dll"];
 		if (gClass != null)
 		{
-			IntPtr intPtr = Class171.smethod_221(gClass, Class178.smethod_0(29026), bool_0: false);
-			IntPtr intPtr2 = Class171.smethod_221(gClass, Class178.smethod_0(29067), bool_0: false);
+			IntPtr intPtr = Class171.smethod_221(gClass, "RtlActivateActivationContext", bool_0: false);
+			IntPtr intPtr2 = Class171.smethod_221(gClass, "RtlDeactivateActivationContext", bool_0: false);
 			Class53 @class = new Class53();
 			Class47 class47_ = new Class47(@class, method_19());
 			Class58 class58_ = Class171.smethod_48(@class);
@@ -453,11 +453,11 @@ internal sealed class Class89 : Class85
 			Class171.smethod_331(class47_);
 			if (!Class171.smethod_234(@class, (Class84)this))
 			{
-				return Class171.smethod_127(this, (Exception)smethod_14(Class178.smethod_0(29108)));
+				return Class171.smethod_127(this, (Exception)smethod_14("Unable to call the entrypoint(s) of the DLL."));
 			}
 			return true;
 		}
-		return Class171.smethod_127(this, (Exception)smethod_12(Class178.smethod_0(12731)));
+		return Class171.smethod_127(this, (Exception)smethod_12("Unable to find ntdll.dll in the specified process."));
 	}
 
 	private IntPtr method_38(string string_0, Enum44 enum44_0)
@@ -560,43 +560,43 @@ internal sealed class Class89 : Class85
 		{
 			return true;
 		}
-		GClass1 gClass = Class171.smethod_42(method_19())[Class178.smethod_0(8549)];
+		GClass1 gClass = Class171.smethod_42(method_19())["ntdll.dll"];
 		if (gClass != null)
 		{
-			IntPtr intPtr = Class171.smethod_221(gClass, Class178.smethod_0(29169), bool_0: false);
+			IntPtr intPtr = Class171.smethod_221(gClass, "RtlUnwind", bool_0: false);
 			if (intPtr == IntPtr.Zero)
 			{
-				return Class171.smethod_127(this, (Exception)smethod_16(Class178.smethod_0(29182)));
+				return Class171.smethod_127(this, (Exception)smethod_16("Unable to find RtlUnwind inside ntdll.dll."));
 			}
 			byte[] byte_ = method_10<byte>(intPtr, 300);
-			int num = Class171.smethod_412(byte_, Class178.smethod_0(29239), Class178.smethod_0(29260), 0);
+			int num = Class171.smethod_412(byte_, "P\u00E8\u0000\u0000\u0000\u0000\u0084\u00C0\u000F\u0084", "xx????xxxx", 0);
 			if (num != -1)
 			{
 				num += 2;
 				int num2 = method_11<int>(intPtr.smethod_8(num));
 				IntPtr intptr_ = intPtr.smethod_8(num + num2 + 4);
 				byte_ = method_10<byte>(intptr_, 2);
-				if (Class171.smethod_335(Class178.smethod_0(29350), 0, byte_))
+				if (Class171.smethod_335("\u008B\u00FF", 0, byte_))
 				{
 					byte_ = method_10<byte>(intptr_, 200);
-					if ((num = Class171.smethod_373(byte_, Class178.smethod_0(29424), 0)) != -1)
+					if ((num = Class171.smethod_373(byte_, "\u00B0\u0001", 0)) != -1)
 					{
 						if (num == 0)
 						{
 							return true;
 						}
 						byte_ = method_10<byte>(intptr_.smethod_8(num), 50);
-						if ((num = Class171.smethod_412(byte_, Class178.smethod_0(29429), Class178.smethod_0(29438), 0)) == -1)
+						if ((num = Class171.smethod_412(byte_, "\u00C2\u0000\u0000", "x?x", 0)) == -1)
 						{
-							return Class171.smethod_127(this, (Exception)smethod_17(Class178.smethod_0(29443)));
+							return Class171.smethod_127(this, (Exception)smethod_17("Unable to find return size when patching SafeSEH."));
 						}
 						ushort ushort_ = smethod_18(byte_, num + 1);
 						if (!vmethod_3(intptr_, 5L, Class124.Enum34.flag_2, out var enum34_))
 						{
-							return Class171.smethod_127(this, (Exception)smethod_14(Class178.smethod_0(29512)));
+							return Class171.smethod_127(this, (Exception)smethod_14("Unable to unprotect the code required to disable SafeSEH."));
 						}
 						byte[] array = new byte[5];
-						smethod_19((Array)array, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+						smethod_19((Array)array, Class173.struct72_0);
 						byte[] array2 = array;
 						smethod_21((Array)smethod_20(ushort_), 0, (Array)array2, 3, 2);
 						bool flag = method_16(intptr_, array2);
@@ -604,15 +604,15 @@ internal sealed class Class89 : Class85
 						{
 							return true;
 						}
-						return Class171.smethod_127(this, (Exception)smethod_14(Class178.smethod_0(29589)));
+						return Class171.smethod_127(this, (Exception)smethod_14("Unable to write or protect the code required to disable SafeSEH."));
 					}
-					return Class171.smethod_127(this, (Exception)smethod_17(Class178.smethod_0(29359)));
+					return Class171.smethod_127(this, (Exception)smethod_17("Incorrect method detected when patching SafeSEH."));
 				}
-				return Class171.smethod_127(this, (Exception)smethod_17(Class178.smethod_0(29359)));
+				return Class171.smethod_127(this, (Exception)smethod_17("Incorrect method detected when patching SafeSEH."));
 			}
-			return Class171.smethod_127(this, (Exception)smethod_17(Class178.smethod_0(29277)));
+			return Class171.smethod_127(this, (Exception)smethod_17("Unable to find the pattern required to patch SafeSEH."));
 		}
-		return Class171.smethod_127(this, (Exception)smethod_12(Class178.smethod_0(12731)));
+		return Class171.smethod_127(this, (Exception)smethod_12("Unable to find ntdll.dll in the specified process."));
 	}
 
 	private bool method_41(Class172 class172_0)
@@ -637,7 +637,7 @@ internal sealed class Class89 : Class85
 			{
 				continue;
 			}
-			return Class171.smethod_127(this, (Exception)smethod_14(Class178.smethod_0(29678)));
+			return Class171.smethod_127(this, (Exception)smethod_14("Unable to apply proper protection to the image sections."));
 		}
 		return true;
 	}
@@ -674,14 +674,14 @@ internal sealed class Class89 : Class85
 								intptr_ = intptr_.smethod_8(Class171.smethod_73(method_19()));
 								continue;
 							}
-							return Class171.smethod_127(this, (Exception)new AccessViolationException(Class178.smethod_0(29882)));
+							return Class171.smethod_127(this, (Exception)new AccessViolationException("Unable to write the address into the import address table."));
 						}
-						return Class171.smethod_127(this, (Exception)new MissingMethodException(Class178.smethod_0(29808) + (item.method_7() ? item.method_2().ToString() : item.method_4()) + Class178.smethod_0(29853) + text));
+						return Class171.smethod_127(this, (Exception)new MissingMethodException("Unable to resolve the function '" + (item.method_7() ? item.method_2().ToString() : item.method_4()) + "' inside the module: " + text));
 					}
 					num++;
 					continue;
 				}
-				return Class171.smethod_127(this, smethod_23(smethod_22(Class178.smethod_0(29755), text)));
+				return Class171.smethod_127(this, smethod_23(smethod_22("Unable to find the specified module: ", text)));
 			}
 			return true;
 		}
@@ -700,7 +700,7 @@ internal sealed class Class89 : Class85
 		if (@class.method_16() == null && (IntPtr)(long)class172_0.method_0().method_6().method_3()
 			.imethod_17() != intPtr)
 		{
-			return Class171.smethod_127(this, (Exception)new InvalidOperationException(Class178.smethod_0(29963) + class172_0.method_6()));
+			return Class171.smethod_127(this, (Exception)new InvalidOperationException("Unable to relocate image because base relocation directory is not present in: " + class172_0.method_6()));
 		}
 		if (@class.method_16() != null)
 		{
@@ -717,12 +717,12 @@ internal sealed class Class89 : Class85
 					{
 						if (item2.method_2() != GEnum0.Dir64)
 						{
-							return Class171.smethod_127(this, (Exception)new InvalidOperationException(Class178.smethod_0(30129) + item2.method_2()));
+							return Class171.smethod_127(this, (Exception)new InvalidOperationException("Unrecognised base relocation type encountered: " + item2.method_2()));
 						}
 						IntPtr intPtr2 = method_11<IntPtr>(intptr_);
 						if (!method_13(intptr_, intPtr2.smethod_9(num)))
 						{
-							return Class171.smethod_127(this, (Exception)new AccessViolationException(Class178.smethod_0(30068)));
+							return Class171.smethod_127(this, (Exception)new AccessViolationException("Unable to write memory for relocated block."));
 						}
 					}
 					else
@@ -730,7 +730,7 @@ internal sealed class Class89 : Class85
 						uint num2 = method_11<uint>(intptr_);
 						if (!method_13(intptr_, (uint)(num2 + num)))
 						{
-							return Class171.smethod_127(this, (Exception)new AccessViolationException(Class178.smethod_0(30068)));
+							return Class171.smethod_127(this, (Exception)new AccessViolationException("Unable to write memory for relocated block."));
 						}
 					}
 				}
@@ -746,11 +746,11 @@ internal sealed class Class89 : Class85
 		Class154 @class = class172_0.method_0();
 		if (!method_16(intptr_, Class171.smethod_8((long)@class.method_6().method_3().imethod_31(), @class, 0L)))
 		{
-			return Class171.smethod_127(this, (Exception)smethod_14(Class178.smethod_0(30194)));
+			return Class171.smethod_127(this, (Exception)smethod_14("Unable to write the PE header to the process."));
 		}
 		if (!method_14(intptr_, @class.method_6().method_3().imethod_31(), Class124.Enum34.flag_5))
 		{
-			return Class171.smethod_127(this, (Exception)smethod_14(Class178.smethod_0(30255)));
+			return Class171.smethod_127(this, (Exception)smethod_14("Unable to set protection for the PE header."));
 		}
 		foreach (GClass5 item in @class.method_8())
 		{
@@ -761,7 +761,7 @@ internal sealed class Class89 : Class85
 				long long_2 = item.method_6();
 				if (!method_16(intptr_2, Class171.smethod_8(long_2, @class, long_)))
 				{
-					return Class171.smethod_127(this, (Exception)smethod_14(Class178.smethod_0(30316)));
+					return Class171.smethod_127(this, (Exception)smethod_14("Unable to write memory for the PE section."));
 				}
 			}
 		}
@@ -859,9 +859,9 @@ internal sealed class Class89 : Class85
 		return BitConverter.ToUInt16(byte_0, int_1);
 	}
 
-	static void smethod_19(Array array_0, RuntimeFieldHandle runtimeFieldHandle_0)
+	static void smethod_19(Array array_0, byte[] byte_0)
 	{
-		RuntimeHelpers.InitializeArray(array_0, runtimeFieldHandle_0);
+		Buffer.BlockCopy(byte_0, 0, array_0, 0, byte_0.Length);
 	}
 
 	static byte[] smethod_20(ushort ushort_0)

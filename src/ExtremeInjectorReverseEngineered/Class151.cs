@@ -206,10 +206,10 @@ internal sealed class Class151
 				Class171.smethod_156(class5_0, long_);
 				@class = new Class153();
 				string string_ = Class171.smethod_397(class5_0);
-				@class.method_1(smethod_6(smethod_5(string_, 0, smethod_4(string_, '.')), Class178.smethod_0(10075)));
+				@class.method_1(smethod_6(smethod_5(string_, 0, smethod_4(string_, '.')), ".dll"));
 				int num9 = smethod_4(string_, '.') + 1;
 				string text2 = smethod_5(string_, num9, smethod_7(string_) - num9);
-				if (smethod_8(string_, Class178.smethod_0(10084)))
+				if (smethod_8(string_, "#"))
 				{
 					@class.method_5(ushort.Parse(smethod_9(text2, 1)));
 				}

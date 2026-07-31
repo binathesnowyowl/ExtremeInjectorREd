@@ -9,7 +9,7 @@ internal sealed class Class44<T> : Comparer<T>
 	{
 		if (comparison_1 == null)
 		{
-			throw new ArgumentNullException(Class178.smethod_0(4439));
+			throw new ArgumentNullException("comparison");
 		}
 		comparison_0 = comparison_1;
 	}

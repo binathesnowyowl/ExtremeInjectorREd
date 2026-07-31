@@ -38,14 +38,7 @@ internal sealed class Class53 : IDisposable
 
 	~Class53()
 	{
-		try
-		{
-			((IDisposable)this).Dispose();
-		}
-		finally
-		{
-			base.Finalize();
-		}
+		((IDisposable)this).Dispose();
 	}
 
 	void IDisposable.Dispose()

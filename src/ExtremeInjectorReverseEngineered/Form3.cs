@@ -26,9 +26,9 @@ internal sealed class Form3 : Form
 		{
 			smethod_1(form3_0.progressBar_0, smethod_0((ProgressChangedEventArgs)downloadProgressChangedEventArgs_0));
 			string text = null;
-			if (smethod_3((NameValueCollection)smethod_2((WebClient)form3_0.class20_0), Class178.smethod_0(3814)) != null)
+			if (smethod_3((NameValueCollection)smethod_2((WebClient)form3_0.class20_0), "Content-Disposition") != null)
 			{
-				text = smethod_5(smethod_4(smethod_3((NameValueCollection)smethod_2((WebClient)form3_0.class20_0), Class178.smethod_0(3814))));
+				text = smethod_5(smethod_4(smethod_3((NameValueCollection)smethod_2((WebClient)form3_0.class20_0), "Content-Disposition")));
 			}
 			if (smethod_6(text))
 			{
@@ -40,12 +40,12 @@ internal sealed class Form3 : Form
 			}
 			smethod_14((Control)form3_0.label_0, smethod_13(new string[7]
 			{
-				Class178.smethod_0(3843),
-				text, smethod_0(3860),
+				"Downloading ",
+				text, "... [",
 				Class171.smethod_434(smethod_11(downloadProgressChangedEventArgs_0)),
-				Class178.smethod_0(3869),
+				"/",
 				Class171.smethod_434(smethod_12(downloadProgressChangedEventArgs_0)),
-				Class178.smethod_0(3874)
+				"]"
 			}));
 		}
 
@@ -138,104 +138,17 @@ internal sealed class Form3 : Form
 		{
 			if (smethod_0((AsyncCompletedEventArgs)downloadDataCompletedEventArgs_0) != null)
 			{
-				smethod_3((IWin32Window)form3_0, smethod_2(Class178.smethod_0(3879), smethod_1(smethod_0((AsyncCompletedEventArgs)downloadDataCompletedEventArgs_0))), Class178.smethod_0(599), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+				smethod_3((IWin32Window)form3_0, smethod_2("An error occurred while downloading the required files:\n\n", smethod_1(smethod_0((AsyncCompletedEventArgs)downloadDataCompletedEventArgs_0))), "Extreme Injector v3", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 				smethod_4((Form)form3_0);
 				return;
 			}
 			smethod_5(form3_0.progressBar_0, 100);
-			smethod_6((WaitCallback)delegate
+			WaitCallback waitCallback;
+			if ((waitCallback = waitCallback_0) == null)
 			{
-				bool flag = true;
-				if (form3_0.bool_0)
-				{
-					smethod_7((Control)form3_0, (Delegate)(MethodInvoker)delegate
-					{
-						Form3.smethod_7((Control)form3_0.label_0, Form3.smethod_6(Class178.smethod_0(1847), form3_0.string_2, Class178.smethod_0(1864)));
-					});
-					try
-					{
-						string string_ = smethod_10(smethod_8(), smethod_9());
-						if (!smethod_11(string_))
-						{
-							smethod_12(string_);
-						}
-						string_ = smethod_10(string_, form3_0.string_2);
-						smethod_14(string_, smethod_13(downloadDataCompletedEventArgs_0));
-						Process process = smethod_15(string_);
-						if (process != null)
-						{
-							smethod_16(process);
-							if (smethod_17(process) != 0)
-							{
-								throw smethod_19(smethod_18((object)Class178.smethod_0(3956), (object)smethod_17(process)));
-							}
-							smethod_20(100);
-							smethod_21(string_);
-						}
-					}
-					catch (Exception exception_)
-					{
-						smethod_22(smethod_2(Class178.smethod_0(4029), smethod_1(exception_)), Class178.smethod_0(599), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-						flag = false;
-					}
-				}
-				else
-				{
-					smethod_7((Control)form3_0, (Delegate)(MethodInvoker)delegate
-					{
-						Form3.smethod_7((Control)form3_0.label_0, Class178.smethod_0(1869));
-					});
-					MemoryStream memoryStream = smethod_23(smethod_13(downloadDataCompletedEventArgs_0));
-					try
-					{
-						ZipFile val = smethod_24((Stream)memoryStream);
-						try
-						{
-							IEnumerator<ZipEntry> enumerator = smethod_25(val);
-							try
-							{
-								while (smethod_27((IEnumerator)enumerator))
-								{
-									ZipEntry current = enumerator.Current;
-									try
-									{
-										smethod_26(current, form3_0.string_1, (ExtractExistingFileAction)1);
-									}
-									catch
-									{
-									}
-								}
-							}
-							finally
-							{
-								if (enumerator != null)
-								{
-									smethod_28((IDisposable)enumerator);
-								}
-							}
-						}
-						finally
-						{
-							if (val != null)
-							{
-								smethod_28((IDisposable)val);
-							}
-						}
-					}
-					finally
-					{
-						if (memoryStream != null)
-						{
-							smethod_28((IDisposable)memoryStream);
-						}
-					}
-				}
-				if (flag)
-				{
-					smethod_22(Class178.smethod_0(4102), Class178.smethod_0(599), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
-				}
-				smethod_7((Control)form3_0, (Delegate)new MethodInvoker(form3_0.Close));
-			});
+				waitCallback = (waitCallback_0 = new WaitCallback(method_1));
+			}
+			smethod_6(waitCallback);
 		}
 
 		internal void method_1(object object_0)
@@ -245,7 +158,7 @@ internal sealed class Form3 : Form
 			{
 				smethod_7((Control)form3_0, (Delegate)(MethodInvoker)delegate
 				{
-					Form3.smethod_7((Control)form3_0.label_0, Form3.smethod_6(Class178.smethod_0(1847), form3_0.string_2, Class178.smethod_0(1864)));
+					Form3.smethod_7((Control)form3_0.label_0, Form3.smethod_6("Installing ", form3_0.string_2, "..."));
 				});
 				try
 				{
@@ -262,7 +175,7 @@ internal sealed class Form3 : Form
 						smethod_16(process);
 						if (smethod_17(process) != 0)
 						{
-							throw smethod_19(smethod_18((object)Class178.smethod_0(3956), (object)smethod_17(process)));
+							throw smethod_19(smethod_18((object)"The setup did not complete successfully. Exit code: ", (object)smethod_17(process)));
 						}
 						smethod_20(100);
 						smethod_21(string_);
@@ -270,7 +183,7 @@ internal sealed class Form3 : Form
 				}
 				catch (Exception exception_)
 				{
-					smethod_22(smethod_2(Class178.smethod_0(4029), smethod_1(exception_)), Class178.smethod_0(599), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+					smethod_22(smethod_2("A problem ocurred while saving or running the setup:\n\n", smethod_1(exception_)), "Extreme Injector v3", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 					flag = false;
 				}
 			}
@@ -278,7 +191,7 @@ internal sealed class Form3 : Form
 			{
 				smethod_7((Control)form3_0, (Delegate)(MethodInvoker)delegate
 				{
-					Form3.smethod_7((Control)form3_0.label_0, Class178.smethod_0(1869));
+					Form3.smethod_7((Control)form3_0.label_0, "Extracting contents...");
 				});
 				MemoryStream memoryStream = smethod_23(smethod_13(downloadDataCompletedEventArgs_0));
 				try
@@ -327,7 +240,7 @@ internal sealed class Form3 : Form
 			}
 			if (flag)
 			{
-				smethod_22(Class178.smethod_0(4102), Class178.smethod_0(599), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+				smethod_22("The dependency installation has completed successfully!", "Extreme Injector v3", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
 			}
 			smethod_7((Control)form3_0, (Delegate)new MethodInvoker(form3_0.Close));
 		}
@@ -504,141 +417,18 @@ internal sealed class Form3 : Form
 
 	private void method_0(object sender, DownloadProgressChangedEventArgs e)
 	{
-		smethod_2((Control)this, (Delegate)(MethodInvoker)delegate
-		{
-			Class35.smethod_1(progressBar_0, Class35.smethod_0((ProgressChangedEventArgs)e));
-			string text = null;
-			if (Class35.smethod_3((NameValueCollection)Class35.smethod_2((WebClient)class20_0), Class178.smethod_0(3814)) != null)
-			{
-				text = Class35.smethod_5(Class35.smethod_4(Class35.smethod_3((NameValueCollection)Class35.smethod_2((WebClient)class20_0), Class178.smethod_0(3814))));
-			}
-			if (Class35.smethod_6(text))
-			{
-				text = string_2;
-			}
-			if (Class35.smethod_6(text))
-			{
-				text = Class35.smethod_10(Class35.smethod_9(Class35.smethod_8(Class35.smethod_7(string_0))));
-			}
-			Class35.smethod_14((Control)label_0, Class35.smethod_13(new string[7]
-			{
-				Class178.smethod_0(3843),
-				text, smethod_0(3860),
-				Class171.smethod_434(Class35.smethod_11(e)),
-				Class178.smethod_0(3869),
-				Class171.smethod_434(Class35.smethod_12(e)),
-				Class178.smethod_0(3874)
-			}));
-		});
+		Class35 @class = new Class35();
+		@class.form3_0 = this;
+		@class.downloadProgressChangedEventArgs_0 = e;
+		smethod_2(this, new MethodInvoker(@class.method_0));
 	}
 
 	private void method_1(object sender, DownloadDataCompletedEventArgs e)
 	{
-		smethod_2((Control)this, (Delegate)(MethodInvoker)delegate
-		{
-			if (Class36.smethod_0((AsyncCompletedEventArgs)e) != null)
-			{
-				Class36.smethod_3((IWin32Window)this, Class36.smethod_2(Class178.smethod_0(3879), Class36.smethod_1(Class36.smethod_0((AsyncCompletedEventArgs)e))), Class178.smethod_0(599), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-				Class36.smethod_4((Form)this);
-			}
-			else
-			{
-				Class36.smethod_5(progressBar_0, 100);
-				Class36.smethod_6((WaitCallback)delegate
-				{
-					bool flag = true;
-					if (bool_0)
-					{
-						Class36.smethod_7((Control)this, (Delegate)(MethodInvoker)delegate
-						{
-							smethod_7((Control)label_0, smethod_6(Class178.smethod_0(1847), string_2, Class178.smethod_0(1864)));
-						});
-						try
-						{
-							string text = Class36.smethod_10(Class36.smethod_8(), Class36.smethod_9());
-							if (!Class36.smethod_11(text))
-							{
-								Class36.smethod_12(text);
-							}
-							text = Class36.smethod_10(text, string_2);
-							Class36.smethod_14(text, Class36.smethod_13(e));
-							Process process = Class36.smethod_15(text);
-							if (process != null)
-							{
-								Class36.smethod_16(process);
-								if (Class36.smethod_17(process) != 0)
-								{
-									throw Class36.smethod_19(Class36.smethod_18((object)Class178.smethod_0(3956), (object)Class36.smethod_17(process)));
-								}
-								Class36.smethod_20(100);
-								Class36.smethod_21(text);
-							}
-						}
-						catch (Exception exception_)
-						{
-							Class36.smethod_22(Class36.smethod_2(Class178.smethod_0(4029), Class36.smethod_1(exception_)), Class178.smethod_0(599), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-							flag = false;
-						}
-					}
-					else
-					{
-						Class36.smethod_7((Control)this, (Delegate)(MethodInvoker)delegate
-						{
-							smethod_7((Control)label_0, Class178.smethod_0(1869));
-						});
-						MemoryStream memoryStream = Class36.smethod_23(Class36.smethod_13(e));
-						try
-						{
-							ZipFile val = Class36.smethod_24((Stream)memoryStream);
-							try
-							{
-								IEnumerator<ZipEntry> enumerator = Class36.smethod_25(val);
-								try
-								{
-									while (Class36.smethod_27((IEnumerator)enumerator))
-									{
-										ZipEntry current = enumerator.Current;
-										try
-										{
-											Class36.smethod_26(current, string_1, (ExtractExistingFileAction)1);
-										}
-										catch
-										{
-										}
-									}
-								}
-								finally
-								{
-									if (enumerator != null)
-									{
-										Class36.smethod_28((IDisposable)enumerator);
-									}
-								}
-							}
-							finally
-							{
-								if (val != null)
-								{
-									Class36.smethod_28((IDisposable)val);
-								}
-							}
-						}
-						finally
-						{
-							if (memoryStream != null)
-							{
-								Class36.smethod_28((IDisposable)memoryStream);
-							}
-						}
-					}
-					if (flag)
-					{
-						Class36.smethod_22(Class178.smethod_0(4102), Class178.smethod_0(599), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
-					}
-					Class36.smethod_7((Control)this, (Delegate)new MethodInvoker(base.Close));
-				});
-			}
-		});
+		Class36 @class = new Class36();
+		@class.form3_0 = this;
+		@class.downloadDataCompletedEventArgs_0 = e;
+		smethod_2(this, new MethodInvoker(@class.method_0));
 	}
 
 	internal void method_2(object sender, EventArgs e)
@@ -650,13 +440,13 @@ internal sealed class Form3 : Form
 				bool flag = false;
 				try
 				{
-					string string_ = smethod_8(string_0, Class178.smethod_0(1902), Class178.smethod_0(1915));
-					IEnumerator enumerator = smethod_11(smethod_10(smethod_9((WebClient)class20_0, string_), Class178.smethod_0(1936)));
+					string string_ = smethod_8(string_0, "/details.", "/confirmation.");
+					IEnumerator enumerator = smethod_11(smethod_10(smethod_9((WebClient)class20_0, string_), "<a href=\"(?<link>[^\"]+)"));
 					try
 					{
 						while (smethod_19(enumerator))
 						{
-							string string_2 = smethod_15((Capture)smethod_14(smethod_13((Match)smethod_12(enumerator)), Class178.smethod_0(1969)));
+							string string_2 = smethod_15((Capture)smethod_14(smethod_13((Match)smethod_12(enumerator)), "link"));
 							if (smethod_16(string_2, this.string_2, StringComparison.OrdinalIgnoreCase) != -1)
 							{
 								flag = true;
@@ -678,7 +468,7 @@ internal sealed class Form3 : Form
 				}
 				if (!flag)
 				{
-					smethod_20(smethod_6(Class178.smethod_0(1978), this.string_2, Class178.smethod_0(2023)), Class178.smethod_0(599), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+					smethod_20(smethod_6("When the page appears, download \"", this.string_2, "\" and install it before injection."), "Extreme Injector v3", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
 					smethod_21(string_0);
 				}
 			}
@@ -700,19 +490,19 @@ internal sealed class Form3 : Form
 		{
 			smethod_5((IDisposable)icontainer_0);
 		}
-		Dispose(disposing);
+		base.Dispose(disposing);
 	}
 
 	[CompilerGenerated]
 	private void method_4()
 	{
-		smethod_7((Control)label_0, smethod_6(Class178.smethod_0(1847), string_2, Class178.smethod_0(1864)));
+		smethod_7((Control)label_0, smethod_6("Installing ", string_2, "..."));
 	}
 
 	[CompilerGenerated]
 	private void method_5()
 	{
-		smethod_7((Control)label_0, Class178.smethod_0(1869));
+		smethod_7((Control)label_0, "Extracting contents...");
 	}
 
 	[CompilerGenerated]
@@ -723,13 +513,13 @@ internal sealed class Form3 : Form
 			bool flag = false;
 			try
 			{
-				string string_ = smethod_8(string_0, Class178.smethod_0(1902), Class178.smethod_0(1915));
-				IEnumerator enumerator = smethod_11(smethod_10(smethod_9((WebClient)class20_0, string_), Class178.smethod_0(1936)));
+				string string_ = smethod_8(string_0, "/details.", "/confirmation.");
+				IEnumerator enumerator = smethod_11(smethod_10(smethod_9((WebClient)class20_0, string_), "<a href=\"(?<link>[^\"]+)"));
 				try
 				{
 					while (smethod_19(enumerator))
 					{
-						string string_2 = smethod_15((Capture)smethod_14(smethod_13((Match)smethod_12(enumerator)), Class178.smethod_0(1969)));
+						string string_2 = smethod_15((Capture)smethod_14(smethod_13((Match)smethod_12(enumerator)), "link"));
 						if (smethod_16(string_2, this.string_2, StringComparison.OrdinalIgnoreCase) != -1)
 						{
 							flag = true;
@@ -751,7 +541,7 @@ internal sealed class Form3 : Form
 			}
 			if (!flag)
 			{
-				smethod_20(smethod_6(Class178.smethod_0(1978), this.string_2, Class178.smethod_0(2023)), Class178.smethod_0(599), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+				smethod_20(smethod_6("When the page appears, download \"", this.string_2, "\" and install it before injection."), "Extreme Injector v3", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
 				smethod_21(string_0);
 			}
 		}

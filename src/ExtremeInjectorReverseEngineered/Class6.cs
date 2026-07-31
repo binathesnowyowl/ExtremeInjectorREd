@@ -27,7 +27,7 @@ internal class Class6 : Class5
 	{
 		if (vmethod_1())
 		{
-			Class6.________________________________________();
+			________________________________________();
 			return true;
 		}
 		return false;

@@ -10,7 +10,7 @@ internal abstract class Class54
 
 	static Class54()
 	{
-		delegate41_0 = Class51.smethod_0<Delegate41>(Class49.bool_0 ? Class178.smethod_0(8415) : Class178.smethod_0(8354));
+		delegate41_0 = Class51.smethod_0<Delegate41>(Class49.bool_0 ? "?getGlobal@MemoryManager@AsmJit@@SAPEAU12@XZ" : "?getGlobal@MemoryManager@AsmJit@@SAPAU12@XZ");
 	}
 
 	public abstract void vmethod_0(IntPtr intptr_0);

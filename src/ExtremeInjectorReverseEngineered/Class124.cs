@@ -68,7 +68,7 @@ internal static class Class124
 			return false;
 		}
 
-		bool Equals(object obj)
+		public override bool Equals(object obj)
 		{
 			if (obj is Struct36)
 			{
@@ -81,14 +81,14 @@ internal static class Class124
 			return false;
 		}
 
-		int GetHashCode()
+		public override int GetHashCode()
 		{
 			return smethod_0(this).GetHashCode();
 		}
 
-		string ToString()
+		public override string ToString()
 		{
-			return smethod_2((IFormatProvider)smethod_1(), Class178.smethod_0(31210), new object[4] { int_0, int_1, int_2, int_3 });
+			return smethod_2((IFormatProvider)smethod_1(), "{{Left={0},Top={1},Right={2},Bottom={3}}}", new object[4] { int_0, int_1, int_2, int_3 });
 		}
 
 		static CultureInfo smethod_1()
@@ -237,7 +237,7 @@ internal static class Class124
 
 		public IntPtr intptr_0;
 
-		string ToString()
+		public override string ToString()
 		{
 			return smethod_0(intptr_0, ushort_0 / 2);
 		}

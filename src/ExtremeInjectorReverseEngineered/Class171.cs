@@ -25,7 +25,7 @@ using Microsoft.Win32;
 
 internal sealed class Class171
 {
-	static void smethod_0(GClass4 gclass4_0)
+	internal static void smethod_0(GClass4 gclass4_0)
 	{
 		Class157 @class = gclass4_0.class154_0.method_6().method_3().imethod_49()[1];
 		long num = smethod_134(gclass4_0.class154_0, @class.method_0());
@@ -82,7 +82,7 @@ internal sealed class Class171
 		}
 	}
 
-	static long smethod_1(GClass4 gclass4_0, byte[] byte_0, long long_0 = 0L)
+	internal static long smethod_1(GClass4 gclass4_0, byte[] byte_0, long long_0 = 0L)
 	{
 		smethod_440(gclass4_0.class154_0.method_28(), long_0);
 		long num = smethod_447(gclass4_0.class154_0.method_28()) - byte_0.Length;
@@ -111,7 +111,7 @@ internal sealed class Class171
 		return smethod_442(gclass4_0.class154_0.method_28()) - num2 + num3;
 	}
 
-	static bool smethod_2(GClass2 gclass2_0)
+	internal static bool smethod_2(GClass2 gclass2_0)
 	{
 		if (Class127.bool_0 && Class127.bool_3)
 		{
@@ -132,7 +132,7 @@ internal sealed class Class171
 		return true;
 	}
 
-	static Class147 smethod_3(Class154 class154_0, Class5 class5_0)
+	internal static Class147 smethod_3(Class154 class154_0, Class5 class5_0)
 	{
 		Class157 @class = class154_0.method_6().method_3().imethod_49()[6];
 		if (@class.method_0() != 0 && @class.method_2() != 0)
@@ -152,7 +152,7 @@ internal sealed class Class171
 		return null;
 	}
 
-	static void smethod_4(Class10 class10_0, IntPtr intptr_0)
+	internal static void smethod_4(Class10 class10_0, IntPtr intptr_0)
 	{
 		if (Class127.bool_2)
 		{
@@ -172,9 +172,9 @@ internal sealed class Class171
 		DragAcceptFiles(intptr_0, bool_0: true);
 	}
 
-	static TypeBuilder smethod_5(ModuleBuilder moduleBuilder_0)
+	internal static TypeBuilder smethod_5(ModuleBuilder moduleBuilder_0)
 	{
-		TypeBuilder typeBuilder = smethod_452(moduleBuilder_0, smethod_451(smethod_418(), Class178.smethod_0(952), smethod_418()), TypeAttributes.NotPublic);
+		TypeBuilder typeBuilder = smethod_452(moduleBuilder_0, smethod_451(smethod_418(), ".", smethod_418()), TypeAttributes.NotPublic);
 		int num = smethod_453(Class9.random_0, 2, 20);
 		for (int i = 0; i < num; i++)
 		{
@@ -210,13 +210,13 @@ internal sealed class Class171
 		return typeBuilder;
 	}
 
-	static void smethod_6(GForm0.Class21 class21_0)
+	internal static void smethod_6(GForm0.Class21 class21_0)
 	{
 		smethod_171(class21_0.method_0());
 		Class12.smethod_1();
 	}
 
-	static bool smethod_7(Class5 class5_0, uint uint_0, out Class162 class162_0)
+	internal static bool smethod_7(Class5 class5_0, uint uint_0, out Class162 class162_0)
 	{
 		class162_0 = null;
 		if (uint_0 < 96)
@@ -271,7 +271,7 @@ internal sealed class Class171
 		return true;
 	}
 
-	static byte[] smethod_8(long long_0, Class154 class154_0L, long long_1)
+	internal static byte[] smethod_8(long long_0, Class154 class154_0, long long_1)
 	{
 		long long_2 = smethod_442(class154_0.method_28());
 		smethod_440(class154_0.method_28(), long_1);
@@ -291,105 +291,58 @@ internal sealed class Class171
 		}
 	}
 
-	static IEnumerable<Class138> smethod_9(Class138 class138_0)
+	internal static IEnumerable<Class138> smethod_9(Class138 class138_0)
 	{
-		return new Class136(-2)
+		Stack<Class138> stack = new Stack<Class138>();
+		stack.Push(class138_0);
+		while (stack.Count > 0)
 		{
-			class138_2 = class138_0
-		};
+			Class138 @class = stack.Pop();
+			yield return @class;
+			foreach (Class138 item in @class.method_6())
+			{
+				stack.Push(item);
+			}
+		}
 	}
 
-	static void smethod_10(GForm0 gform0_0)
+	internal static void smethod_10(GForm0 gform0_0)
 	{
-		GForm0.Class24 closure8_0 = new Class24();
-		closure8_0.gform0_0 = gform0_0;
-		closure8_0.class21_0 = smethod_153(gform0_0);
-		if (closure8_0.class21_0.Length == 0)
+		GForm0.Class24 @class = new GForm0.Class24();
+		@class.gform0_0 = gform0_0;
+		@class.class21_0 = smethod_153(gform0_0);
+		if (@class.class21_0.Length == 0)
 		{
 			return;
 		}
 		smethod_467(gform0_0.timer_0);
-		smethod_468((Control)gform0_0.button_5, bool_0: false);
-		smethod_468((Control)gform0_0.button_7, bool_0: false);
+		smethod_468(gform0_0.button_5, bool_0: false);
+		smethod_468(gform0_0.button_7, bool_0: false);
 		Class15 class15_ = Class12.class12_0.class15_0;
 		if (Class127.bool_11)
 		{
 			Enum4 enum4_ = Class12.class12_0.class14_0.Enum4_0;
 			if (enum4_ == Enum4.const_3 && !class15_.bool_0)
 			{
-				smethod_469((IWin32Window)gform0_0, Class178.smethod_0(10309), Class178.smethod_0(599), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+				smethod_469((IWin32Window)gform0_0, "It appears you are using a version of Windows that has not been properly tested with the LdrpLoadDll injection method. There is a chance that injection may fail or crash so use another injection method if it doesn't work and report the problem to me.", "Extreme Injector v3", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 				class15_.bool_0 = true;
 			}
 			else if (enum4_ == Enum4.const_4 && !class15_.bool_1)
 			{
-				smethod_469((IWin32Window)gform0_0, Class178.smethod_0(10647), Class178.smethod_0(599), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+				smethod_469((IWin32Window)gform0_0, "It appears you are using a version of Windows that has not been properly tested with the manual map injection method. There is a chance that injection may fail or crash so use another injection method if it doesn't work and report the problem to me. If it crashes, you may want to try ticking \"Disable SEH handler validation\" under Injection Method's Advanced settings.", "Extreme Injector v3", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 				class15_.bool_1 = true;
 			}
 		}
-		closure8_0.enum3_0 = Class12.class12_0.class14_0.injectorScrambleOptions_0.Detect();
-		if (closure8_0.enum3_0 != 0 && !class15_.bool_2)
+		@class.enum3_0 = Class12.class12_0.class14_0.injectorScrambleOptions_0.Detect();
+		if (@class.enum3_0 != Enum3.const_0 && !class15_.bool_2)
 		{
-			smethod_469((IWin32Window)gform0_0, Class178.smethod_0(11141), Class178.smethod_0(599), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+			smethod_469((IWin32Window)gform0_0, "It appears it's the first time you have used the scrambling feature. Sometimes scrambling may cause a DLL to stop working. If this happens, try lowering the scrambling preset (eg. Extreme -> Basic) or turn scrambling off completely.", "Extreme Injector v3", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 			class15_.bool_2 = true;
 		}
-		smethod_470((WaitCallback)delegate
-		{
-			GForm0.Class26 closure8_1 = new GForm0.Class26
-			{
-				class24_0 = closure8_0
-			};
-			smethod_208(closure8_0.gform0_0, Class12.class12_0.class14_0.int_1, Class178.smethod_0(3411));
-			closure8_1.bool_0 = false;
-			GForm0.Class21[] class21_ = closure8_0.class21_0;
-			IntPtr intptr_ = default(IntPtr);
-			foreach (GForm0.Class21 @class in class21_)
-			{
-				GForm0.Class25 closure8_2 = new GForm0.Class25
-				{
-					class26_0 = closure8_1
-				};
-				if (GForm0.Class24.smethod_0(smethod_238(@class)))
-				{
-					closure8_2.string_0 = GForm0.Class24.smethod_1(smethod_238(@class));
-					GForm0.Class24.smethod_2((Control)closure8_0.gform0_0, (Delegate)(Action)delegate
-					{
-						GForm0.Class25.smethod_1((Control)closure8_2.class26_0.class24_0.gform0_0.label_1, GForm0.Class25.smethod_0(Class178.smethod_0(3602), closure8_2.string_0, Class178.smethod_0(1864)));
-					});
-					GForm0 gform0_ = closure8_0.gform0_0;
-					string string_ = smethod_238(@class);
-					Enum3 enum3_ = closure8_0.enum3_0;
-					if (smethod_212(ref intptr_, gform0_, enum3_, string_))
-					{
-						closure8_2.class26_0.bool_0 = true;
-					}
-					if (closure8_2.class26_0.bool_0 && !GForm0.Class24.smethod_3(@class.method_0().string_1))
-					{
-						GForm0.Class24.smethod_2((Control)closure8_0.gform0_0, (Delegate)(Action)delegate
-						{
-							GForm0.Class25.smethod_1((Control)closure8_2.class26_0.class24_0.gform0_0.label_1, GForm0.Class25.smethod_0(Class178.smethod_0(3619), closure8_2.string_0, Class178.smethod_0(3656)));
-						});
-						try
-						{
-							closure8_2.class26_0.bool_0 = smethod_37(@class, intptr_, closure8_0.gform0_0);
-						}
-						catch (Exception exception_)
-						{
-							smethod_157(closure8_0.gform0_0, Class178.smethod_0(3464), exception_);
-							closure8_2.class26_0.bool_0 = false;
-						}
-					}
-					smethod_208(closure8_0.gform0_0, Class12.class12_0.class14_0.int_2, Class178.smethod_0(3533));
-				}
-			}
-			GForm0.Class24.smethod_2((Control)closure8_0.gform0_0, (Delegate)(Action)delegate
-			{
-				GForm0 gform0_2 = closure8_1.class24_0.gform0_0;
-				smethod_345(closure8_1.bool_0, gform0_2);
-			});
-		});
+		smethod_470(new WaitCallback(@class.method_0));
 	}
 
-	static Icon smethod_11(string string_0, Enum18 enum18_0)
+	internal static Icon smethod_11(string string_0, Enum18 enum18_0)
 	{
 		Class122.Struct35 struct35_ = default(Class122.Struct35);
 		Class122.Enum19 enum19_ = (Class122.Enum19)(0x110u | ((enum18_0 == Enum18.const_0) ? 1u : 0u));
@@ -464,7 +417,7 @@ internal sealed class Class171
 		}
 	}
 
-	static IntPtr smethod_13(ref Class124.Struct54 struct54_0)
+	internal static IntPtr smethod_13(ref Class124.Struct54 struct54_0)
 	{
 		IntPtr intptr_ = smethod_474(smethod_449(typeof(Class124.Struct54).TypeHandle).smethod_7() + 16);
 		intptr_ = intptr_.smethod_9(-intptr_.ToInt64() & 0xFL);
@@ -472,12 +425,12 @@ internal sealed class Class171
 		return intptr_;
 	}
 
-	static int smethod_14(Class179.Class182 class182_0)
+	internal static int smethod_14(Class179.Class182 class182_0)
 	{
 		return 32768 - class182_0.int_1;
 	}
 
-	static void smethod_15(Class47 class47_0)
+	internal static void smethod_15(Class47 class47_0)
 	{
 		if (class47_0.bool_0)
 		{
@@ -510,7 +463,7 @@ internal sealed class Class171
 		smethod_75(class47_0.class53_0, smethod_233(Class49.class63_57, 32L), Class49.class63_62);
 	}
 
-	static Class56.Struct12 smethod_16(Class56 class56_0)
+	internal static Class56.Struct12 smethod_16(Class56 class56_0)
 	{
 		return Class56.smethod_0<Class56.Struct6, Class56.Struct12>(class56_0.method_0());
 	}
@@ -519,20 +472,10 @@ internal sealed class Class171
 	{
 		fixed (byte* ptr3 = byte_0)
 		{
-			fixed (string text = string_0)
+			fixed (char* ptr = string_0)
 			{
-				char* ptr = (char*)(IntPtr)text;
-				if (ptr != null)
+				fixed (char* ptr2 = string_1)
 				{
-					ptr = (char*)((byte*)ptr + smethod_475());
-				}
-				fixed (string text2 = string_1)
-				{
-					char* ptr2 = (char*)(IntPtr)text2;
-					if (ptr2 != null)
-					{
-						ptr2 = (char*)((byte*)ptr2 + smethod_475());
-					}
 					byte b = (byte)(*ptr);
 					byte* ptr4 = ptr3 + int_0;
 					byte* ptr5 = ptr3 + byte_0.Length - smethod_476(string_0);
@@ -601,13 +544,12 @@ internal sealed class Class171
 						}
 					}
 				}
-				text2 = null;
 			}
 		}
 		return -1;
 	}
 
-	static int smethod_18(Type type_0)
+	internal static int smethod_18(Type type_0)
 	{
 		if ((object)type_0 == smethod_449(typeof(char).TypeHandle))
 		{
@@ -621,23 +563,23 @@ internal sealed class Class171
 	}
 
 	[DllImport("ntdll.dll")]
-	static extern uint RtlDosApplyFileIsolationRedirection_Ustr(uint uint_0, ref Class124.Struct42 struct42_0, ref Class124.Struct42 struct42_1, ref Class124.Struct42 struct42_2, ref Class124.Struct42 struct42_3, ref IntPtr intptr_0, IntPtr intptr_1, UIntPtr uintptr_0, UIntPtr uintptr_1);
+	internal static extern uint RtlDosApplyFileIsolationRedirection_Ustr(uint uint_0, ref Class124.Struct42 struct42_0, ref Class124.Struct42 struct42_1, ref Class124.Struct42 struct42_2, ref Class124.Struct42 struct42_3, ref IntPtr intptr_0, IntPtr intptr_1, UIntPtr uintptr_0, UIntPtr uintptr_1);
 
-	static bool smethod_19(Class154 class154_0)
+	internal static bool smethod_19(Class154 class154_0)
 	{
 		return class154_0.method_6().method_3().imethod_0() == 267;
 	}
 
-	static void smethod_20(Class53 class53_0)
+	internal static void smethod_20(Class53 class53_0)
 	{
 		if (!class53_0.method_0() && !Class49.bool_0)
 		{
-			throw smethod_479(Class178.smethod_0(11455));
+			throw smethod_479("This instruction is only available in x64 mode.");
 		}
 		smethod_31(class53_0, Enum7.const_466);
 	}
 
-	static List<Class79> smethod_21()
+	internal static List<Class79> smethod_21()
 	{
 		List<Class79> list = new List<Class79>();
 		int num = 65536;
@@ -678,7 +620,7 @@ internal sealed class Class171
 		return list;
 	}
 
-	static void smethod_22(Form0 form0_0)
+	internal static void smethod_22(Form0 form0_0)
 	{
 		form0_0.groupBox_0 = smethod_482();
 		form0_0.button_0 = smethod_483();
@@ -706,26 +648,26 @@ internal sealed class Class171
 		smethod_493(smethod_492((Control)form0_0.groupBox_0), (Control)form0_0.comboBox_0);
 		smethod_493(smethod_492((Control)form0_0.groupBox_0), (Control)form0_0.label_0);
 		form0_0.groupBox_0.Location = new Point(12, 12);
-		form0_0.groupBox_0.Name = Class178.smethod_0(11520);
+		form0_0.groupBox_0.Name = "exportGroupBox";
 		form0_0.groupBox_0.Size = new Size(246, 256);
 		form0_0.groupBox_0.TabIndex = 0;
 		form0_0.groupBox_0.TabStop = false;
-		form0_0.groupBox_0.Text = Class178.smethod_0(11541);
+		form0_0.groupBox_0.Text = "Export Options";
 		form0_0.button_0.Location = new Point(188, 227);
-		form0_0.button_0.Name = Class178.smethod_0(11562);
+		form0_0.button_0.Name = "addButton";
 		form0_0.button_0.Size = new Size(51, 23);
 		form0_0.button_0.TabIndex = 8;
-		form0_0.button_0.Text = Class178.smethod_0(11575);
+		form0_0.button_0.Text = "Add";
 		form0_0.button_0.UseVisualStyleBackColor = true;
 		form0_0.button_0.Click += new EventHandler(form0_0.method_7);
 		form0_0.textBox_0.Location = new Point(92, 228);
-		form0_0.textBox_0.Name = Class178.smethod_0(11580);
+		form0_0.textBox_0.Name = "argValueTextBox";
 		form0_0.textBox_0.Size = new Size(90, 22);
 		form0_0.textBox_0.TabIndex = 7;
 		form0_0.comboBox_2.DropDownStyle = ComboBoxStyle.DropDownList;
 		form0_0.comboBox_2.FormattingEnabled = true;
 		form0_0.comboBox_2.Location = new Point(10, 229);
-		form0_0.comboBox_2.Name = Class178.smethod_0(11601);
+		form0_0.comboBox_2.Name = "paramTypeComboBox";
 		form0_0.comboBox_2.Size = new Size(76, 21);
 		form0_0.comboBox_2.TabIndex = 6;
 		form0_0.dataGridView_0.AllowUserToAddRows = false;
@@ -736,7 +678,7 @@ internal sealed class Class171
 		form0_0.dataGridView_0.Columns.AddRange(form0_0.dataGridViewTextBoxColumn_0, form0_0.dataGridViewTextBoxColumn_1, form0_0.dataGridViewTextBoxColumn_2);
 		form0_0.dataGridView_0.Location = new Point(10, 124);
 		form0_0.dataGridView_0.MultiSelect = false;
-		form0_0.dataGridView_0.Name = Class178.smethod_0(11626);
+		form0_0.dataGridView_0.Name = "paramDataGridView";
 		form0_0.dataGridView_0.ReadOnly = true;
 		form0_0.dataGridView_0.RowHeadersVisible = false;
 		form0_0.dataGridView_0.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
@@ -745,62 +687,62 @@ internal sealed class Class171
 		form0_0.dataGridView_0.RowsAdded += new DataGridViewRowsAddedEventHandler(form0_0.method_8);
 		form0_0.dataGridView_0.RowsRemoved += new DataGridViewRowsRemovedEventHandler(form0_0.method_9);
 		form0_0.dataGridViewTextBoxColumn_0.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-		form0_0.dataGridViewTextBoxColumn_0.HeaderText = Class178.smethod_0(394);
-		form0_0.dataGridViewTextBoxColumn_0.Name = Class178.smethod_0(11651);
+		form0_0.dataGridViewTextBoxColumn_0.HeaderText = "";
+		form0_0.dataGridViewTextBoxColumn_0.Name = "NumberColumn";
 		form0_0.dataGridViewTextBoxColumn_0.ReadOnly = true;
 		form0_0.dataGridViewTextBoxColumn_0.Width = 19;
 		form0_0.dataGridViewTextBoxColumn_1.AutoSizeMode = DataGridViewAutoSizeColumnMode.AllCells;
-		form0_0.dataGridViewTextBoxColumn_1.HeaderText = Class178.smethod_0(11668);
-		form0_0.dataGridViewTextBoxColumn_1.Name = Class178.smethod_0(11677);
+		form0_0.dataGridViewTextBoxColumn_1.HeaderText = "Type";
+		form0_0.dataGridViewTextBoxColumn_1.Name = "TypeColumn";
 		form0_0.dataGridViewTextBoxColumn_1.ReadOnly = true;
 		form0_0.dataGridViewTextBoxColumn_1.Width = 55;
 		form0_0.dataGridViewTextBoxColumn_2.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-		form0_0.dataGridViewTextBoxColumn_2.HeaderText = Class178.smethod_0(11694);
-		form0_0.dataGridViewTextBoxColumn_2.Name = Class178.smethod_0(11703);
+		form0_0.dataGridViewTextBoxColumn_2.HeaderText = "Value";
+		form0_0.dataGridViewTextBoxColumn_2.Name = "ValueColumn";
 		form0_0.dataGridViewTextBoxColumn_2.ReadOnly = true;
 		form0_0.label_2.AutoSize = true;
 		form0_0.label_2.Location = new Point(7, 108);
-		form0_0.label_2.Name = Class178.smethod_0(11720);
+		form0_0.label_2.Name = "parametersLabel";
 		form0_0.label_2.Size = new Size(126, 13);
 		form0_0.label_2.TabIndex = 4;
-		form0_0.label_2.Text = Class178.smethod_0(11741);
+		form0_0.label_2.Text = "Parameters/Arguments:";
 		form0_0.comboBox_1.DropDownStyle = ComboBoxStyle.DropDownList;
 		form0_0.comboBox_1.FormattingEnabled = true;
 		form0_0.comboBox_1.Location = new Point(10, 80);
-		form0_0.comboBox_1.Name = Class178.smethod_0(11770);
+		form0_0.comboBox_1.Name = "callingConvComboBox";
 		form0_0.comboBox_1.Size = new Size(229, 21);
 		form0_0.comboBox_1.TabIndex = 3;
 		form0_0.comboBox_1.SelectedIndexChanged += new EventHandler(form0_0.method_6);
 		form0_0.label_1.AutoSize = true;
 		form0_0.label_1.Location = new Point(7, 64);
-		form0_0.label_1.Name = Class178.smethod_0(11799);
+		form0_0.label_1.Name = "callingConventionLabel";
 		form0_0.label_1.Size = new Size(109, 13);
 		form0_0.label_1.TabIndex = 2;
-		form0_0.label_1.Text = Class178.smethod_0(11832);
+		form0_0.label_1.Text = "Calling Convention:";
 		form0_0.comboBox_0.DropDownStyle = ComboBoxStyle.DropDownList;
 		form0_0.comboBox_0.FormattingEnabled = true;
 		form0_0.comboBox_0.Location = new Point(10, 37);
-		form0_0.comboBox_0.Name = Class178.smethod_0(11861);
+		form0_0.comboBox_0.Name = "exportFunctionComboBox";
 		form0_0.comboBox_0.Size = new Size(229, 21);
 		form0_0.comboBox_0.TabIndex = 1;
 		form0_0.comboBox_0.SelectedIndexChanged += new EventHandler(form0_0.method_5);
 		form0_0.label_0.AutoSize = true;
 		form0_0.label_0.Location = new Point(7, 21);
-		form0_0.label_0.Name = Class178.smethod_0(11894);
+		form0_0.label_0.Name = "exportFunctionLabel";
 		form0_0.label_0.Size = new Size(137, 13);
 		form0_0.label_0.TabIndex = 0;
-		form0_0.label_0.Text = Class178.smethod_0(11923);
+		form0_0.label_0.Text = "Export Function/Routine:";
 		form0_0.AutoScaleDimensions = new SizeF(6f, 13f);
 		form0_0.AutoScaleMode = AutoScaleMode.Font;
 		form0_0.ClientSize = new Size(270, 280);
 		form0_0.Controls.Add(form0_0.groupBox_0);
-		form0_0.Font = new Font(Class178.smethod_0(11956), 8.25f);
+		form0_0.Font = new Font("Segoe UI", 8.25f);
 		form0_0.FormBorderStyle = FormBorderStyle.FixedToolWindow;
 		form0_0.MaximizeBox = false;
 		form0_0.MinimizeBox = false;
-		form0_0.Name = Class178.smethod_0(11969);
+		form0_0.Name = "AdvancedModuleOptionsForm";
 		form0_0.StartPosition = FormStartPosition.CenterParent;
-		form0_0.Text = Class178.smethod_0(12006);
+		form0_0.Text = "Advanced Module Options";
 		form0_0.Load += new EventHandler(form0_0.method_4);
 		form0_0.groupBox_0.ResumeLayout(performLayout: false);
 		form0_0.groupBox_0.PerformLayout();
@@ -808,12 +750,12 @@ internal sealed class Class171
 		form0_0.ResumeLayout(performLayout: false);
 	}
 
-	static void smethod_23(Class63 class63_0, Class57 class57_0, Class53 class53_0)
+	internal static void smethod_23(Class63 class63_0, Class57 class57_0, Class53 class53_0)
 	{
 		smethod_136(class53_0, Enum7.const_10, (Class56)class63_0, (Class56)class57_0);
 	}
 
-	static Class148 smethod_24(Class154 class154_0, Class5 class5_0)
+	internal static Class148 smethod_24(Class154 class154_0, Class5 class5_0)
 	{
 		Class157 @class = class154_0.method_6().method_3().imethod_49()[1];
 		if (@class.method_0() != 0 && @class.method_2() != 0)
@@ -833,7 +775,7 @@ internal sealed class Class171
 		return null;
 	}
 
-	static void smethod_25(Form5 form5_0)
+	internal static void smethod_25(Form5 form5_0)
 	{
 		smethod_495(smethod_494(form5_0.dataGridView_0));
 		GClass2[] array = smethod_154();
@@ -844,7 +786,7 @@ internal sealed class Class171
 			int int_ = smethod_498(smethod_494(form5_0.dataGridView_0), new object[2]
 			{
 				bitmap,
-				smethod_497(Class178.smethod_0(12039), (object)gClass.method_0(), (object)gClass.method_2())
+				smethod_497("{0:X8}-{1}", (object)gClass.method_0(), (object)gClass.method_2())
 			});
 			smethod_500((DataGridViewBand)smethod_499(smethod_494(form5_0.dataGridView_0), int_), (object)gClass);
 		}
@@ -853,19 +795,19 @@ internal sealed class Class171
 		smethod_502((DataGridViewBand)smethod_499(smethod_494(form5_0.dataGridView_0), 0), bool_);
 	}
 
-	static bool smethod_26(Class89 class89_0, Class89.Class172 class172_0)
+	internal static bool smethod_26(Class89 class89_0, Class89.Class172 class172_0)
 	{
 		byte[] array = Class89.smethod_7(class172_0.method_0());
 		if (array == null)
 		{
 			return true;
 		}
-		GClass1 gClass = smethod_42(class89_0.method_19())[Class178.smethod_0(8503)];
+		GClass1 gClass = smethod_42(class89_0.method_19())["kernel32.dll"];
 		if (gClass == null)
 		{
 			return true;
 		}
-		IntPtr intPtr = smethod_221(gClass, Class178.smethod_0(12056), bool_0: false);
+		IntPtr intPtr = smethod_221(gClass, "CreateActCtxW", bool_0: false);
 		if (!(intPtr == IntPtr.Zero))
 		{
 			string string_ = smethod_504();
@@ -874,7 +816,7 @@ internal sealed class Class171
 			if (intPtr2 == IntPtr.Zero)
 			{
 				smethod_506(string_);
-				return smethod_127(class89_0, (Exception)smethod_507(Class178.smethod_0(12146)));
+				return smethod_127(class89_0, (Exception)smethod_507("Unable to allocate memory for activation context stub."));
 			}
 			Class53 @class = new Class53();
 			Class47 class2 = new Class47(@class, class89_0.method_19());
@@ -889,7 +831,7 @@ internal sealed class Class171
 				Class124.Struct51 gparam_ = default(Class124.Struct51);
 				gparam_.int_0 = smethod_449(typeof(Class124.Struct51).TypeHandle).smethod_7();
 				gparam_.intptr_0 = intPtr2.smethod_8(smethod_247(@class));
-				smethod_315(@class, smethod_510(smethod_508(), smethod_509(string_, Class178.smethod_0(12219))));
+				smethod_315(@class, smethod_510(smethod_508(), smethod_509(string_, "\u0000")));
 				smethod_223(class2);
 				smethod_36(@class, class58_);
 				@class.method_2(gparam_);
@@ -899,7 +841,7 @@ internal sealed class Class171
 				Class124.Struct50 gparam_2 = default(Class124.Struct50);
 				gparam_2.int_0 = smethod_449(typeof(Class124.Struct50).TypeHandle).smethod_7();
 				gparam_2.uint_1 = (uint)((int)intPtr2 + smethod_247(@class));
-				smethod_315(@class, smethod_510(smethod_508(), smethod_509(string_, Class178.smethod_0(12219))));
+				smethod_315(@class, smethod_510(smethod_508(), smethod_509(string_, "\u0000")));
 				smethod_223(class2);
 				smethod_36(@class, class58_);
 				@class.method_2(gparam_2);
@@ -907,10 +849,10 @@ internal sealed class Class171
 			class172_0.method_13(class89_0.method_22<IntPtr>(class2, intPtr2));
 			return true;
 		}
-		return smethod_127(class89_0, (Exception)smethod_503(Class178.smethod_0(12077)));
+		return smethod_127(class89_0, (Exception)smethod_503("Unable to find CreateActCtxW inside kernel32.dll."));
 	}
 
-	static bool smethod_27(GClass2 gclass2_0, IntPtr intptr_0)
+	internal static bool smethod_27(GClass2 gclass2_0, IntPtr intptr_0)
 	{
 		if (gclass2_0.method_10() != intptr_0)
 		{
@@ -919,7 +861,7 @@ internal sealed class Class171
 		return true;
 	}
 
-	static void smethod_28()
+	internal static void smethod_28()
 	{
 		try
 		{
@@ -930,7 +872,7 @@ internal sealed class Class171
 		}
 	}
 
-	static void smethod_29(Form3 form3_0, string string_0, string string_1, string string_2)
+	internal static void smethod_29(Form3 form3_0, string string_0, string string_1, string string_2)
 	{
 		form3_0.string_0 = string_0;
 		form3_0.string_1 = string_1;
@@ -938,7 +880,7 @@ internal sealed class Class171
 		form3_0.bool_0 = true;
 	}
 
-	static IntPtr[] smethod_30(GClass2 gclass2_0, bool bool_0 = false)
+	internal static IntPtr[] smethod_30(GClass2 gclass2_0, bool bool_0 = false)
 	{
 		if (bool_0 && (!Class127.bool_0 || (Class127.bool_0 && !Class127.bool_1)))
 		{
@@ -973,7 +915,7 @@ internal sealed class Class171
 		return new IntPtr[0];
 	}
 
-	static void smethod_31(Class53 class53_0, Enum7 enum7_0)
+	internal static void smethod_31(Class53 class53_0, Enum7 enum7_0)
 	{
 		if (Class49.bool_0)
 		{
@@ -985,12 +927,12 @@ internal sealed class Class171
 		}
 	}
 
-	static void smethod_32(Enum12 enum12_0, Class58 class58_0u, Class53 class53_0)
+	internal static void smethod_32(Enum12 enum12_0, Class58 class58_0, Class53 class53_0)
 	{
 		smethod_251(class58_0, enum12_0, class53_0, Enum7.const_225);
 	}
 
-	static uint smethod_33(IEnumerable<GClass4.Class132> ienumerable_0, uint uint_0)
+	internal static uint smethod_33(IEnumerable<GClass4.Class132> ienumerable_0, uint uint_0)
 	{
 		IEnumerator<GClass4.Class132> enumerator = ienumerable_0.Skip(1).GetEnumerator();
 		try
@@ -1015,7 +957,7 @@ internal sealed class Class171
 		}
 	}
 
-	static bool smethod_34(string string_0)
+	internal static bool smethod_34(string string_0)
 	{
 		if (!OpenProcessToken(GetCurrentProcess_1(), 40u, out IntPtr intptr_))
 		{
@@ -1042,20 +984,10 @@ internal sealed class Class171
 		{
 			fixed (byte* ptr3 = byte_0)
 			{
-				fixed (string text = string_0)
+				fixed (char* ptr = string_0)
 				{
-					char* ptr = (char*)(IntPtr)text;
-					if (ptr != null)
+					fixed (char* ptr2 = string_1)
 					{
-						ptr = (char*)((byte*)ptr + smethod_475());
-					}
-					fixed (string text2 = string_1)
-					{
-						char* ptr2 = (char*)(IntPtr)text2;
-						if (ptr2 != null)
-						{
-							ptr2 = (char*)((byte*)ptr2 + smethod_475());
-						}
 						byte* ptr4 = ptr3 + int_0;
 						byte* ptr5 = ptr3 + byte_0.Length;
 						byte* ptr6 = (byte*)ptr;
@@ -1090,7 +1022,7 @@ internal sealed class Class171
 		return -1;
 	}
 
-	static void smethod_36(Class53 class53_0, Class58 class58_0)
+	internal static void smethod_36(Class53 class53_0, Class58 class58_0)
 	{
 		if (Class49.bool_0)
 		{
@@ -1102,13 +1034,13 @@ internal sealed class Class171
 		}
 	}
 
-	static bool smethod_37(GForm0.Class21 class21_0, IntPtr intptr_0, GForm0 gform0_0)
+	internal static bool smethod_37(GForm0.Class21 class21_0, IntPtr intptr_0, GForm0 gform0_0)
 	{
-		GForm0.Class22 closure8_0 = new Class22();
+		GForm0.Class22 closure8_0 = new GForm0.Class22();
 		closure8_0.class21_0 = class21_0;
 		if (smethod_297(gform0_0.gclass2_0))
 		{
-			throw smethod_479(Class178.smethod_0(12224));
+			throw smethod_479("The target process is no longer active.");
 		}
 		FileStream fileStream = smethod_512(smethod_238(closure8_0.class21_0), FileMode.Open, FileAccess.Read, FileShare.Read);
 		Class152 class2;
@@ -1119,12 +1051,12 @@ internal sealed class Class171
 			{
 				if (@class.method_14() == null)
 				{
-					throw smethod_513(Class178.smethod_0(12277));
+					throw smethod_513("Unable to detect export directory in the specified module.");
 				}
-				class2 = @class.method_14().list_1.FirstOrDefault((Class152 class152_0) => GForm0.Class22.smethod_0(class152_0.method_4(), closure8_0.class21_0.method_0().string_1));
+				class2 = @class.method_14().list_1.FirstOrDefault(new Func<Class152, bool>(closure8_0.method_0));
 				if (class2 == null)
 				{
-					throw smethod_503(smethod_451(Class178.smethod_0(12358), closure8_0.class21_0.method_0().string_1, Class178.smethod_0(9428)));
+					throw smethod_503(smethod_451("Unable to find the exported routine, '", closure8_0.class21_0.method_0().string_1, "'."));
 				}
 			}
 			finally
@@ -1210,7 +1142,7 @@ internal sealed class Class171
 		}
 	}
 
-	static void smethod_38(List<GClass4.Class132> list_0, GClass4 gclass4_0)
+	internal static void smethod_38(List<GClass4.Class132> list_0, GClass4 gclass4_0)
 	{
 		if (gclass4_0.class154_0.method_14() != null)
 		{
@@ -1239,7 +1171,7 @@ internal sealed class Class171
 		}
 	}
 
-	static void smethod_39(Class63 class63_0, Class47 class47_0, Class47.Enum6 enum6_0)
+	internal static void smethod_39(Class63 class63_0, Class47 class47_0, Class47.Enum6 enum6_0)
 	{
 		Class63[] array = new Class63[2]
 		{
@@ -1256,7 +1188,7 @@ internal sealed class Class171
 		}
 	}
 
-	static bool smethod_40(int int_0, string string_0, byte[] byte_0, string string_1)
+	internal static bool smethod_40(int int_0, string string_0, byte[] byte_0, string string_1)
 	{
 		if (int_0 + smethod_476(string_0) > byte_0.Length)
 		{
@@ -1279,7 +1211,7 @@ internal sealed class Class171
 		return false;
 	}
 
-	static void smethod_41(GClass5 gclass5_0, GClass4 gclass4_0)
+	internal static void smethod_41(GClass5 gclass5_0, GClass4 gclass4_0)
 	{
 		MemoryStream memoryStream = smethod_465();
 		byte[] array;
@@ -1294,7 +1226,7 @@ internal sealed class Class171
 				smethod_518(binaryWriter, smethod_519(gclass4_0.random_0));
 				smethod_518(binaryWriter, smethod_519(gclass4_0.random_0));
 				smethod_518(binaryWriter, smethod_519(gclass4_0.random_0));
-				smethod_520(binaryWriter, smethod_510(smethod_514(), smethod_509(smethod_420(gclass4_0), Class178.smethod_0(12219))));
+				smethod_520(binaryWriter, smethod_510(smethod_514(), smethod_509(smethod_420(gclass4_0), "\u0000")));
 				array = smethod_466(memoryStream);
 			}
 			finally
@@ -1327,7 +1259,7 @@ internal sealed class Class171
 		gclass5_0.method_19(gclass5_0.method_18() & ~Enum41.flag_28);
 	}
 
-	static Class69 smethod_42(GClass2 gclass2_0)
+	internal static Class69 smethod_42(GClass2 gclass2_0)
 	{
 		Class69 @class = new Class69(gclass2_0);
 		IntPtr[] array;
@@ -1357,7 +1289,7 @@ internal sealed class Class171
 		return @class;
 	}
 
-	static void smethod_43(Class148.Class150 class150_0)
+	internal static void smethod_43(Class148.Class150 class150_0)
 	{
 		class150_0.int_0 = -1;
 		if (class150_0.ienumerator_0 != null)
@@ -1367,20 +1299,20 @@ internal sealed class Class171
 	}
 
 	[DllImport("psapi.dll")]
-	static extern uint GetModuleBaseName(IntPtr intptr_0, IntPtr intptr_1, StringBuilder stringBuilder_0, int int_0);
+	internal static extern uint GetModuleBaseName(IntPtr intptr_0, IntPtr intptr_1, StringBuilder stringBuilder_0, int int_0);
 
 	[DllImport("ntdll.dll", SetLastError = true)]
-	static extern uint NtQueryInformationProcess(IntPtr intptr_0, Class124.Enum26 enum26_0, out Class124.Struct44 struct44_0, int int_0, out int int_1);
+	internal static extern uint NtQueryInformationProcess(IntPtr intptr_0, Class124.Enum26 enum26_0, out Class124.Struct44 struct44_0, int int_0, out int int_1);
 
-	static int smethod_44(Class179.Stream1 stream1_0)
+	internal static int smethod_44(Class179.Stream1 stream1_0)
 	{
 		return smethod_430(stream1_0) | (smethod_430(stream1_0) << 16);
 	}
 
 	[DllImport("kernel32.dll", SetLastError = true)]
-	static extern bool WriteProcessMemory(IntPtr intptr_0, IntPtr intptr_1, IntPtr intptr_2, UIntPtr uintptr_0, out UIntPtr uintptr_1);
+	internal static extern bool WriteProcessMemory(IntPtr intptr_0, IntPtr intptr_1, IntPtr intptr_2, UIntPtr uintptr_0, out UIntPtr uintptr_1);
 
-	static GClass2 smethod_45()
+	internal static GClass2 smethod_45()
 	{
 		Form5 form = new Form5();
 		if (smethod_521((Form)form) == DialogResult.OK)
@@ -1390,7 +1322,7 @@ internal sealed class Class171
 		return null;
 	}
 
-	static void smethod_46(GClass4 gclass4_0)
+	internal static void smethod_46(GClass4 gclass4_0)
 	{
 		if (gclass4_0.class154_0.method_4().method_0() == 64)
 		{
@@ -1427,7 +1359,7 @@ internal sealed class Class171
 		gclass4_0.class154_0.method_4().method_1(64u);
 	}
 
-	static GClass2 smethod_47(int int_0)
+	internal static GClass2 smethod_47(int int_0)
 	{
 		GClass2 gClass = new GClass2((uint)int_0);
 		if (smethod_102(gClass))
@@ -1438,9 +1370,9 @@ internal sealed class Class171
 	}
 
 	[DllImport("kernel32.dll")]
-	static extern IntPtr GetCurrentProcess();
+	internal static extern IntPtr GetCurrentProcess();
 
-	static Class58 smethod_48(Class53 class53_0)
+	internal static Class58 smethod_48(Class53 class53_0)
 	{
 		Class58 @class = new Class58();
 		if (Class49.bool_0)
@@ -1454,12 +1386,12 @@ internal sealed class Class171
 		return @class;
 	}
 
-	static bool smethod_49(Class56 class56_0, Class56 class56_1)
+	internal static bool smethod_49(Class56 class56_0, Class56 class56_1)
 	{
 		return !smethod_323(class56_0, class56_1);
 	}
 
-	static void smethod_50(Form3 form3_0, string string_0, string string_1)
+	internal static void smethod_50(Form3 form3_0, string string_0, string string_1)
 	{
 		form3_0.string_0 = string_0;
 		form3_0.string_1 = string_1;
@@ -1467,42 +1399,42 @@ internal sealed class Class171
 	}
 
 	[DllImport("kernel32.dll", SetLastError = true)]
-	static extern bool ReadProcessMemory(IntPtr intptr_0, IntPtr intptr_1, IntPtr intptr_2, UIntPtr uintptr_0, out UIntPtr uintptr_1);
+	internal static extern bool ReadProcessMemory(IntPtr intptr_0, IntPtr intptr_1, IntPtr intptr_2, UIntPtr uintptr_0, out UIntPtr uintptr_1);
 
-	static Class54 smethod_51()
+	internal static Class54 smethod_51()
 	{
 		return new Class55(Class54.delegate41_0());
 	}
 
-	static void smethod_52(Class53 class53_0, ushort ushort_0)
+	internal static void smethod_52(Class53 class53_0, ushort ushort_0)
 	{
 		smethod_303(2L, (object)ushort_0, class53_0);
 	}
 
-	static void smethod_53(Class53 class53_0)
+	internal static void smethod_53(Class53 class53_0)
 	{
 		if (!class53_0.method_0() && Class49.bool_0)
 		{
-			throw smethod_479(Class178.smethod_0(12411));
+			throw smethod_479("This instruction is only available in x86 mode.");
 		}
 		smethod_31(class53_0, Enum7.const_422);
 	}
 
-	static void smethod_54(Class47 class47_0, Class57 class57_0, CallingConvention callingConvention_0, object[] object_0)
+	internal static void smethod_54(Class47 class47_0, Class57 class57_0, CallingConvention callingConvention_0, object[] object_0)
 	{
 		smethod_83(object_0, callingConvention_0, (Class56)class57_0, class47_0);
 	}
 
-	static void smethod_55(Class53 class53_0)
+	internal static void smethod_55(Class53 class53_0)
 	{
 		if (!class53_0.method_0() && Class49.bool_0)
 		{
-			throw smethod_479(Class178.smethod_0(12411));
+			throw smethod_479("This instruction is only available in x86 mode.");
 		}
 		smethod_31(class53_0, Enum7.const_420);
 	}
 
-	static void smethod_56(List<GClass4.Class132> list_0, GClass4 gclass4_0)
+	internal static void smethod_56(List<GClass4.Class132> list_0, GClass4 gclass4_0)
 	{
 		if (gclass4_0.class154_0.method_23() == null)
 		{
@@ -1551,25 +1483,25 @@ internal sealed class Class171
 		}
 	}
 
-	static void smethod_57(Class56.Struct13 struct13_0, Class56 class56_0)
+	internal static void smethod_57(Class56.Struct13 struct13_0, Class56 class56_0)
 	{
 		class56_0.method_1(Class56.smethod_0<Class56.Struct13, Class56.Struct6>(struct13_0));
 	}
 
-	static void smethod_58(GClass4 gclass4_0, Stream stream_0)
+	internal static void smethod_58(GClass4 gclass4_0, Stream stream_0)
 	{
 		smethod_310(stream_0, gclass4_0.class154_0);
 	}
 
-	static Class57 smethod_59(sbyte sbyte_0)
+	internal static Class57 smethod_59(sbyte sbyte_0)
 	{
 		return new Class57((IntPtr)sbyte_0);
 	}
 
 	[DllImport("advapi32.dll", SetLastError = true)]
-	static extern bool OpenProcessToken(IntPtr intptr_0, uint uint_0, out IntPtr intptr_1);
+	internal static extern bool OpenProcessToken(IntPtr intptr_0, uint uint_0, out IntPtr intptr_1);
 
-	static int smethod_60(Class179.Class181 class181_0, int int_0)
+	internal static int smethod_60(Class179.Class181 class181_0, int int_0)
 	{
 		if (class181_0.int_2 < int_0)
 		{
@@ -1584,28 +1516,28 @@ internal sealed class Class171
 	}
 
 	[DllImport("psapi.dll")]
-	static extern uint GetModuleFileNameEx(IntPtr intptr_0, IntPtr intptr_1, StringBuilder stringBuilder_0, int int_0);
+	internal static extern uint GetModuleFileNameEx(IntPtr intptr_0, IntPtr intptr_1, StringBuilder stringBuilder_0, int int_0);
 
-	static IntPtr smethod_61(Class53 class53_0, Class84 class84_0)
+	internal static IntPtr smethod_61(Class53 class53_0, Class84 class84_0)
 	{
 		return smethod_435(IntPtr.Zero, class53_0, class84_0);
 	}
 
-	static Class179.Class183 smethod_62(Class179.Class184 class184_0)
+	internal static Class179.Class183 smethod_62(Class179.Class184 class184_0)
 	{
 		byte[] array = new byte[class184_0.int_4];
 		smethod_522((Array)class184_0.byte_1, class184_0.int_3, (Array)array, 0, class184_0.int_4);
-		return new Class183(array);
+		return new Class179.Class183(array);
 	}
 
-	static Class179.Class183 smethod_63(Class179.Class184 class184_0)
+	internal static Class179.Class183 smethod_63(Class179.Class184 class184_0)
 	{
 		byte[] array = new byte[class184_0.int_3];
 		smethod_522((Array)class184_0.byte_1, 0, (Array)array, 0, class184_0.int_3);
-		return new Class183(array);
+		return new Class179.Class183(array);
 	}
 
-	static long smethod_64(Class154 class154_0, ulong ulong_0)
+	internal static long smethod_64(Class154 class154_0, ulong ulong_0)
 	{
 		if (ulong_0 < class154_0.method_6().method_3().imethod_17())
 		{
@@ -1614,7 +1546,7 @@ internal sealed class Class171
 		return smethod_134(class154_0, (uint)(ulong_0 - class154_0.method_6().method_3().imethod_17()));
 	}
 
-	static int smethod_65(Class179.Class181 class181_0, byte[] byte_0, int int_0, int int_1)
+	internal static int smethod_65(Class179.Class181 class181_0, byte[] byte_0, int int_0, int int_1)
 	{
 		int num = 0;
 		while (class181_0.int_2 > 0 && int_1 > 0)
@@ -1644,7 +1576,7 @@ internal sealed class Class171
 		return num;
 	}
 
-	static IEnumerable<int> smethod_66(GClass2 gclass2_0)
+	internal static IEnumerable<int> smethod_66(GClass2 gclass2_0)
 	{
 		IntPtr intPtr = CreateToolhelp32Snapshot(Class124.Enum27.flag_2, gclass2_0.method_0());
 		if (intPtr == IntPtr.Zero)
@@ -1674,9 +1606,9 @@ internal sealed class Class171
 
 	[DllImport("user32.dll")]
 	[return: MarshalAs(UnmanagedType.Bool)]
-	static extern bool IsWindowVisible(IntPtr intptr_0);
+	internal static extern bool IsWindowVisible(IntPtr intptr_0);
 
-	static IntPtr smethod_67(Class89.Class172 class172_0, Class89 class89_0, string string_0)
+	internal static IntPtr smethod_67(Class89.Class172 class172_0, Class89 class89_0, string string_0)
 	{
 		Class89.Enum44 enum44_ = Class89.Enum44.flag_5 | Class89.Enum44.flag_6 | Class89.Enum44.flag_7;
 		IntPtr intPtr = smethod_42(class89_0.method_19()).method_0(string_0);
@@ -1692,7 +1624,7 @@ internal sealed class Class171
 		string text = smethod_432(string_0, class172_0.method_4(), smethod_523(class172_0.method_4()), @enum, class89_0.method_0(), class172_0.method_10());
 		if (text == null)
 		{
-			class89_0.method_35(smethod_524(smethod_509(Class178.smethod_0(12476), string_0)));
+			class89_0.method_35(smethod_524(smethod_509("Unable to resolve path for dependency: ", string_0)));
 			return IntPtr.Zero;
 		}
 		if ((class172_0.method_8() & Class89.Enum44.flag_4) == 0)
@@ -1703,7 +1635,7 @@ internal sealed class Class171
 			}
 			catch (Exception exception_)
 			{
-				class89_0.method_35(smethod_525(smethod_509(Class178.smethod_0(12529), text), exception_));
+				class89_0.method_35(smethod_525(smethod_509("Failed to load the requested depedency: ", text), exception_));
 				return IntPtr.Zero;
 			}
 		}
@@ -1713,28 +1645,28 @@ internal sealed class Class171
 		IntPtr intPtr2 = class2.method_36(text, enum44_);
 		if (intPtr2 == IntPtr.Zero)
 		{
-			class89_0.method_35(smethod_525(smethod_509(Class178.smethod_0(12529), text), class2.method_34()));
+			class89_0.method_35(smethod_525(smethod_509("Failed to load the requested depedency: ", text), class2.method_34()));
 		}
 		return intPtr2;
 	}
 
-	static void smethod_68(Class53 class53_0, Class65 class65_0, Class63 class63_0)
+	internal static void smethod_68(Class53 class53_0, Class65 class65_0, Class63 class63_0)
 	{
 		if (!class53_0.method_0() && !Class49.bool_0)
 		{
-			throw smethod_479(Class178.smethod_0(11455));
+			throw smethod_479("This instruction is only available in x64 mode.");
 		}
 		smethod_136(class53_0, Enum7.const_289, (Class56)class65_0, (Class56)class63_0);
 	}
 
 	[DllImport("advapi32.dll", CharSet = CharSet.Auto, SetLastError = true)]
 	[return: MarshalAs(UnmanagedType.Bool)]
-	static extern bool LookupPrivilegeValue(string string_0, string string_1, out Class121.Struct34 struct34_0);
+	internal static extern bool LookupPrivilegeValue(string string_0, string string_1, out Class121.Struct34 struct34_0);
 
 	[DllImport("kernel32.dll", SetLastError = true)]
-	static extern bool VirtualFree(IntPtr intptr_0, UIntPtr uintptr_0, Class124.Enum28 enum28_0);
+	internal static extern bool VirtualFree(IntPtr intptr_0, UIntPtr uintptr_0, Class124.Enum28 enum28_0);
 
-	static bool smethod_69()
+	internal static bool smethod_69()
 	{
 		if (!Class127.bool_1)
 		{
@@ -1745,12 +1677,7 @@ internal sealed class Class171
 			if (GetTokenInformation(intptr_, Class121.Enum16.const_17, out uint uint_, 4u, out uint _))
 			{
 				CloseHandle(intptr_);
-				Class121.Enum17 @enum = (Class121.Enum17)uint_;
-				if (@enum != Class121.Enum17.const_1)
-				{
-					return @enum == Class121.Enum17.const_2;
-				}
-				return true;
+				return uint_ == 2u || uint_ == 3u;
 			}
 			CloseHandle(intptr_);
 			return false;
@@ -1758,7 +1685,7 @@ internal sealed class Class171
 		return false;
 	}
 
-	static bool smethod_70(Class75 class75_0)
+	internal static bool smethod_70(Class75 class75_0)
 	{
 		IntPtr intPtr = OpenThread(Class124.Enum31.flag_5, bool_0: false, class75_0.method_0());
 		if (intPtr == IntPtr.Zero)
@@ -1784,7 +1711,7 @@ internal sealed class Class171
 		return false;
 	}
 
-	static void smethod_71(Class165 class165_0)
+	internal static void smethod_71(Class165 class165_0)
 	{
 		smethod_440(class165_0.stream_0, (long)class165_0.class154_0.method_4().method_0());
 		Stream stream_ = class165_0.stream_0;
@@ -1793,12 +1720,12 @@ internal sealed class Class171
 		smethod_162(class165_0);
 	}
 
-	static Class57 smethod_72(byte byte_0)
+	internal static Class57 smethod_72(byte byte_0)
 	{
 		return new Class57((IntPtr)byte_0, bool_0: true);
 	}
 
-	static int smethod_73(GClass2 gclass2_0)
+	internal static int smethod_73(GClass2 gclass2_0)
 	{
 		if (!smethod_419(gclass2_0))
 		{
@@ -1807,7 +1734,7 @@ internal sealed class Class171
 		return 4;
 	}
 
-	static bool smethod_74(Class75 class75_0)
+	internal static bool smethod_74(Class75 class75_0)
 	{
 		IntPtr intPtr = OpenThread(Class124.Enum31.flag_0, bool_0: false, class75_0.method_0());
 		if (!(intPtr == IntPtr.Zero))
@@ -1819,12 +1746,12 @@ internal sealed class Class171
 		return false;
 	}
 
-	static void smethod_75(Class53 class53_0, Class59 class59_0, Class63 class63_0)
+	internal static void smethod_75(Class53 class53_0, Class59 class59_0, Class63 class63_0)
 	{
 		smethod_136(class53_0, Enum7.const_266, (Class56)class59_0, (Class56)class63_0);
 	}
 
-	static void smethod_76(Stream stream_0, Class165 class165_0)
+	internal static void smethod_76(Stream stream_0, Class165 class165_0)
 	{
 		smethod_526(stream_0, 0L);
 		class165_0.stream_0 = stream_0;
@@ -1837,7 +1764,7 @@ internal sealed class Class171
 		class165_0.method_0();
 	}
 
-	static void smethod_77(Class179.Class182 class182_0, int int_0)
+	internal static void smethod_77(Class179.Class182 class182_0, int int_0)
 	{
 		if (class182_0.int_1++ == 32768)
 		{
@@ -1847,7 +1774,7 @@ internal sealed class Class171
 		class182_0.int_0 &= 32767;
 	}
 
-	static void smethod_78(byte[] byte_0, GClass4 gclass4_0)
+	internal static void smethod_78(byte[] byte_0, GClass4 gclass4_0)
 	{
 		BinaryWriter binaryWriter_ = smethod_515(gclass4_0.class154_0.method_28());
 		long long_ = 0L;
@@ -1862,20 +1789,20 @@ internal sealed class Class171
 		}
 	}
 
-	static void smethod_79(GForm0 gform0_0)
+	internal static void smethod_79(GForm0 gform0_0)
 	{
-		StringBuilder stringBuilder = smethod_528(Class178.smethod_0(12586));
+		StringBuilder stringBuilder = smethod_528("Extreme Injector v");
 		Version version_ = smethod_531(smethod_530(smethod_529(smethod_449(typeof(GForm0).TypeHandle))));
 		smethod_533(smethod_534(smethod_533(stringBuilder, smethod_532(version_)), '.'), smethod_535(version_));
 		if (smethod_536(version_) != 0)
 		{
 			smethod_533(smethod_534(stringBuilder, '.'), smethod_536(version_));
 		}
-		smethod_537(stringBuilder, Class178.smethod_0(12611));
+		smethod_537(stringBuilder, " by master131");
 		smethod_539((Control)gform0_0, smethod_538((object)stringBuilder));
 	}
 
-	static Class59 smethod_80(long long_0, Class47 class47_0, Class58 class58_0)
+	internal static Class59 smethod_80(long long_0, Class47 class47_0, Class58 class58_0)
 	{
 		if (class47_0.bool_0)
 		{
@@ -1884,20 +1811,20 @@ internal sealed class Class171
 		return smethod_125(class58_0, long_0);
 	}
 
-	static Class154 smethod_81(Enum39 enum39_0, string string_0)
+	internal static Class154 smethod_81(Enum39 enum39_0, string string_0)
 	{
-		return smethod_5(smethod_512(string_0, FileMode.Open, FileAccess.Read, FileShare.ReadWrite), string_0, bool_0: true, enum39_0);
+		return Class6.smethod_5(smethod_512(string_0, FileMode.Open, FileAccess.Read, FileShare.ReadWrite), string_0, bool_0: true, enum39_0);
 	}
 
-	static void smethod_82(Class53 class53_0, Class63 class63_0)
+	internal static void smethod_82(Class53 class53_0, Class63 class63_0)
 	{
 		smethod_347((Class56)class63_0, Enum7.const_463, class53_0);
 	}
 
 	[DllImport("kernel32.dll")]
-	static extern IntPtr CreateRemoteThread(IntPtr intptr_0, IntPtr intptr_1, UIntPtr uintptr_0, IntPtr intptr_2, IntPtr intptr_3, uint uint_0, IntPtr intptr_4);
+	internal static extern IntPtr CreateRemoteThread(IntPtr intptr_0, IntPtr intptr_1, UIntPtr uintptr_0, IntPtr intptr_2, IntPtr intptr_3, uint uint_0, IntPtr intptr_4);
 
-	static void smethod_83(object[] object_0, CallingConvention callingConvention_0, Class56 class56_0, Class47 class47_0)
+	internal static void smethod_83(object[] object_0, CallingConvention callingConvention_0, Class56 class56_0, Class47 class47_0)
 	{
 		if (class47_0.bool_0)
 		{
@@ -1911,24 +1838,24 @@ internal sealed class Class171
 
 	[DllImport("user32.dll")]
 	[return: MarshalAs(UnmanagedType.Bool)]
-	static extern bool EnumWindows(Class124.Delegate46 delegate46_0, IntPtr intptr_0);
+	internal static extern bool EnumWindows(Class124.Delegate46 delegate46_0, IntPtr intptr_0);
 
-	static object smethod_84(Class47 class47_0, Class58 class58_0)
+	internal static object smethod_84(Class47 class47_0, Class58 class58_0)
 	{
-		return new Class48(class58_0);
+		return new Class47.Class48(class58_0);
 	}
 
-	static bool smethod_85(Class152 class152_0)
+	internal static bool smethod_85(Class152 class152_0)
 	{
 		return class152_0.method_8() != null;
 	}
 
-	static void smethod_86(Class117 class117_0, IntPtr intptr_0)
+	internal static void smethod_86(Class117 class117_0, IntPtr intptr_0)
 	{
 		class117_0.method_18(intptr_0);
 	}
 
-	static bool smethod_87(GClass2 gclass2_0)
+	internal static bool smethod_87(GClass2 gclass2_0)
 	{
 		if (Class127.bool_1)
 		{
@@ -1973,34 +1900,34 @@ internal sealed class Class171
 	}
 
 	[DllImport("kernel32.dll")]
-	static extern uint QueryDosDevice(string string_0, [Out] StringBuilder stringBuilder_0, int int_0);
+	internal static extern uint QueryDosDevice(string string_0, [Out] StringBuilder stringBuilder_0, int int_0);
 
 	[DllImport("kernel32.dll", CharSet = CharSet.Auto)]
-	static extern IntPtr GetModuleHandle(string string_0);
+	internal static extern IntPtr GetModuleHandle(string string_0);
 
-	static void smethod_88(Form4 form4_0)
+	internal static void smethod_88(Form4 form4_0)
 	{
 		Class76 @class = ((Class75)smethod_546((DataGridViewBand)smethod_545(smethod_544(form4_0.dataGridView_1), 0))).method_9();
 		if (@class.struct39_0.uint_3 == 5 && @class.struct39_0.enum23_0 == Class124.Enum23.const_5)
 		{
-			smethod_539((Control)form4_0.button_3, Class178.smethod_0(2546));
+			smethod_539((Control)form4_0.button_3, "Resume");
 		}
 		else
 		{
-			smethod_539((Control)form4_0.button_3, Class178.smethod_0(12632));
+			smethod_539((Control)form4_0.button_3, "Suspend");
 		}
 	}
 
-	static bool smethod_89(Class137 class137_0)
+	internal static bool smethod_89(Class137 class137_0)
 	{
 		return !smethod_382(class137_0);
 	}
 
 	[DllImport("advapi32.dll", SetLastError = true)]
 	[return: MarshalAs(UnmanagedType.Bool)]
-	static extern bool AdjustTokenPrivileges(IntPtr intptr_0, [MarshalAs(UnmanagedType.Bool)] bool bool_0, ref Class121.Struct33 struct33_0, uint uint_0, IntPtr intptr_1, IntPtr intptr_2);
+	internal static extern bool AdjustTokenPrivileges(IntPtr intptr_0, [MarshalAs(UnmanagedType.Bool)] bool bool_0, ref Class121.Struct33 struct33_0, uint uint_0, IntPtr intptr_1, IntPtr intptr_2);
 
-	static string smethod_90(int int_0, Class166 class166_0)
+	internal static string smethod_90(int int_0, Class166 class166_0)
 	{
 		if (!smethod_257(class166_0, (long)int_0))
 		{
@@ -2026,12 +1953,12 @@ internal sealed class Class171
 		return null;
 	}
 
-	static void smethod_91(Class58 class58_0, Enum12 enum12_0, Class53 class53_0)
+	internal static void smethod_91(Class58 class58_0, Enum12 enum12_0, Class53 class53_0)
 	{
 		smethod_148(Enum7.const_240, class58_0, class53_0, enum12_0);
 	}
 
-	static Class143 smethod_92(Class5 class5_0, Class154 class154_0)
+	internal static Class143 smethod_92(Class5 class5_0, Class154 class154_0)
 	{
 		Class157 @class = class154_0.method_6().method_3().imethod_49()[10];
 		if (@class.method_0() != 0 && @class.method_2() != 0)
@@ -2051,7 +1978,7 @@ internal sealed class Class171
 		return null;
 	}
 
-	static void smethod_93(IEnumerable<GClass4.Class132> ienumerable_0, GClass4 gclass4_0)
+	internal static void smethod_93(IEnumerable<GClass4.Class132> ienumerable_0, GClass4 gclass4_0)
 	{
 		if (gclass4_0.class154_0.method_18() != null)
 		{
@@ -2065,16 +1992,16 @@ internal sealed class Class171
 		}
 	}
 
-	static void smethod_94(Class53 class53_0)
+	internal static void smethod_94(Class53 class53_0)
 	{
 		if (!class53_0.method_0() && Class49.bool_0)
 		{
-			throw smethod_479(Class178.smethod_0(12411));
+			throw smethod_479("This instruction is only available in x86 mode.");
 		}
 		smethod_31(class53_0, Enum7.const_465);
 	}
 
-	static void smethod_95(GClass4 gclass4_0)
+	internal static void smethod_95(GClass4 gclass4_0)
 	{
 		gclass4_0.class154_0.method_6().method_3().imethod_33(0u);
 		if (gclass4_0.class131_0.method_12())
@@ -2123,7 +2050,7 @@ internal sealed class Class171
 		}
 	}
 
-	static int smethod_96(Class179.Class183 class183_0, Class179.Class181 class181_0)
+	internal static int smethod_96(Class179.Class183 class183_0, Class179.Class181 class181_0)
 	{
 		int num;
 		int num2;
@@ -2163,7 +2090,7 @@ internal sealed class Class171
 		return -1;
 	}
 
-	static bool smethod_97(Class75 class75_0)
+	internal static bool smethod_97(Class75 class75_0)
 	{
 		IntPtr intPtr = OpenThread(Class124.Enum31.flag_1, bool_0: false, class75_0.method_0());
 		if (intPtr == IntPtr.Zero)
@@ -2175,17 +2102,17 @@ internal sealed class Class171
 		return num != -1;
 	}
 
-	static void smethod_98(Class53 class53_0, ulong ulong_0)
+	internal static void smethod_98(Class53 class53_0, ulong ulong_0)
 	{
 		smethod_303(8L, (object)ulong_0, class53_0);
 	}
 
-	static byte[] smethod_99()
+	internal static byte[] smethod_99()
 	{
-		return (byte[])smethod_548(smethod_123(), Class178.smethod_0(12645), Class68.cultureInfo_0);
+		return (byte[])smethod_548(smethod_123(), "BeaEnginex64", Class68.cultureInfo_0);
 	}
 
-	static Bitmap smethod_100(Icon icon_0)
+	internal static Bitmap smethod_100(Icon icon_0)
 	{
 		Bitmap bitmap = smethod_549(icon_0);
 		try
@@ -2215,7 +2142,7 @@ internal sealed class Class171
 		}
 	}
 
-	static void smethod_101(long long_0, Class166 class166_0, Class138 class138_0)
+	internal static void smethod_101(long long_0, Class166 class166_0, Class138 class138_0)
 	{
 		class138_0.method_5(new List<Class139>());
 		class138_0.method_7(new List<Class138>());
@@ -2224,7 +2151,7 @@ internal sealed class Class171
 		smethod_407(class138_0);
 	}
 
-	static bool smethod_102(GClass2 gclass2_0)
+	internal static bool smethod_102(GClass2 gclass2_0)
 	{
 		if (!smethod_87(gclass2_0))
 		{
@@ -2241,7 +2168,7 @@ internal sealed class Class171
 		return true;
 	}
 
-	static bool smethod_103(GClass1 gclass1_0, Class93 class93_0)
+	internal static bool smethod_103(GClass1 gclass1_0, Class93 class93_0)
 	{
 		Class93.Class120 closure8_0 = new Class93.Class120();
 		closure8_0.gclass1_0 = gclass1_0;
@@ -2249,10 +2176,10 @@ internal sealed class Class171
 		{
 			if (class93_0.method_8(class93_0.method_19().method_0()))
 			{
-				IntPtr intPtr = smethod_221(smethod_42(class93_0.method_19()).FirstOrDefault((GClass1 gclass1_1) => Class93.Class120.smethod_0(gclass1_1.method_8(), Class178.smethod_0(8549), StringComparison.OrdinalIgnoreCase) && gclass1_1.method_10() == closure8_0.gclass1_0.method_10()) ?? throw smethod_524(Class178.smethod_0(12731)), Class178.smethod_0(12800), bool_0: false);
+				IntPtr intPtr = smethod_221(smethod_42(class93_0.method_19()).FirstOrDefault(new Func<GClass1, bool>(closure8_0.method_0)) ?? throw smethod_524("Unable to find ntdll.dll in the specified process."), "LdrUnloadDll", bool_0: false);
 				if (intPtr == IntPtr.Zero)
 				{
-					throw smethod_503(Class178.smethod_0(12817));
+					throw smethod_503("Unable to find the LdrUnloadDll function inside the specified process.");
 				}
 				IntPtr intPtr2 = smethod_316((Class83)class93_0, intPtr, closure8_0.gclass1_0.method_0());
 				if (!(intPtr2 == IntPtr.Zero))
@@ -2266,14 +2193,14 @@ internal sealed class Class171
 					}
 					return false;
 				}
-				throw smethod_507(Class178.smethod_0(12914));
+				throw smethod_507("Unable to create thread in the specified process.");
 			}
-			throw smethod_555(Class178.smethod_0(12662));
+			throw smethod_555("Unable to open the specified process for injection.");
 		}
 		return false;
 	}
 
-	static void smethod_104(GForm1 gform1_0, IEnumerable<GForm1.Class32> ienumerable_0)
+	internal static void smethod_104(GForm1 gform1_0, IEnumerable<GForm1.Class32> ienumerable_0)
 	{
 		IEnumerator<GForm1.Class32> enumerator = ienumerable_0.GetEnumerator();
 		try
@@ -2282,17 +2209,7 @@ internal sealed class Class171
 			{
 				GForm1.Class32 current = enumerator.Current;
 				smethod_556((Control)current.method_0(), (object)current.method_2());
-				smethod_557(current.method_0(), (EventHandler)delegate(object sender, EventArgs e)
-				{
-					if (sender is CheckBox checkBox)
-					{
-						FieldInfo fieldInfo_ = GForm1.Class34.smethod_0((Control)checkBox) as FieldInfo;
-						if (!GForm1.Class34.smethod_1(fieldInfo_, (FieldInfo)null))
-						{
-							GForm1.Class34.smethod_3(fieldInfo_, (object)Class12.class12_0.class14_0.injectorScrambleOptions_0, (object)GForm1.Class34.smethod_2(checkBox));
-						}
-					}
-				});
+				smethod_557(current.method_0(), new EventHandler(GForm1.Class34.CacheSlot_GForm1_9.method_0));
 				smethod_559(current.method_0(), (bool)smethod_558(current.method_2(), (object)Class12.class12_0.class14_0.injectorScrambleOptions_0));
 			}
 		}
@@ -2305,24 +2222,24 @@ internal sealed class Class171
 		}
 	}
 
-	static void smethod_105(ushort ushort_0, Class53 class53_0)
+	internal static void smethod_105(ushort ushort_0, Class53 class53_0)
 	{
 		smethod_303(2L, (object)ushort_0, class53_0);
 	}
 
 	[DllImport("kernel32.dll", SetLastError = true)]
 	[return: MarshalAs(UnmanagedType.Bool)]
-	static extern bool TerminateProcess(IntPtr intptr_0, int int_0);
+	internal static extern bool TerminateProcess(IntPtr intptr_0, int int_0);
 
 	[DllImport("user32.dll")]
-	static extern uint GetClassLong(IntPtr intptr_0, int int_0);
+	internal static extern uint GetClassLong(IntPtr intptr_0, int int_0);
 
-	static bool smethod_106(Class179.Class181 class181_0)
+	internal static bool smethod_106(Class179.Class181 class181_0)
 	{
 		return class181_0.int_0 == class181_0.int_1;
 	}
 
-	static void smethod_107(GClass4 gclass4_0)
+	internal static void smethod_107(GClass4 gclass4_0)
 	{
 		if (gclass4_0.class154_0.method_6().method_3().imethod_49()[14].method_0() == 0 || gclass4_0.class154_0.method_6().method_3().imethod_49()[14].method_2() == 0)
 		{
@@ -2347,37 +2264,37 @@ internal sealed class Class171
 	}
 
 	[DllImport("ntdll.dll", EntryPoint = "NtQueryInformationProcess", SetLastError = true)]
-	static extern uint NtQueryInformationProcess_1(IntPtr intptr_0, Class124.Enum26 enum26_0, out IntPtr intptr_1, int int_0, out int int_1);
+	internal static extern uint NtQueryInformationProcess_1(IntPtr intptr_0, Class124.Enum26 enum26_0, out IntPtr intptr_1, int int_0, out int int_1);
 
 	[DllImport("kernel32")]
-	static extern bool MoveFileEx(string string_0, string string_1, int int_0);
+	internal static extern bool MoveFileEx(string string_0, string string_1, int int_0);
 
 	[DllImport("kernel32.dll")]
-	static extern bool GetThreadContext(IntPtr intptr_0, ref Class124.Struct53 struct53_0);
+	internal static extern bool GetThreadContext(IntPtr intptr_0, ref Class124.Struct53 struct53_0);
 
 	[DllImport("shell32.dll")]
-	static extern void DragFinish(IntPtr intptr_0);
+	internal static extern void DragFinish(IntPtr intptr_0);
 
-	static void smethod_108(Class83 class83_0, IntPtr intptr_0)
+	internal static void smethod_108(Class83 class83_0, IntPtr intptr_0)
 	{
 		CloseHandle(intptr_0);
 	}
 
-	static bool smethod_109(GClass1 gclass1_0)
+	internal static bool smethod_109(GClass1 gclass1_0)
 	{
 		return !gclass1_0.method_10();
 	}
 
-	static void smethod_110(Class57 class57_0, Class59 class59_0, Class53 class53_0)
+	internal static void smethod_110(Class57 class57_0, Class59 class59_0, Class53 class53_0)
 	{
 		smethod_136(class53_0, Enum7.const_64, (Class56)class59_0, (Class56)class57_0);
 	}
 
 	[DllImport("kernel32.dll", SetLastError = true)]
 	[return: MarshalAs(UnmanagedType.Bool)]
-	static extern bool GetExitCodeProcess(IntPtr intptr_0, out uint uint_0);
+	internal static extern bool GetExitCodeProcess(IntPtr intptr_0, out uint uint_0);
 
-	static void smethod_111(GForm0 gform0_0, int int_0)
+	internal static void smethod_111(GForm0 gform0_0, int int_0)
 	{
 		if (int_0 != -1)
 		{
@@ -2389,7 +2306,7 @@ internal sealed class Class171
 		}
 	}
 
-	static void smethod_112(Class47.Enum6 enum6_0, Class57 class57_0, Class47 class47_0)
+	internal static void smethod_112(Class47.Enum6 enum6_0, Class57 class57_0, Class47 class47_0)
 	{
 		Class63[] array = new Class63[2]
 		{
@@ -2413,21 +2330,21 @@ internal sealed class Class171
 		}
 	}
 
-	static void smethod_113(Form3 form3_0)
+	internal static void smethod_113(Form3 form3_0)
 	{
 		ComponentResourceManager componentResourceManager = smethod_564(smethod_449(typeof(Form3).TypeHandle));
 		form3_0.label_0 = smethod_488();
 		form3_0.progressBar_0 = smethod_565();
 		smethod_491((Control)form3_0);
 		smethod_566((Control)form3_0.label_0, bool_0: true);
-		smethod_568((Control)form3_0.label_0, smethod_567(Class178.smethod_0(11956), 8.75f));
+		smethod_568((Control)form3_0.label_0, smethod_567("Segoe UI", 8.75f));
 		form3_0.label_0.Location = new Point(9, 9);
-		form3_0.label_0.Name = Class178.smethod_0(12983);
+		form3_0.label_0.Name = "statusLabel";
 		form3_0.label_0.Size = new Size(170, 15);
 		form3_0.label_0.TabIndex = 0;
-		form3_0.label_0.Text = Class178.smethod_0(13000);
+		form3_0.label_0.Text = "Connecting to download link...";
 		form3_0.progressBar_0.Location = new Point(12, 29);
-		form3_0.progressBar_0.Name = Class178.smethod_0(13041);
+		form3_0.progressBar_0.Name = "mainProgressBar";
 		form3_0.progressBar_0.Size = new Size(448, 23);
 		form3_0.progressBar_0.TabIndex = 1;
 		form3_0.AutoScaleDimensions = new SizeF(96f, 96f);
@@ -2435,20 +2352,20 @@ internal sealed class Class171
 		form3_0.ClientSize = new Size(472, 64);
 		form3_0.Controls.Add(form3_0.progressBar_0);
 		form3_0.Controls.Add(form3_0.label_0);
-		form3_0.Font = new Font(Class178.smethod_0(11956), 8.25f);
+		form3_0.Font = new Font("Segoe UI", 8.25f);
 		form3_0.FormBorderStyle = FormBorderStyle.FixedSingle;
-		form3_0.Icon = (Icon)componentResourceManager.GetObject(Class178.smethod_0(13062));
+		form3_0.Icon = (Icon)componentResourceManager.GetObject("$this.Icon");
 		form3_0.MaximizeBox = false;
 		form3_0.MinimizeBox = false;
-		form3_0.Name = Class178.smethod_0(13079);
-		form3_0.Text = Class178.smethod_0(13108);
+		form3_0.Name = "DepedencyDownloadForm";
+		form3_0.Text = "Dependency Downloader";
 		form3_0.FormClosing += new FormClosingEventHandler(form3_0.method_3);
 		form3_0.Load += new EventHandler(form3_0.method_2);
 		form3_0.ResumeLayout(performLayout: false);
 		form3_0.PerformLayout();
 	}
 
-	static void smethod_114(Class53 class53_0)
+	internal static void smethod_114(Class53 class53_0)
 	{
 		class53_0.struct18_0.struct14_0.method_0();
 		class53_0.struct18_0.struct16_0.method_0();
@@ -2459,12 +2376,12 @@ internal sealed class Class171
 
 	[DllImport("user32.dll")]
 	[return: MarshalAs(UnmanagedType.Bool)]
-	static extern bool IsWindow(IntPtr intptr_0);
+	internal static extern bool IsWindow(IntPtr intptr_0);
 
 	[DllImport("kernel32.dll", SetLastError = true)]
-	static extern int SuspendThread(IntPtr intptr_0);
+	internal static extern int SuspendThread(IntPtr intptr_0);
 
-	static Class59 smethod_115(Class58 class58_0, long long_0, Class47 class47_0)
+	internal static Class59 smethod_115(Class58 class58_0, long long_0, Class47 class47_0)
 	{
 		if (class47_0.bool_0)
 		{
@@ -2473,7 +2390,7 @@ internal sealed class Class171
 		return smethod_359(class58_0, long_0);
 	}
 
-	static int smethod_116(Type type_0)
+	internal static int smethod_116(Type type_0)
 	{
 		if (!Class96.dictionary_0.TryGetValue(type_0, out var value) && !Class96.dictionary_1.TryGetValue(type_0, out value))
 		{
@@ -2484,17 +2401,17 @@ internal sealed class Class171
 			{
 				return smethod_116(type_0);
 			}
-			throw smethod_479(smethod_571((object)Class178.smethod_0(13137), (object)type_0, (object)Class178.smethod_0(3656)));
+			throw smethod_479(smethod_571((object)"Unregistered PlatformStruct detected. (", (object)type_0, (object)")"));
 		}
 		return value[value.Length - 1];
 	}
 
-	static void smethod_117(Class53 class53_0, IntPtr intptr_0)
+	internal static void smethod_117(Class53 class53_0, IntPtr intptr_0)
 	{
 		smethod_303((long)IntPtr.Size, (object)(long)intptr_0, class53_0);
 	}
 
-	static void smethod_118(Class100 class100_0)
+	internal static void smethod_118(Class100 class100_0)
 	{
 		Class100 @class = class100_0.vmethod_12();
 		Class100 class2 = class100_0.vmethod_11();
@@ -2503,9 +2420,9 @@ internal sealed class Class171
 	}
 
 	[DllImport("kernel32.dll", ExactSpelling = true, SetLastError = true)]
-	static extern bool VirtualFreeEx(IntPtr intptr_0, IntPtr intptr_1, UIntPtr uintptr_0, Class124.Enum28 enum28_0);
+	internal static extern bool VirtualFreeEx(IntPtr intptr_0, IntPtr intptr_1, UIntPtr uintptr_0, Class124.Enum28 enum28_0);
 
-	static void smethod_119(IntPtr intptr_0)
+	internal static void smethod_119(IntPtr intptr_0)
 	{
 		Class169.Struct67[] array = Class169.smethod_0<Class169.Struct68, Class169.Struct67>(intptr_0);
 		for (int i = 0; i < array.Length; i++)
@@ -2527,7 +2444,7 @@ internal sealed class Class171
 		}
 	}
 
-	static void smethod_120(Class47 class47_0, Class57 class57_0, int int_0, bool bool_0)
+	internal static void smethod_120(Class47 class47_0, Class57 class57_0, int int_0, bool bool_0)
 	{
 		Class63[] array = new Class63[4]
 		{
@@ -2582,12 +2499,12 @@ internal sealed class Class171
 		}
 	}
 
-	static Enum13 smethod_121(Class76 class76_0)
+	internal static Enum13 smethod_121(Class76 class76_0)
 	{
 		return (Enum13)class76_0.struct39_0.enum23_0;
 	}
 
-	static int smethod_122(byte[] byte_0, byte[] byte_1, int int_0 = 0)
+	internal static int smethod_122(byte[] byte_0, byte[] byte_1, int int_0 = 0)
 	{
 		if (int_0 + byte_1.Length > byte_0.Length)
 		{
@@ -2601,18 +2518,18 @@ internal sealed class Class171
 	}
 
 	[DllImport("psapi.dll", SetLastError = true)]
-	static extern bool EnumProcessModulesEx(IntPtr intptr_0, IntPtr[] intptr_1, uint uint_0, out uint uint_1, uint uint_2);
+	internal static extern bool EnumProcessModulesEx(IntPtr intptr_0, IntPtr[] intptr_1, uint uint_0, out uint uint_1, uint uint_2);
 
-	static ResourceManager smethod_123()
+	internal static ResourceManager smethod_123()
 	{
 		if (Class68.resourceManager_0 == null)
 		{
-			Class68.resourceManager_0 = smethod_574(Class178.smethod_0(13190), smethod_529(smethod_449(typeof(Class68).TypeHandle)));
+			Class68.resourceManager_0 = smethod_574("\u0002.\u0005", smethod_529(smethod_449(typeof(Class68).TypeHandle)));
 		}
 		return Class68.resourceManager_0;
 	}
 
-	static Class57 smethod_124(ulong ulong_0)
+	internal static Class57 smethod_124(ulong ulong_0)
 	{
 		if (!Class127.bool_0)
 		{
@@ -2621,23 +2538,23 @@ internal sealed class Class171
 		return new Class57((IntPtr)(long)ulong_0);
 	}
 
-	static Class59 smethod_125(Class58 class58_0, long long_0 = 0L)
+	internal static Class59 smethod_125(Class58 class58_0, long long_0 = 0L)
 	{
 		return smethod_160(4u, (IntPtr)long_0, class58_0);
 	}
 
-	static void smethod_126(Class57 class57_0, Class59 class59_0, Class53 class53_0)
+	internal static void smethod_126(Class57 class57_0, Class59 class59_0, Class53 class53_0)
 	{
 		smethod_136(class53_0, Enum7.const_266, (Class56)class59_0, (Class56)class57_0);
 	}
 
-	static bool smethod_127(Class89 class89_0, Exception exception_0)
+	internal static bool smethod_127(Class89 class89_0, Exception exception_0)
 	{
 		class89_0.method_35(exception_0);
 		return false;
 	}
 
-	static int smethod_128(Class93 class93_0, Class117 class117_0, IntPtr intptr_0)
+	internal static int smethod_128(Class93 class93_0, Class117 class117_0, IntPtr intptr_0)
 	{
 		Class106 @class = class117_0.vmethod_9().vmethod_7().vmethod_13();
 		while (@class != null && @class.vmethod_10() != IntPtr.Zero)
@@ -2656,7 +2573,7 @@ internal sealed class Class171
 		return -1;
 	}
 
-	static int smethod_129(byte[] byte_0, int int_0, int int_1, Class179.Class180 class180_0)
+	internal static int smethod_129(byte[] byte_0, int int_0, int int_1, Class179.Class180 class180_0)
 	{
 		int num = 0;
 		do
@@ -2677,7 +2594,7 @@ internal sealed class Class171
 		return num;
 	}
 
-	static List<Class152> smethod_130(GClass1 gclass1_0)
+	internal static List<Class152> smethod_130(GClass1 gclass1_0)
 	{
 		if (gclass1_0.list_0 == null)
 		{
@@ -2716,7 +2633,7 @@ internal sealed class Class171
 		return gclass1_0.list_0;
 	}
 
-	static void smethod_131(Class179.Class182 class182_0, int int_0, int int_1)
+	internal static void smethod_131(Class179.Class182 class182_0, int int_0, int int_1)
 	{
 		if ((class182_0.int_1 += int_0) > 32768)
 		{
@@ -2745,7 +2662,7 @@ internal sealed class Class171
 		}
 	}
 
-	static bool smethod_132(Class129 class129_0, Class117 class117_0, IntPtr intptr_0)
+	internal static bool smethod_132(Class129 class129_0, Class117 class117_0, IntPtr intptr_0)
 	{
 		Class106 @class = class117_0.vmethod_9().vmethod_7().vmethod_13();
 		while (@class != null && @class.vmethod_10() != IntPtr.Zero)
@@ -2764,7 +2681,7 @@ internal sealed class Class171
 		return false;
 	}
 
-	static bool smethod_133(Class62 class62_0, Class62 class62_1)
+	internal static bool smethod_133(Class62 class62_0, Class62 class62_1)
 	{
 		if (class62_1 == null && class62_0 == null)
 		{
@@ -2777,20 +2694,20 @@ internal sealed class Class171
 		return smethod_575((object)class62_1, (object)class62_0);
 	}
 
-	static long smethod_134(Class154 class154_0, uint uint_0)
+	internal static long smethod_134(Class154 class154_0, uint uint_0)
 	{
 		return class154_0.interface3_0.imethod_0(class154_0, uint_0);
 	}
 
-	static bool smethod_135(ref string string_0, IntPtr intptr_0)
+	internal static bool smethod_135(ref string string_0, IntPtr intptr_0)
 	{
-		if (smethod_576(string_0, Class178.smethod_0(10075)))
+		if (smethod_576(string_0, ".dll"))
 		{
 			string_0 = smethod_577(string_0, 0, smethod_476(string_0) - 4);
 		}
-		RtlInitUnicodeString(out Class124.Struct42 struct42_, Class178.smethod_0(10075));
+		RtlInitUnicodeString(out Class124.Struct42 struct42_, ".dll");
 		RtlInitUnicodeString(out Class124.Struct42 struct42_2, string_0);
-		RtlInitUnicodeString(out Class124.Struct42 struct42_3, Class178.smethod_0(394));
+		RtlInitUnicodeString(out Class124.Struct42 struct42_3, "");
 		IntPtr intptr_ = smethod_474(255);
 		Class124.Struct42 @struct = default(Class124.Struct42);
 		@struct.intptr_0 = intptr_;
@@ -2814,13 +2731,13 @@ internal sealed class Class171
 		else
 		{
 			RtlFreeUnicodeString(ref struct42_3);
-			string_0 = smethod_509(string_0, Class178.smethod_0(10075));
+			string_0 = smethod_509(string_0, ".dll");
 		}
 		smethod_480(intptr_);
 		return false;
 	}
 
-	static void smethod_136(Class53 class53_0, Enum7 enum7_0, Class56 class56_0, Class56 class56_1)
+	internal static void smethod_136(Class53 class53_0, Enum7 enum7_0, Class56 class56_0, Class56 class56_1)
 	{
 		if (Class49.bool_0)
 		{
@@ -2834,9 +2751,9 @@ internal sealed class Class171
 
 	[DllImport("kernel32.dll", SetLastError = true)]
 	[return: MarshalAs(UnmanagedType.Bool)]
-	static extern bool TerminateThread(IntPtr intptr_0, int int_0);
+	internal static extern bool TerminateThread(IntPtr intptr_0, int int_0);
 
-	static object smethod_137(Class17 class17_0)
+	internal static object smethod_137(Class17 class17_0)
 	{
 		if (class17_0.enum5_0 != 0 && class17_0.enum5_0 != Enum5.LPCWSTR)
 		{
@@ -2865,11 +2782,11 @@ internal sealed class Class171
 	}
 
 	[DllImport("kernel32", CharSet = CharSet.Unicode, SetLastError = true)]
-	static extern IntPtr LoadLibrary(string string_0);
+	internal static extern IntPtr LoadLibrary(string string_0);
 
-	static bool smethod_138(ref string string_0, [Out] Form0 form0_0, string string_1)
+	internal static bool smethod_138(ref string string_0, [Out] Form0 form0_0, string string_1)
 	{
-		if (!smethod_580(string_1, Class178.smethod_0(2072)) && !smethod_580(string_1, Class178.smethod_0(13195)))
+		if (!smethod_580(string_1, "0x") && !smethod_580(string_1, "&H"))
 		{
 			string_0 = string_1;
 			return false;
@@ -2878,21 +2795,21 @@ internal sealed class Class171
 		return true;
 	}
 
-	static bool smethod_139(Class91 class91_0, Class53 class53_0)
+	internal static bool smethod_139(Class91 class91_0, Class53 class53_0)
 	{
 		return smethod_234(class53_0, (Class84)class91_0);
 	}
 
-	static void smethod_140(Class179.Class181 class181_0)
+	internal static void smethod_140(Class179.Class181 class181_0)
 	{
 		class181_0.uint_0 >>= class181_0.int_2 & 7;
 		class181_0.int_2 &= -8;
 	}
 
 	[DllImport("ntdll.dll")]
-	static extern void RtlFreeUnicodeString(ref Class124.Struct42 struct42_0);
+	internal static extern void RtlFreeUnicodeString(ref Class124.Struct42 struct42_0);
 
-	static IntPtr smethod_141(Class90 class90_0, IntPtr intptr_0, IntPtr intptr_1, byte[] byte_0, out Class124.Struct53 struct53_0, out int int_0, out int int_1, ref int int_2)
+	internal static IntPtr smethod_141(Class90 class90_0, IntPtr intptr_0, IntPtr intptr_1, byte[] byte_0, ref Class124.Struct53 struct53_0, out int int_0, out int int_1, ref int int_2)
 	{
 		Class53 @class = new Class53();
 		@class.method_1(bool_1: true);
@@ -2967,7 +2884,7 @@ internal sealed class Class171
 		return smethod_61(class2, (Class84)class90_0);
 	}
 
-	static void smethod_142(byte[] byte_0, byte[] byte_1, GClass4 gclass4_0)
+	internal static void smethod_142(byte[] byte_0, byte[] byte_1, GClass4 gclass4_0)
 	{
 		BinaryWriter binaryWriter_ = smethod_515(gclass4_0.class154_0.method_28());
 		long long_ = 0L;
@@ -2979,12 +2896,12 @@ internal sealed class Class171
 		}
 	}
 
-	static byte[] smethod_143(Class166 class166_0, int int_0)
+	internal static byte[] smethod_143(Class166 class166_0, int int_0)
 	{
 		return smethod_448((BinaryReader)class166_0.class5_0, int_0);
 	}
 
-	static void smethod_144(Form5 form5_0)
+	internal static void smethod_144(Form5 form5_0)
 	{
 		smethod_495(smethod_494(form5_0.dataGridView_0));
 		Class77[] array = smethod_406();
@@ -3001,7 +2918,7 @@ internal sealed class Class171
 					int int_ = smethod_498(smethod_494(form5_0.dataGridView_0), new object[2]
 					{
 						bitmap,
-						smethod_497(Class178.smethod_0(12039), (object)@class.method_2(), (object)text)
+						smethod_497("{0:X8}-{1}", (object)@class.method_2(), (object)text)
 					});
 					smethod_500((DataGridViewBand)smethod_499(smethod_494(form5_0.dataGridView_0), int_), (object)gClass);
 				}
@@ -3009,7 +2926,7 @@ internal sealed class Class171
 		}
 	}
 
-	static IntPtr smethod_145(IntPtr intptr_0, IntPtr intptr_1, bool bool_0, Class83 class83_0)
+	internal static IntPtr smethod_145(IntPtr intptr_0, IntPtr intptr_1, bool bool_0, Class83 class83_0)
 	{
 		if (Class127.bool_1 && NtCreateThreadEx(out IntPtr intptr_2, 2097151u, IntPtr.Zero, class83_0.method_2(), intptr_1, intptr_0, bool_0 ? 4u : 0u, 0u, 0u, 0u, IntPtr.Zero) == 0)
 		{
@@ -3032,29 +2949,29 @@ internal sealed class Class171
 	}
 
 	[DllImport("user32.dll", SetLastError = true)]
-	static extern int GetWindowThreadProcessId(IntPtr intptr_0, out int int_0);
+	internal static extern int GetWindowThreadProcessId(IntPtr intptr_0, out int int_0);
 
-	static string smethod_146(string string_0)
+	internal static string smethod_146(string string_0)
 	{
 		string string_2;
 		string string_;
 		do
 		{
 			string_ = smethod_582();
-			string_2 = smethod_509(smethod_577(smethod_583(Guid.NewGuid().ToString(), Class178.smethod_0(13200), Class178.smethod_0(394)), 0, smethod_453(Class127.random_0, 5, 10)), string_0);
+			string_2 = smethod_509(smethod_577(smethod_583(Guid.NewGuid().ToString(), "-", ""), 0, smethod_453(Class127.random_0, 5, 10)), string_0);
 		}
 		while (smethod_585(string_ = smethod_584(string_, string_2)));
 		return string_;
 	}
 
-	static GClass2[] smethod_147(string string_0, bool bool_0 = true)
+	internal static GClass2[] smethod_147(string string_0, bool bool_0 = true)
 	{
 		List<GClass2> list = new List<GClass2>();
 		GClass2[] array = smethod_154();
 		foreach (GClass2 gClass in array)
 		{
 			string string_ = gClass.method_2();
-			if (!bool_0 && smethod_586(string_, Class178.smethod_0(93), StringComparison.OrdinalIgnoreCase))
+			if (!bool_0 && smethod_586(string_, ".exe", StringComparison.OrdinalIgnoreCase))
 			{
 				string_ = smethod_577(string_, 0, smethod_476(string_) - 4);
 			}
@@ -3066,7 +2983,7 @@ internal sealed class Class171
 		return list.ToArray();
 	}
 
-	static void smethod_148(Enum7 enum7_0, Class58 class58_0, Class53 class53_0, Enum12 enum12_0)
+	internal static void smethod_148(Enum7 enum7_0, Class58 class58_0, Class53 class53_0, Enum12 enum12_0)
 	{
 		if (Class49.bool_0)
 		{
@@ -3080,18 +2997,18 @@ internal sealed class Class171
 
 	[DllImport("kernel32.dll")]
 	[return: MarshalAs(UnmanagedType.Bool)]
-	static extern bool IsWow64Process(IntPtr intptr_0, out bool bool_0);
+	internal static extern bool IsWow64Process(IntPtr intptr_0, out bool bool_0);
 
 	[DllImport("psapi.dll")]
 	[return: MarshalAs(UnmanagedType.Bool)]
-	static extern bool EnumProcessModules(IntPtr intptr_0, [Out][MarshalAs(UnmanagedType.LPArray)] IntPtr[] intptr_1, uint uint_0, out uint uint_1);
+	internal static extern bool EnumProcessModules(IntPtr intptr_0, [Out][MarshalAs(UnmanagedType.LPArray)] IntPtr[] intptr_1, uint uint_0, out uint uint_1);
 
-	static void smethod_149(Class56 class56_0, Class56.Struct11 struct11_0)
+	internal static void smethod_149(Class56 class56_0, Class56.Struct11 struct11_0)
 	{
 		class56_0.method_1(Class56.smethod_0<Class56.Struct11, Class56.Struct6>(struct11_0));
 	}
 
-	static bool smethod_150(Class77 class77_0)
+	internal static bool smethod_150(Class77 class77_0)
 	{
 		if (!(class77_0.method_0() == IntPtr.Zero) && IsWindow(class77_0.method_0()))
 		{
@@ -3140,23 +3057,23 @@ internal sealed class Class171
 		return -1;
 	}
 
-	static bool smethod_152(Class83 class83_0, IntPtr intptr_0, int int_0)
+	internal static bool smethod_152(Class83 class83_0, IntPtr intptr_0, int int_0)
 	{
 		return WaitForSingleObject(intptr_0, (int_0 == -1) ? uint.MaxValue : ((uint)int_0)) == 0;
 	}
 
 	[DllImport("shell32.dll")]
-	static extern uint DragQueryFile(IntPtr intptr_0, uint uint_0, [Out] StringBuilder stringBuilder_0, uint uint_1);
+	internal static extern uint DragQueryFile(IntPtr intptr_0, uint uint_0, [Out] StringBuilder stringBuilder_0, uint uint_1);
 
-	static GForm0.Class21[] smethod_153(GForm0 gform0_0)
+	internal static GForm0.Class21[] smethod_153(GForm0 gform0_0)
 	{
-		return (from DataGridViewRow dataGridViewRow_0 in smethod_494(gform0_0.dataGridView_0)
-			select (GForm0.Class21)GForm0.Class23.smethod_0((DataGridViewBand)dataGridViewRow_0) into class21_0
-			where class21_0.method_0().bool_0
-			select class21_0).ToArray();
+		return smethod_494(gform0_0.dataGridView_0).Cast<DataGridViewRow>()
+			.Select(new Func<DataGridViewRow, GForm0.Class21>(GForm0.Class23.CacheSlot_GForm0_9.method_1))
+			.Where(new Func<GForm0.Class21, bool>(GForm0.Class23.CacheSlot_GForm0_9.method_2))
+			.ToArray();
 	}
 
-	static GClass2[] smethod_154()
+	internal static GClass2[] smethod_154()
 	{
 		uint num = 0u;
 		List<GClass2> list = new List<GClass2>
@@ -3187,37 +3104,36 @@ internal sealed class Class171
 	}
 
 	[DllImport("kernel32.dll")]
-	static extern bool Thread32First(IntPtr intptr_0, ref Class124.Struct43 struct43_0);
+	internal static extern bool Thread32First(IntPtr intptr_0, ref Class124.Struct43 struct43_0);
 
-	static void smethod_155(Stream0 stream0_0)
+	internal static void smethod_155(Stream0 stream0_0)
 	{
 		if (!stream0_0.bool_0)
 		{
-			throw smethod_588((string)null, Class178.smethod_0(13205));
+			throw smethod_588((string)null, "Can not access a closed Stream.");
 		}
 	}
 
-	static void smethod_156(Class5 class5_0, long long_0)
+	internal static void smethod_156(Class5 class5_0, long long_0)
 	{
 		smethod_440(smethod_463((BinaryReader)class5_0), long_0);
 	}
 
-	static void smethod_157(GForm0 gform0_0, string string_0, Exception exception_0)
+	internal static void smethod_157(GForm0 gform0_0, string string_0, Exception exception_0)
 	{
-		GForm0.Class31 closure8_0 = new Class31();
-		closure8_0.gform0_0 = gform0_0;
-		closure8_0.string_0 = string_0;
-		closure8_0.exception_0 = exception_0;
-		smethod_589((Control)gform0_0, (Delegate)(MethodInvoker)delegate
+		GForm0.Class31 @class = new GForm0.Class31
 		{
-			GForm0.Class31.smethod_0((IWin32Window)closure8_0.gform0_0, smethod_340(closure8_0.string_0, closure8_0.exception_0, bool_0: true), Class178.smethod_0(599), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-		});
+			gform0_0 = gform0_0,
+			string_0 = string_0,
+			exception_0 = exception_0
+		};
+		smethod_589(gform0_0, new MethodInvoker(@class.method_0));
 	}
 
 	[DllImport("kernel32.dll", SetLastError = true)]
-	static extern uint WaitForSingleObject(IntPtr intptr_0, uint uint_0);
+	internal static extern uint WaitForSingleObject(IntPtr intptr_0, uint uint_0);
 
-	static void smethod_158(Class165 class165_0)
+	internal static void smethod_158(Class165 class165_0)
 	{
 		Class159 @class = class165_0.class154_0.method_6().method_1();
 		smethod_590(class165_0.binaryWriter_0, (ushort)@class.method_0());
@@ -3230,7 +3146,7 @@ internal sealed class Class171
 		smethod_590(class165_0.binaryWriter_0, (ushort)@class.method_12());
 	}
 
-	static Class167 smethod_159(Class154 class154_0, Class5 class5_0)
+	internal static Class167 smethod_159(Class154 class154_0, Class5 class5_0)
 	{
 		Class157 @class = class154_0.method_6().method_3().imethod_49()[9];
 		if (@class.method_0() != 0 && @class.method_2() != 0)
@@ -3250,7 +3166,7 @@ internal sealed class Class171
 		return null;
 	}
 
-	static Class59 smethod_160(uint uint_0, IntPtr intptr_0, Class58 class58_0)
+	internal static Class59 smethod_160(uint uint_0, IntPtr intptr_0, Class58 class58_0)
 	{
 		Class59 @class = new Class59();
 		Class52.smethod_51()(@class, class58_0, intptr_0, uint_0);
@@ -3258,9 +3174,9 @@ internal sealed class Class171
 	}
 
 	[DllImport("kernel32.dll")]
-	static extern bool SetThreadContext(IntPtr intptr_0, IntPtr intptr_1);
+	internal static extern bool SetThreadContext(IntPtr intptr_0, IntPtr intptr_1);
 
-	static List<Class164> smethod_161(Class5 class5_0, Class148 class148_0, Class154 class154_0)
+	internal static List<Class164> smethod_161(Class5 class5_0, Class148 class148_0, Class154 class154_0)
 	{
 		List<Class164> list = new List<Class164>();
 		ulong ulong_;
@@ -3291,7 +3207,7 @@ internal sealed class Class171
 		return list;
 	}
 
-	static void smethod_162(Class165 class165_0)
+	internal static void smethod_162(Class165 class165_0)
 	{
 		Interface2 @interface = class165_0.class154_0.method_6().method_3();
 		smethod_590(class165_0.binaryWriter_0, @interface.imethod_0());
@@ -3366,12 +3282,12 @@ internal sealed class Class171
 		}
 	}
 
-	static void smethod_163(Class53 class53_0, Class63 class63_0, Class63 class63_1)
+	internal static void smethod_163(Class53 class53_0, Class63 class63_0, Class63 class63_1)
 	{
 		smethod_136(class53_0, Enum7.const_575, (Class56)class63_0, (Class56)class63_1);
 	}
 
-	static Class113[] smethod_164(Class112 class112_0)
+	internal static Class113[] smethod_164(Class112 class112_0)
 	{
 		Class113[] array = new Class113[smethod_272(class112_0)];
 		IntPtr intptr_ = smethod_219((Class96)class112_0, 3);
@@ -3386,7 +3302,7 @@ internal sealed class Class171
 		return array;
 	}
 
-	static byte smethod_165()
+	internal static byte smethod_165()
 	{
 		while (true)
 		{
@@ -3441,12 +3357,12 @@ internal sealed class Class171
 		}
 	}
 
-	static Class57 smethod_166(int int_0)
+	internal static Class57 smethod_166(int int_0)
 	{
 		return new Class57((IntPtr)int_0);
 	}
 
-	static void smethod_167(Class179.Class182 class182_0, int int_0, int int_1, int int_2)
+	internal static void smethod_167(Class179.Class182 class182_0, int int_0, int int_1, int int_2)
 	{
 		while (int_1-- > 0)
 		{
@@ -3456,12 +3372,12 @@ internal sealed class Class171
 		}
 	}
 
-	static void smethod_168(Class59 class59_0, Class63 class63_0, Class53 class53_0)
+	internal static void smethod_168(Class59 class59_0, Class63 class63_0, Class53 class53_0)
 	{
 		smethod_136(class53_0, Enum7.const_1, (Class56)class63_0, (Class56)class59_0);
 	}
 
-	static int smethod_169(Class179.Class182 class182_0, Class179.Class181 class181_0, int int_0)
+	internal static int smethod_169(Class179.Class182 class182_0, Class179.Class181 class181_0, int int_0)
 	{
 		int_0 = smethod_593(smethod_593(int_0, 32768 - class182_0.int_1), smethod_394(class181_0));
 		int num = 32768 - class182_0.int_0;
@@ -3483,12 +3399,12 @@ internal sealed class Class171
 		return num2;
 	}
 
-	static void smethod_170(Class53 class53_0, Class63 class63_0)
+	internal static void smethod_170(Class53 class53_0, Class63 class63_0)
 	{
 		smethod_347((Class56)class63_0, Enum7.const_419, class53_0);
 	}
 
-	static void smethod_171(Class16 class16_0)
+	internal static void smethod_171(Class16 class16_0)
 	{
 		if (!smethod_585(class16_0.string_0))
 		{
@@ -3520,7 +3436,7 @@ internal sealed class Class171
 		}
 		finally
 		{
-			@class?.System.IDisposable.Dispose();
+			((IDisposable)@class)?.Dispose();
 		}
 		Form0 form = new Form0();
 		form.method_1(class16_0);
@@ -3528,16 +3444,16 @@ internal sealed class Class171
 		smethod_521((Form)form);
 	}
 
-	static void smethod_172(Class53 class53_0)
+	internal static void smethod_172(Class53 class53_0)
 	{
 		if (!class53_0.method_0() && Class49.bool_0)
 		{
-			throw smethod_479(Class178.smethod_0(12411));
+			throw smethod_479("This instruction is only available in x86 mode.");
 		}
 		smethod_31(class53_0, Enum7.const_464);
 	}
 
-	static Stream smethod_173(Class154 class154_0)
+	internal static Stream smethod_173(Class154 class154_0)
 	{
 		Stream object_ = class154_0.method_28();
 		smethod_594((object)object_);
@@ -3560,29 +3476,29 @@ internal sealed class Class171
 	}
 
 	[DllImport("kernel32.dll", SetLastError = true)]
-	static extern IntPtr VirtualAlloc(IntPtr intptr_0, UIntPtr uintptr_0, Class124.Enum33 enum33_0, Class124.Enum34 enum34_0);
+	internal static extern IntPtr VirtualAlloc(IntPtr intptr_0, UIntPtr uintptr_0, Class124.Enum33 enum33_0, Class124.Enum34 enum34_0);
 
-	static IntPtr smethod_174(Class82 class82_0, long long_0, Class124.Enum34 enum34_0)
+	internal static IntPtr smethod_174(Class82 class82_0, long long_0, Class124.Enum34 enum34_0)
 	{
 		return class82_0.method_15(IntPtr.Zero, long_0, enum34_0);
 	}
 
-	static bool smethod_175(Class166 class166_0, int int_0)
+	internal static bool smethod_175(Class166 class166_0, int int_0)
 	{
 		return smethod_277(class166_0, (long)(int)(smethod_442(smethod_463((BinaryReader)class166_0.class5_0)) - class166_0.long_0), int_0);
 	}
 
-	static void smethod_176(string string_0, GForm0 gform0_0, string string_1)
+	internal static void smethod_176(string string_0, GForm0 gform0_0, string string_1)
 	{
 		smethod_469((IWin32Window)gform0_0, smethod_596(new string[5]
 		{
-			Class178.smethod_0(13250),
-			string_1, smethod_0(13291),
-			string_0, smethod_0(13308)
-		}), Class178.smethod_0(599), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+			"The DLL you have selected, \"",
+			string_1, "\" requires \"",
+			string_0, "\" in order to work properly, but you are running Windows XP which does not support it. Please notify the creator of the DLL to build in Release mode with XP compatibility."
+		}), "Extreme Injector v3", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 	}
 
-	static IntPtr smethod_177(Class90 class90_0, IntPtr intptr_0, IntPtr intptr_1, byte[] byte_0, out Class124.Struct54 struct54_0, out int int_0, out int int_1, ref int int_2)
+	internal static IntPtr smethod_177(Class90 class90_0, IntPtr intptr_0, IntPtr intptr_1, byte[] byte_0, ref Class124.Struct54 struct54_0, out int int_0, out int int_1, ref int int_2)
 	{
 		Class53 class53_ = new Class53();
 		Class58 class58_ = smethod_48(class53_);
@@ -3681,9 +3597,9 @@ internal sealed class Class171
 	}
 
 	[DllImport("kernel32.dll")]
-	static extern int VirtualQuery(IntPtr intptr_0, out Class124.Struct46 struct46_0, uint uint_0);
+	internal static extern int VirtualQuery(IntPtr intptr_0, out Class124.Struct46 struct46_0, uint uint_0);
 
-	static List<Class75> smethod_178(GClass2 gclass2_0)
+	internal static List<Class75> smethod_178(GClass2 gclass2_0)
 	{
 		List<Class75> list = new List<Class75>();
 		IEnumerator<int> enumerator = smethod_66(gclass2_0).GetEnumerator();
@@ -3710,17 +3626,17 @@ internal sealed class Class171
 	}
 
 	[DllImport("kernel32", CharSet = CharSet.Ansi, ExactSpelling = true, SetLastError = true)]
-	static extern IntPtr GetProcAddress(IntPtr intptr_0, string string_0);
+	internal static extern IntPtr GetProcAddress(IntPtr intptr_0, string string_0);
 
 	[DllImport("kernel32.dll", SetLastError = true)]
-	static extern bool VirtualProtect(IntPtr intptr_0, UIntPtr uintptr_0, Class124.Enum34 enum34_0, out Class124.Enum34 enum34_1);
+	internal static extern bool VirtualProtect(IntPtr intptr_0, UIntPtr uintptr_0, Class124.Enum34 enum34_0, out Class124.Enum34 enum34_1);
 
-	static byte[] smethod_179()
+	internal static byte[] smethod_179()
 	{
-		return (byte[])smethod_548(smethod_123(), Class178.smethod_0(13538), Class68.cultureInfo_0);
+		return (byte[])smethod_548(smethod_123(), "BeaEnginex86", Class68.cultureInfo_0);
 	}
 
-	static void smethod_180(object object_0, Class47 class47_0, Class47.Enum6 enum6_0)
+	internal static void smethod_180(object object_0, Class47 class47_0, Class47.Enum6 enum6_0)
 	{
 		if (object_0 is Class47.Class48 @class)
 		{
@@ -3740,7 +3656,7 @@ internal sealed class Class171
 			Class59 class59_ = object_0 as Class59;
 			if (!smethod_273(class59_, (Class59)null))
 			{
-				throw smethod_479(Class178.smethod_0(13555));
+				throw smethod_479("Unknown object type.");
 			}
 			smethod_423(enum6_0, class47_0, class59_);
 		}
@@ -3750,7 +3666,7 @@ internal sealed class Class171
 		}
 	}
 
-	static string smethod_181(ThreadPriorityLevel threadPriorityLevel_0)
+	internal static string smethod_181(ThreadPriorityLevel threadPriorityLevel_0)
 	{
 		string text = threadPriorityLevel_0.ToString();
 		int num = smethod_476(text);
@@ -3758,14 +3674,14 @@ internal sealed class Class171
 		{
 			if (char.IsUpper(smethod_517(text, i)))
 			{
-				text = smethod_598(text, i, Class178.smethod_0(13584));
+				text = smethod_598(text, i, " ");
 				break;
 			}
 		}
 		return text;
 	}
 
-	static GClass2 smethod_182(IntPtr intptr_0, int int_0)
+	internal static GClass2 smethod_182(IntPtr intptr_0, int int_0)
 	{
 		GClass2 gClass = new GClass2((uint)int_0);
 		gClass.method_11(intptr_0);
@@ -3777,7 +3693,7 @@ internal sealed class Class171
 		return null;
 	}
 
-	static bool smethod_183(IntPtr intptr_0)
+	internal static bool smethod_183(IntPtr intptr_0)
 	{
 		if (VirtualQuery(intptr_0, out Class124.Struct46 struct46_, (uint)smethod_449(typeof(Class124.Struct46).TypeHandle).smethod_7()) == 0)
 		{
@@ -3790,12 +3706,12 @@ internal sealed class Class171
 		return true;
 	}
 
-	static void smethod_184(Encoding encoding_0, GClass4 gclass4_0, string string_0)
+	internal static void smethod_184(Encoding encoding_0, GClass4 gclass4_0, string string_0)
 	{
 		smethod_78(smethod_510(encoding_0, string_0), gclass4_0);
 	}
 
-	static string smethod_185(IEnumerable<byte> ienumerable_0)
+	internal static string smethod_185(IEnumerable<byte> ienumerable_0)
 	{
 		StringBuilder stringBuilder = smethod_599();
 		IEnumerator<byte> enumerator = ienumerable_0.GetEnumerator();
@@ -3822,7 +3738,7 @@ internal sealed class Class171
 		return smethod_538((object)stringBuilder);
 	}
 
-	static Class96.Class168 smethod_186(Type type_0, int int_0)
+	internal static Class96.Class168 smethod_186(Type type_0, int int_0)
 	{
 		return new Class96.Class168
 		{
@@ -3831,12 +3747,12 @@ internal sealed class Class171
 		};
 	}
 
-	static Class56.Struct8 smethod_187(Class56 class56_0)
+	internal static Class56.Struct8 smethod_187(Class56 class56_0)
 	{
 		return Class56.smethod_0<Class56.Struct6, Class56.Struct8>(class56_0.method_0());
 	}
 
-	static void smethod_188(IntPtr intptr_0)
+	internal static void smethod_188(IntPtr intptr_0)
 	{
 		if (Class49.delegate0_0 == null)
 		{
@@ -3845,12 +3761,12 @@ internal sealed class Class171
 		Class49.delegate0_0(intptr_0);
 	}
 
-	static void smethod_189(Class63 class63_0, Class57 class57_0, Class53 class53_0)
+	internal static void smethod_189(Class63 class63_0, Class57 class57_0, Class53 class53_0)
 	{
 		smethod_136(class53_0, Enum7.const_560, (Class56)class63_0, (Class56)class57_0);
 	}
 
-	static void smethod_190()
+	internal static void smethod_190()
 	{
 		try
 		{
@@ -3861,7 +3777,7 @@ internal sealed class Class171
 		}
 	}
 
-	static bool smethod_191(out string string_0)
+	internal static bool smethod_191(out string string_0)
 	{
 		string_0 = null;
 		try
@@ -3871,12 +3787,12 @@ internal sealed class Class171
 				Class20 @class = new Class20();
 				try
 				{
-					string_0 = smethod_601((WebClient)@class, Class178.smethod_0(13589));
+					string_0 = smethod_601((WebClient)@class, "https://raw.githubusercontent.com/master131/ExtremeInjector/master/version");
 					Version version_ = smethod_531(smethod_530(smethod_602()));
-					string text = smethod_497(Class178.smethod_0(13690), (object)smethod_532(version_), (object)smethod_535(version_));
+					string text = smethod_497("{0}.{1}", (object)smethod_532(version_), (object)smethod_535(version_));
 					if (smethod_536(version_) != 0)
 					{
-						text = smethod_571((object)text, (object)Class178.smethod_0(952), (object)smethod_536(version_));
+						text = smethod_571((object)text, (object)".", (object)smethod_536(version_));
 					}
 					return smethod_603(string_0, text);
 				}
@@ -3896,7 +3812,7 @@ internal sealed class Class171
 		}
 	}
 
-	static Class96.Class168 smethod_192(Type type_0, int int_0)
+	internal static Class96.Class168 smethod_192(Type type_0, int int_0)
 	{
 		return new Class96.Class168
 		{
@@ -3904,7 +3820,7 @@ internal sealed class Class171
 		};
 	}
 
-	static Class57 smethod_193(long long_0)
+	internal static Class57 smethod_193(long long_0)
 	{
 		if (!Class127.bool_0)
 		{
@@ -3913,26 +3829,26 @@ internal sealed class Class171
 		return new Class57((IntPtr)long_0);
 	}
 
-	static GClass1 smethod_194(Class69 class69_0, IntPtr intptr_0)
+	internal static GClass1 smethod_194(Class69 class69_0, IntPtr intptr_0)
 	{
 		Class69.Class71 closure8_0 = new Class69.Class71();
 		closure8_0.intptr_0 = intptr_0;
 		return class69_0.Find((GClass1 gclass1_0) => gclass1_0.method_0() == closure8_0.intptr_0);
 	}
 
-	unsafe static IntPtr smethod_195(Class86 class86_0, IntPtr intptr_0, GClass1 gclass1_0)
+	internal unsafe static IntPtr smethod_195(Class86 class86_0, IntPtr intptr_0, GClass1 gclass1_0)
 	{
 		byte[] array = class86_0.method_10<byte>(intptr_0, 512);
-		int num = smethod_373(array, Class178.smethod_0(13703), 0);
+		int num = smethod_373(array, "\u00C2\u0010\u0000", 0);
 		if (num == -1)
 		{
-			throw smethod_479(Class178.smethod_0(13712));
+			throw smethod_479("Unable to find function end of LdrLoadDll.");
 		}
 		Array.Resize(ref array, num);
-		num = smethod_373(array, Class178.smethod_0(13769), 0);
+		num = smethod_373(array, "j\u0001", 0);
 		if (num == -1)
 		{
-			throw smethod_479(Class178.smethod_0(13774));
+			throw smethod_479("Unable to detect signature for LdrpLoadDll.");
 		}
 		fixed (byte* ptr = array)
 		{
@@ -3944,7 +3860,7 @@ internal sealed class Class171
 			int num2;
 			while (struct30_.pByte_0 < ptr2 && (num2 = smethod_220(ref struct30_)) > 0)
 			{
-				if (!smethod_604(struct30_.struct26_0.method_0(), Class178.smethod_0(13835)))
+				if (!smethod_604(struct30_.struct26_0.method_0(), "call "))
 				{
 					struct30_.pByte_0 += num2;
 					continue;
@@ -3962,21 +3878,21 @@ internal sealed class Class171
 				array = class86_0.method_10<byte>(intPtr, 15);
 				if (!Class127.bool_7)
 				{
-					string string_ = Class178.smethod_0(14010);
-					string string_2 = Class178.smethod_0(14027);
+					string string_ = "h\u0000\u0000\u0000\u0000h\u0000\u0000\u0000\u0000\u00E8";
+					string string_2 = "x????x????x";
 					if (!smethod_40(0, string_, array, string_2))
 					{
-						throw smethod_503(Class178.smethod_0(14044));
+						throw smethod_503("Unable to verify the guessed function is LdrpLoadDll.");
 					}
 				}
 				return intPtr;
 			}
-			throw smethod_503(Class178.smethod_0(13929));
+			throw smethod_503("The function thought to be LdrpLoadDll is outside ntdll.dll.");
 		}
-		throw smethod_503(Class178.smethod_0(13844));
+		throw smethod_503("Unable to find call to LdrpLoadDll function inside LdrLoadDll.");
 	}
 
-	static ICryptoTransform smethod_196(bool bool_0, byte[] byte_0, byte[] byte_1)
+	internal static ICryptoTransform smethod_196(bool bool_0, byte[] byte_0, byte[] byte_1)
 	{
 		DESCryptoServiceProvider dESCryptoServiceProvider = smethod_606();
 		try
@@ -3992,7 +3908,7 @@ internal sealed class Class171
 		}
 	}
 
-	static void smethod_197(int int_0, Class47 class47_0, Class63 class63_0)
+	internal static void smethod_197(int int_0, Class47 class47_0, Class63 class63_0)
 	{
 		Class63[] array = new Class63[4]
 		{
@@ -4010,7 +3926,7 @@ internal sealed class Class171
 		smethod_75(class47_0.class53_0, smethod_233(Class49.class63_57, (long)(int_0 * 8)), Class49.class63_53);
 	}
 
-	static void smethod_198(Class53 class53_0, uint uint_0)
+	internal static void smethod_198(Class53 class53_0, uint uint_0)
 	{
 		if (Class49.bool_0)
 		{
@@ -4022,7 +3938,7 @@ internal sealed class Class171
 		}
 	}
 
-	static uint smethod_199(uint uint_0, uint uint_1)
+	internal static uint smethod_199(uint uint_0, uint uint_1)
 	{
 		if (uint_1 % uint_0 != 0)
 		{
@@ -4032,14 +3948,14 @@ internal sealed class Class171
 	}
 
 	[DllImport("kernel32.dll", EntryPoint = "SetThreadContext")]
-	static extern bool SetThreadContext_1(IntPtr intptr_0, ref Class124.Struct53 struct53_0);
+	internal static extern bool SetThreadContext_1(IntPtr intptr_0, ref Class124.Struct53 struct53_0);
 
-	static void smethod_200(Class5 class5_0, uint uint_0)
+	internal static void smethod_200(Class5 class5_0, uint uint_0)
 	{
 		smethod_440(smethod_463((BinaryReader)class5_0), (long)uint_0);
 	}
 
-	static void smethod_201(string string_0, string string_1, string string_2, Class154 class154_0, string string_3, GForm0 gform0_0, string string_4, bool bool_0, string string_5, bool bool_1, string string_6)
+	internal static void smethod_201(string string_0, string string_1, string string_2, Class154 class154_0, string string_3, GForm0 gform0_0, string string_4, bool bool_0, string string_5, bool bool_1, string string_6)
 	{
 		if (bool_0)
 		{
@@ -4056,20 +3972,20 @@ internal sealed class Class171
 				smethod_176(string_2, gform0_0, class154_0.method_2());
 			}
 		}
-		else if (smethod_332(gform0_0, class154_0.method_2(), string_2, string_3, bool_1, smethod_609(Class178.smethod_0(14117), (object)string_6)))
+		else if (smethod_332(gform0_0, class154_0.method_2(), string_2, string_3, bool_1, smethod_609("Microsoft Visual C++ {0} Runtime", (object)string_6)))
 		{
 			Form3 form = new Form3();
-			smethod_29(form, string_0, string_1, smethod_451(Class178.smethod_0(14162), smethod_19(class154_0) ? Class178.smethod_0(14180) : Class178.smethod_0(14175), Class178.smethod_0(93)));
+			smethod_29(form, string_0, string_1, smethod_451("vcredist_", smethod_19(class154_0) ? "x86" : "x64", ".exe"));
 			smethod_521((Form)form);
 		}
 	}
 
-	static void smethod_202(Class63 class63_0, Class53 class53_0, Class63 class63_1)
+	internal static void smethod_202(Class63 class63_0, Class53 class53_0, Class63 class63_1)
 	{
 		smethod_136(class53_0, Enum7.const_64, (Class56)class63_0, (Class56)class63_1);
 	}
 
-	static Class89.Enum44 smethod_203(Class89 class89_0)
+	internal static Class89.Enum44 smethod_203(Class89 class89_0)
 	{
 		Class89.Enum44 @enum = (Class89.Enum44)0;
 		if (class89_0.method_24())
@@ -4096,19 +4012,19 @@ internal sealed class Class171
 	}
 
 	[DllImport("psapi.dll", SetLastError = true)]
-	static extern bool EnumProcesses(uint[] uint_0, uint uint_1, out uint uint_2);
+	internal static extern bool EnumProcesses(uint[] uint_0, uint uint_1, out uint uint_2);
 
 	[DllImport("shell32.dll")]
-	static extern void DragAcceptFiles(IntPtr intptr_0, bool bool_0);
+	internal static extern void DragAcceptFiles(IntPtr intptr_0, bool bool_0);
 
-	static Class49.Delegate0 smethod_204()
+	internal static Class49.Delegate0 smethod_204()
 	{
 		IntPtr intptr_ = smethod_611(smethod_610(((Class55)smethod_51()).intptr_0), 4 * IntPtr.Size);
 		if (Class49.bool_0)
 		{
 			byte[] array = new byte[100];
 			smethod_612(intptr_, array, 0, array.Length);
-			int num = smethod_412(array, Class178.smethod_0(14185), Class178.smethod_0(14206), 0);
+			int num = smethod_412(array, "\u00E8\u0000\u0000\u0000\u0000H\u008B\u00CB\u00E8", "x????xxxx", 0);
 			if (num == -1)
 			{
 				return null;
@@ -4118,7 +4034,7 @@ internal sealed class Class171
 		}
 		byte[] array2 = new byte[20];
 		smethod_612(intptr_, array2, 0, array2.Length);
-		int num3 = smethod_412(array2, Class178.smethod_0(14219), Class178.smethod_0(14228), 0);
+		int num3 = smethod_412(array2, "j\u0000\u00E8", "xxx", 0);
 		if (num3 == -1)
 		{
 			return null;
@@ -4127,7 +4043,7 @@ internal sealed class Class171
 		IntPtr intptr_2 = intptr_.smethod_8(num3 + 2 + num4 + 5);
 		array2 = new byte[100];
 		smethod_612(intptr_2, array2, 0, array2.Length);
-		num3 = smethod_412(array2, Class178.smethod_0(14233), Class178.smethod_0(14258), 0);
+		num3 = smethod_412(array2, "\u00E8\u0000\u0000\u0000\u0000V\u00E8\u0000\u0000\u0000\u0000\u0083\u00C4\u0008", "x????xx????xxx", 0);
 		if (num3 == -1)
 		{
 			return null;
@@ -4136,14 +4052,14 @@ internal sealed class Class171
 		return (Class49.Delegate0)smethod_613(intptr_2.smethod_8(num3 + num4 + 5), smethod_449(typeof(Class49.Delegate0).TypeHandle));
 	}
 
-	static void smethod_205(GClass4 gclass4_0)
+	internal static void smethod_205(GClass4 gclass4_0)
 	{
 		if (gclass4_0.class154_0.method_16() == null)
 		{
 			return;
 		}
 		int[] array = new int[9];
-		smethod_614((Array)array, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+		smethod_614((Array)array, Class173.struct76_0);
 		int[] source = array;
 		int num = 0;
 		while (true)
@@ -4169,36 +4085,33 @@ internal sealed class Class171
 		}
 	}
 
-	static bool smethod_206(Assembly assembly_0, Assembly assembly_1)
+	internal static bool smethod_206(Assembly assembly_0, Assembly assembly_1)
 	{
 		return true;
 	}
 
-	static GClass2 smethod_207()
+	internal static GClass2 smethod_207()
 	{
 		return smethod_182(GetCurrentProcess(), (int)GetCurrentProcessId());
 	}
 
-	static void smethod_208(GForm0 gform0_0, int int_0, string string_0)
+	internal static void smethod_208(GForm0 gform0_0, int int_0, string string_0)
 	{
-		GForm0.Class27 @class = new Class27();
+		GForm0.Class27 @class = new GForm0.Class27();
 		@class.gform0_0 = gform0_0;
 		@class.string_0 = string_0;
 		@class.int_0 = int_0;
 		for (int i = 0; i < @class.int_0; i += 100)
 		{
-			GForm0.Class28 closure8_0 = new Class28();
+			GForm0.Class28 closure8_0 = new GForm0.Class28();
 			closure8_0.class27_0 = @class;
 			closure8_0.int_0 = i;
-			smethod_615((Control)gform0_0, (Delegate)(Action)delegate
-			{
-				GForm0.Class28.smethod_1((Control)closure8_0.class27_0.gform0_0.label_1, GForm0.Class28.smethod_0(closure8_0.class27_0.string_0, (object)((float)(closure8_0.class27_0.int_0 - closure8_0.int_0) / 1000f)));
-			});
+			smethod_615(gform0_0, new Action(closure8_0.method_0));
 			smethod_616(100);
 		}
 	}
 
-	static Win32Exception smethod_209(uint uint_0, Class84 class84_0)
+	internal static Win32Exception smethod_209(uint uint_0, Class84 class84_0)
 	{
 		int num = RtlNtStatusToDosError(uint_0);
 		if (num == 317L)
@@ -4206,26 +4119,26 @@ internal sealed class Class171
 			return null;
 		}
 		Win32Exception ex = smethod_617(num);
-		if (!smethod_580(smethod_618((Exception)ex), Class178.smethod_0(14279)))
+		if (!smethod_580(smethod_618((Exception)ex), "Unknown error (0x"))
 		{
 			return ex;
 		}
 		return null;
 	}
 
-	static void smethod_210(GClass2 gclass2_0)
+	internal static void smethod_210(GClass2 gclass2_0)
 	{
 		Form4 form = new Form4();
 		form.method_1(gclass2_0);
 		smethod_521((Form)form);
 	}
 
-	static Class154 smethod_211(GClass1 gclass1_0)
+	internal static Class154 smethod_211(GClass1 gclass1_0)
 	{
 		Stream0 stream = new Stream0(gclass1_0.gclass2_0, gclass1_0.method_0(), Enum15.const_0, gclass1_0.method_4());
 		try
 		{
-			return smethod_4(stream, bool_0: false, Enum39.const_1);
+		return Class6.smethod_4(stream, bool_0: false, Enum39.const_1);
 		}
 		finally
 		{
@@ -4236,37 +4149,23 @@ internal sealed class Class171
 		}
 	}
 
-	static bool smethod_212(ref IntPtr intptr_0, GForm0 gform0_0, [Out] Enum3 enum3_0, string string_0)
+	internal static bool smethod_212(ref IntPtr intptr_0, GForm0 gform0_0, [Out] Enum3 enum3_0, string string_0)
 	{
-		GForm0.Class30 @class = new Class30();
+		GForm0.Class30 @class = new GForm0.Class30();
 		@class.gform0_0 = gform0_0;
 		@class.string_0 = string_0;
 		intptr_0 = IntPtr.Zero;
 		FileStream fileStream = smethod_512(@class.string_0, FileMode.Open, FileAccess.Read, FileShare.Read);
 		try
 		{
-			Class154 class154_ = Class7.smethod_13(fileStream, @class.string_0);
+			Class154 class154_ = Class7.smethod_13(fileStream, @class.string_0, bool_0: false, Enum39.const_0);
 			if (smethod_19(class154_) != smethod_419(gform0_0.gclass2_0))
 			{
-				GForm0.Class29 closure8_0 = new Class29();
+				GForm0.Class29 closure8_0 = new GForm0.Class29();
 				closure8_0.class30_0 = @class;
-				closure8_0.string_0 = (smethod_19(class154_) ? Class178.smethod_0(14313) : Class178.smethod_0(14304));
-				closure8_0.string_1 = (smethod_419(gform0_0.gclass2_0) ? Class178.smethod_0(14313) : Class178.smethod_0(14304));
-				smethod_589((Control)gform0_0, (Delegate)(MethodInvoker)delegate
-				{
-					GForm0.Class29.smethod_2((IWin32Window)closure8_0.class30_0.gform0_0, GForm0.Class29.smethod_1(new string[9]
-					{
-						Class178.smethod_0(3661),
-						closure8_0.string_0,
-						Class178.smethod_0(3738),
-						GForm0.Class29.smethod_0(closure8_0.class30_0.string_0),
-						Class178.smethod_0(3747),
-						closure8_0.string_1,
-						Class178.smethod_0(3760),
-						closure8_0.class30_0.gform0_0.gclass2_0.method_2(),
-						Class178.smethod_0(3777)
-					}), Class178.smethod_0(599), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-				});
+				closure8_0.string_0 = (smethod_19(class154_) ? "32-bit" : "64-bit");
+				closure8_0.string_1 = (smethod_419(gform0_0.gclass2_0) ? "32-bit" : "64-bit");
+				smethod_589(gform0_0, new MethodInvoker(closure8_0.method_0));
 				return false;
 			}
 		}
@@ -4281,13 +4180,13 @@ internal sealed class Class171
 		string string_ = @class.string_0;
 		if (class14_.bool_2)
 		{
-			@class.string_0 = smethod_146(Class178.smethod_0(10075));
+			@class.string_0 = smethod_146(".dll");
 		}
-		if (enum3_0 != 0)
+		if (enum3_0 != Enum3.const_0)
 		{
 			if (smethod_604(string_, @class.string_0))
 			{
-				string text = smethod_584(smethod_523(@class.string_0), smethod_509(smethod_619(@class.string_0), Class178.smethod_0(14322)));
+				string text = smethod_584(smethod_523(@class.string_0), smethod_509(smethod_619(@class.string_0), "_Scrambled"));
 				string text2 = smethod_620(@class.string_0);
 				@class.string_0 = smethod_509(text, text2);
 				try
@@ -4302,7 +4201,7 @@ internal sealed class Class171
 					int num = 1;
 					while (smethod_585(@class.string_0 = smethod_621(new object[4]
 					{
-						text, smethod_0(14339),
+						text, "_",
 						num,
 						text2
 					})))
@@ -4369,7 +4268,7 @@ internal sealed class Class171
 					}
 					catch (Exception exception_)
 					{
-						smethod_157(gform0_0, smethod_451(Class178.smethod_0(14344), smethod_542(string_), Class178.smethod_0(14405)), exception_);
+						smethod_157(gform0_0, smethod_451("An error occurred while erasing the PE for \"", smethod_542(string_), "\""), exception_);
 					}
 				}
 				if (class14_.bool_4)
@@ -4380,13 +4279,13 @@ internal sealed class Class171
 					}
 					catch (Exception exception_2)
 					{
-						smethod_157(gform0_0, smethod_451(Class178.smethod_0(14410), smethod_542(string_), Class178.smethod_0(14471)), exception_2);
+						smethod_157(gform0_0, smethod_451("An error occurred while hiding the module (", smethod_542(string_), ")."), exception_2);
 					}
 				}
 			}
 			if (intptr_0 == IntPtr.Zero)
 			{
-				throw smethod_624(Class178.smethod_0(14476));
+				throw smethod_624("The injection method used returned NULL (injection failed).");
 			}
 			return true;
 		}
@@ -4394,38 +4293,38 @@ internal sealed class Class171
 		{
 			smethod_157(gform0_0, smethod_596(new string[5]
 			{
-				Class178.smethod_0(14557),
+				"An error occurred while injecting \"",
 				smethod_542(string_),
-				Class178.smethod_0(14606),
+				"\" into \"",
 				gform0_0.gclass2_0.method_2(),
-				Class178.smethod_0(14619)
+				"\"."
 			}), exception_3);
 			return false;
 		}
 	}
 
-	static void smethod_213(Class5 class5_0, int int_0)
+	internal static void smethod_213(Class5 class5_0, int int_0)
 	{
 		Stream stream_ = smethod_463((BinaryReader)class5_0);
 		smethod_440(stream_, smethod_442(stream_) + int_0);
 	}
 
-	static Class56.Struct7 smethod_214(Class56 class56_0)
+	internal static Class56.Struct7 smethod_214(Class56 class56_0)
 	{
 		return Class56.smethod_0<Class56.Struct6, Class56.Struct7>(class56_0.method_0());
 	}
 
-	static Class56.Struct11 smethod_215(Class56 class56_0)
+	internal static Class56.Struct11 smethod_215(Class56 class56_0)
 	{
 		return Class56.smethod_0<Class56.Struct6, Class56.Struct11>(class56_0.method_0());
 	}
 
-	static void smethod_216(Enum12 enum12_0, Class58 class58_0u, Class53 class53_0)
+	internal static void smethod_216(Enum12 enum12_0, Class58 class58_0, Class53 class53_0)
 	{
 		smethod_251(class58_0, enum12_0, class53_0, Enum7.const_223);
 	}
 
-	static Class59 smethod_217(Class47 class47_0, Class58 class58_0, long long_0 = 0L)
+	internal static Class59 smethod_217(Class47 class47_0, Class58 class58_0, long long_0 = 0L)
 	{
 		if (class47_0.bool_0)
 		{
@@ -4436,29 +4335,29 @@ internal sealed class Class171
 	}
 
 	[DllImport("psapi.dll")]
-	static extern uint GetProcessImageFileName(IntPtr intptr_0, [Out] StringBuilder stringBuilder_0, uint uint_0);
+	internal static extern uint GetProcessImageFileName(IntPtr intptr_0, [Out] StringBuilder stringBuilder_0, uint uint_0);
 
-	static void smethod_218(Class53 class53_0, int int_0)
+	internal static void smethod_218(Class53 class53_0, int int_0)
 	{
 		smethod_303(4L, (object)int_0, class53_0);
 	}
 
-	static IntPtr smethod_219(Class96 class96_0, int int_0)
+	internal static IntPtr smethod_219(Class96 class96_0, int int_0)
 	{
 		return class96_0.method_17().smethod_8(class96_0.int_1[int_0]);
 	}
 
-	static int smethod_220(ref Struct30 struct30_0)
+	internal static int smethod_220(ref Struct30 struct30_0)
 	{
 		return Class67.delegate44_0(ref struct30_0);
 	}
 
-	static IntPtr smethod_221(GClass1 gclass1_0, string string_0, bool bool_0 = false)
+	internal static IntPtr smethod_221(GClass1 gclass1_0, string string_0, bool bool_0 = false)
 	{
 		return gclass1_0.method_14(string_0, bool_0);
 	}
 
-	static void smethod_222(Class47 class47_0, int int_0)
+	internal static void smethod_222(Class47 class47_0, int int_0)
 	{
 		if (class47_0.bool_0)
 		{
@@ -4510,17 +4409,17 @@ internal sealed class Class171
 		}
 	}
 
-	static void smethod_223(Class47 class47_0)
+	internal static void smethod_223(Class47 class47_0)
 	{
 		smethod_198(class47_0.class53_0, class47_0.bool_0 ? 4u : 8u);
 	}
 
-	static bool smethod_224(Class129 class129_0, GClass1 gclass1_0)
+	internal static bool smethod_224(Class129 class129_0, GClass1 gclass1_0)
 	{
 		return smethod_132(class129_0, gclass1_0.method_10() ? ((Class117)smethod_250(class129_0.method_0())) : ((Class117)smethod_364(class129_0.method_0())), gclass1_0.method_0());
 	}
 
-	static Class146 smethod_225(Class154 class154_0, Class5 class5_0)
+	internal static Class146 smethod_225(Class154 class154_0, Class5 class5_0)
 	{
 		Class157 @class = class154_0.method_6().method_3().imethod_49()[5];
 		if (@class.method_0() != 0 && @class.method_2() != 0)
@@ -4540,7 +4439,7 @@ internal sealed class Class171
 		return null;
 	}
 
-	static GClass1 smethod_226(GClass1 gclass1_0, string string_0)
+	internal static GClass1 smethod_226(GClass1 gclass1_0, string string_0)
 	{
 		string string_ = smethod_432(string_0, (string)null, (string)null, Enum43.flag_2 | (smethod_374(gclass1_0.gclass2_0) ? Enum43.flag_4 : Enum43.flag_0), 0, IntPtr.Zero);
 		if (smethod_543(string_))
@@ -4549,7 +4448,7 @@ internal sealed class Class171
 		}
 		try
 		{
-			if (!smethod_603(smethod_626(smethod_625(string_)), Class178.smethod_0(14624)))
+			if (!smethod_603(smethod_626(smethod_625(string_)), "Microsoft Corporation"))
 			{
 				Class87 @class = new Class87(gclass1_0.gclass2_0);
 				try
@@ -4573,7 +4472,7 @@ internal sealed class Class171
 		}
 	}
 
-	static int smethod_227(Type type_0)
+	internal static int smethod_227(Type type_0)
 	{
 		if (!Class127.dictionary_0.TryGetValue(type_0, out var value))
 		{
@@ -4582,7 +4481,7 @@ internal sealed class Class171
 		return value;
 	}
 
-	static void smethod_228(Form2 form2_0)
+	internal static void smethod_228(Form2 form2_0)
 	{
 		ComponentResourceManager componentResourceManager = smethod_564(smethod_449(typeof(Form2).TypeHandle));
 		form2_0.groupBox_0 = smethod_482();
@@ -4598,48 +4497,48 @@ internal sealed class Class171
 		smethod_493(smethod_492((Control)form2_0.groupBox_0), (Control)form2_0.checkBox_0);
 		smethod_493(smethod_492((Control)form2_0.groupBox_0), (Control)form2_0.checkBox_1);
 		form2_0.groupBox_0.Location = new Point(12, 65);
-		form2_0.groupBox_0.Name = Class178.smethod_0(14653);
+		form2_0.groupBox_0.Name = "manualMapGroupBox";
 		form2_0.groupBox_0.Size = new Size(199, 93);
 		form2_0.groupBox_0.TabIndex = 1;
 		form2_0.groupBox_0.TabStop = false;
-		form2_0.groupBox_0.Text = Class178.smethod_0(14678);
+		form2_0.groupBox_0.Text = "Manual Map Options";
 		form2_0.checkBox_3.AutoSize = true;
 		form2_0.checkBox_3.Location = new Point(10, 67);
-		form2_0.checkBox_3.Name = Class178.smethod_0(14703);
+		form2_0.checkBox_3.Name = "disableHandlerValidationCheckBox";
 		form2_0.checkBox_3.Size = new Size(184, 17);
 		form2_0.checkBox_3.TabIndex = 2;
-		form2_0.checkBox_3.Text = Class178.smethod_0(14748);
+		form2_0.checkBox_3.Text = "Disable SEH handler validation";
 		form2_0.checkBox_3.UseVisualStyleBackColor = true;
 		form2_0.checkBox_3.CheckedChanged += new EventHandler(form2_0.method_3);
 		form2_0.checkBox_0.AutoSize = true;
 		form2_0.checkBox_0.Location = new Point(10, 44);
-		form2_0.checkBox_0.Name = Class178.smethod_0(14789);
+		form2_0.checkBox_0.Name = "disableExceptionsCheckBox";
 		form2_0.checkBox_0.Size = new Size(161, 17);
 		form2_0.checkBox_0.TabIndex = 1;
-		form2_0.checkBox_0.Text = Class178.smethod_0(14826);
+		form2_0.checkBox_0.Text = "Disable exception support";
 		form2_0.checkBox_0.UseVisualStyleBackColor = true;
 		form2_0.checkBox_0.CheckedChanged += new EventHandler(form2_0.method_2);
 		form2_0.checkBox_1.AutoSize = true;
 		form2_0.checkBox_1.Location = new Point(10, 21);
-		form2_0.checkBox_1.Name = Class178.smethod_0(14863);
+		form2_0.checkBox_1.Name = "manuallyResolveCheckBox";
 		form2_0.checkBox_1.Size = new Size(140, 17);
 		form2_0.checkBox_1.TabIndex = 0;
-		form2_0.checkBox_1.Text = Class178.smethod_0(14896);
+		form2_0.checkBox_1.Text = "Manually map imports";
 		form2_0.checkBox_1.UseVisualStyleBackColor = true;
 		form2_0.checkBox_1.CheckedChanged += new EventHandler(form2_0.method_1);
 		form2_0.groupBox_1.Controls.Add(form2_0.checkBox_2);
 		form2_0.groupBox_1.Location = new Point(12, 12);
-		form2_0.groupBox_1.Name = Class178.smethod_0(14925);
+		form2_0.groupBox_1.Name = "generalOptions";
 		form2_0.groupBox_1.Size = new Size(199, 47);
 		form2_0.groupBox_1.TabIndex = 2;
 		form2_0.groupBox_1.TabStop = false;
-		form2_0.groupBox_1.Text = Class178.smethod_0(14946);
+		form2_0.groupBox_1.Text = "General";
 		form2_0.checkBox_2.AutoSize = true;
 		form2_0.checkBox_2.Location = new Point(10, 21);
-		form2_0.checkBox_2.Name = Class178.smethod_0(14959);
+		form2_0.checkBox_2.Name = "hideFromDebuggerCheckBox";
 		form2_0.checkBox_2.Size = new Size(173, 17);
 		form2_0.checkBox_2.TabIndex = 1;
-		form2_0.checkBox_2.Text = Class178.smethod_0(14992);
+		form2_0.checkBox_2.Text = "Hide threads from debugger";
 		form2_0.checkBox_2.UseVisualStyleBackColor = true;
 		form2_0.checkBox_2.CheckedChanged += new EventHandler(form2_0.method_0);
 		form2_0.AutoScaleDimensions = new SizeF(96f, 96f);
@@ -4647,12 +4546,12 @@ internal sealed class Class171
 		form2_0.ClientSize = new Size(223, 170);
 		form2_0.Controls.Add(form2_0.groupBox_1);
 		form2_0.Controls.Add(form2_0.groupBox_0);
-		form2_0.Font = new Font(Class178.smethod_0(11956), 8.25f);
+		form2_0.Font = new Font("Segoe UI", 8.25f);
 		form2_0.FormBorderStyle = FormBorderStyle.FixedToolWindow;
-		form2_0.Icon = (Icon)componentResourceManager.GetObject(Class178.smethod_0(13062));
-		form2_0.Name = Class178.smethod_0(15029);
+		form2_0.Icon = (Icon)componentResourceManager.GetObject("$this.Icon");
+		form2_0.Name = "AdvancedSettingsForm";
 		form2_0.StartPosition = FormStartPosition.CenterParent;
-		form2_0.Text = Class178.smethod_0(15058);
+		form2_0.Text = "Advanced Settings";
 		form2_0.groupBox_0.ResumeLayout(performLayout: false);
 		form2_0.groupBox_0.PerformLayout();
 		form2_0.groupBox_1.ResumeLayout(performLayout: false);
@@ -4660,7 +4559,7 @@ internal sealed class Class171
 		form2_0.ResumeLayout(performLayout: false);
 	}
 
-	static void smethod_229(GForm1 gform1_0)
+	internal static void smethod_229(GForm1 gform1_0)
 	{
 		ComponentResourceManager componentResourceManager = smethod_564(smethod_449(typeof(GForm1).TypeHandle));
 		gform1_0.groupBox_0 = smethod_482();
@@ -4686,24 +4585,24 @@ internal sealed class Class171
 		smethod_493(smethod_492((Control)gform1_0.groupBox_0), (Control)gform1_0.checkBox_1);
 		smethod_493(smethod_492((Control)gform1_0.groupBox_0), (Control)gform1_0.checkBox_0);
 		gform1_0.groupBox_0.Location = new Point(12, 12);
-		gform1_0.groupBox_0.Name = Class178.smethod_0(15083);
+		gform1_0.groupBox_0.Name = "headersGroupBox";
 		gform1_0.groupBox_0.Size = new Size(187, 68);
 		gform1_0.groupBox_0.TabIndex = 0;
 		gform1_0.groupBox_0.TabStop = false;
-		gform1_0.groupBox_0.Text = Class178.smethod_0(15104);
+		gform1_0.groupBox_0.Text = "Header Options";
 		gform1_0.checkBox_1.AutoSize = true;
 		gform1_0.checkBox_1.Location = new Point(9, 44);
-		gform1_0.checkBox_1.Name = Class178.smethod_0(15125);
+		gform1_0.checkBox_1.Name = "removeUselessDataCheckBox";
 		gform1_0.checkBox_1.Size = new Size(132, 17);
 		gform1_0.checkBox_1.TabIndex = 1;
-		gform1_0.checkBox_1.Text = Class178.smethod_0(15162);
+		gform1_0.checkBox_1.Text = "Remove useless data";
 		gform1_0.checkBox_1.UseVisualStyleBackColor = true;
 		gform1_0.checkBox_0.AutoSize = true;
 		gform1_0.checkBox_0.Location = new Point(9, 21);
-		gform1_0.checkBox_0.Name = Class178.smethod_0(15191);
+		gform1_0.checkBox_0.Name = "scrambleFieldsCheckBox";
 		gform1_0.checkBox_0.Size = new Size(142, 17);
 		gform1_0.checkBox_0.TabIndex = 0;
-		gform1_0.checkBox_0.Text = Class178.smethod_0(15224);
+		gform1_0.checkBox_0.Text = "Scramble header fields";
 		gform1_0.checkBox_0.UseVisualStyleBackColor = true;
 		gform1_0.groupBox_1.Controls.Add(gform1_0.checkBox_11);
 		gform1_0.groupBox_1.Controls.Add(gform1_0.checkBox_12);
@@ -4713,97 +4612,97 @@ internal sealed class Class171
 		gform1_0.groupBox_1.Controls.Add(gform1_0.checkBox_2);
 		gform1_0.groupBox_1.Controls.Add(gform1_0.checkBox_3);
 		gform1_0.groupBox_1.Location = new Point(12, 86);
-		gform1_0.groupBox_1.Name = Class178.smethod_0(15257);
+		gform1_0.groupBox_1.Name = "sectionsGroupBox";
 		gform1_0.groupBox_1.Size = new Size(187, 186);
 		gform1_0.groupBox_1.TabIndex = 1;
 		gform1_0.groupBox_1.TabStop = false;
-		gform1_0.groupBox_1.Text = Class178.smethod_0(15282);
+		gform1_0.groupBox_1.Text = "Section Options";
 		gform1_0.checkBox_6.AutoSize = true;
 		gform1_0.checkBox_6.Location = new Point(9, 159);
-		gform1_0.checkBox_6.Name = Class178.smethod_0(15303);
+		gform1_0.checkBox_6.Name = "createEntryPointCheckBox";
 		gform1_0.checkBox_6.Size = new Size(141, 17);
 		gform1_0.checkBox_6.TabIndex = 4;
-		gform1_0.checkBox_6.Text = Class178.smethod_0(15336);
+		gform1_0.checkBox_6.Text = "Create new entrypoint";
 		gform1_0.checkBox_6.UseVisualStyleBackColor = true;
 		gform1_0.checkBox_5.AutoSize = true;
 		gform1_0.checkBox_5.Location = new Point(9, 90);
-		gform1_0.checkBox_5.Name = Class178.smethod_0(15365);
+		gform1_0.checkBox_5.Name = "renameSectionsCheckBox";
 		gform1_0.checkBox_5.Size = new Size(112, 17);
 		gform1_0.checkBox_5.TabIndex = 3;
-		gform1_0.checkBox_5.Text = Class178.smethod_0(15398);
+		gform1_0.checkBox_5.Text = "Rename sections";
 		gform1_0.checkBox_5.UseVisualStyleBackColor = true;
 		gform1_0.checkBox_4.AutoSize = true;
 		gform1_0.checkBox_4.Location = new Point(9, 67);
-		gform1_0.checkBox_4.Name = Class178.smethod_0(15419);
+		gform1_0.checkBox_4.Name = "modifyCodeCheckBox";
 		gform1_0.checkBox_4.Size = new Size(139, 17);
 		gform1_0.checkBox_4.TabIndex = 2;
-		gform1_0.checkBox_4.Text = Class178.smethod_0(15444);
+		gform1_0.checkBox_4.Text = "Modify assembly code";
 		gform1_0.checkBox_4.UseVisualStyleBackColor = true;
 		gform1_0.checkBox_2.AutoSize = true;
 		gform1_0.checkBox_2.Location = new Point(9, 44);
-		gform1_0.checkBox_2.Name = Class178.smethod_0(15473);
+		gform1_0.checkBox_2.Name = "shiftSectionDataCheckBox";
 		gform1_0.checkBox_2.Size = new Size(116, 17);
 		gform1_0.checkBox_2.TabIndex = 1;
-		gform1_0.checkBox_2.Text = Class178.smethod_0(15506);
+		gform1_0.checkBox_2.Text = "Shift section data";
 		gform1_0.checkBox_2.UseVisualStyleBackColor = true;
 		gform1_0.checkBox_3.AutoSize = true;
 		gform1_0.checkBox_3.Location = new Point(9, 21);
-		gform1_0.checkBox_3.Name = Class178.smethod_0(15531);
+		gform1_0.checkBox_3.Name = "insertSectionsCheckBox";
 		gform1_0.checkBox_3.Size = new Size(128, 17);
 		gform1_0.checkBox_3.TabIndex = 0;
-		gform1_0.checkBox_3.Text = Class178.smethod_0(15564);
+		gform1_0.checkBox_3.Text = "Insert extra sections";
 		gform1_0.checkBox_3.UseVisualStyleBackColor = true;
 		gform1_0.groupBox_2.Controls.Add(gform1_0.checkBox_10);
 		gform1_0.groupBox_2.Controls.Add(gform1_0.checkBox_9);
 		gform1_0.groupBox_2.Controls.Add(gform1_0.checkBox_7);
 		gform1_0.groupBox_2.Controls.Add(gform1_0.checkBox_8);
 		gform1_0.groupBox_2.Location = new Point(12, 278);
-		gform1_0.groupBox_2.Name = Class178.smethod_0(15593);
+		gform1_0.groupBox_2.Name = "directoryOptionsGroupBox";
 		gform1_0.groupBox_2.Size = new Size(187, 120);
 		gform1_0.groupBox_2.TabIndex = 2;
 		gform1_0.groupBox_2.TabStop = false;
-		gform1_0.groupBox_2.Text = Class178.smethod_0(15626);
+		gform1_0.groupBox_2.Text = "Directory Options";
 		gform1_0.checkBox_10.AutoSize = true;
 		gform1_0.checkBox_10.Location = new Point(9, 44);
-		gform1_0.checkBox_10.Name = Class178.smethod_0(15651);
+		gform1_0.checkBox_10.Name = "removeDebugDataCheckBox";
 		gform1_0.checkBox_10.Size = new Size(129, 17);
 		gform1_0.checkBox_10.TabIndex = 6;
-		gform1_0.checkBox_10.Text = Class178.smethod_0(15684);
+		gform1_0.checkBox_10.Text = "Remove debug data";
 		gform1_0.checkBox_10.UseVisualStyleBackColor = true;
 		gform1_0.checkBox_9.AutoSize = true;
 		gform1_0.checkBox_9.Location = new Point(9, 90);
-		gform1_0.checkBox_9.Name = Class178.smethod_0(15709);
+		gform1_0.checkBox_9.Name = "createFakeDebugDirectoryCheckBox";
 		gform1_0.checkBox_9.Size = new Size(169, 17);
 		gform1_0.checkBox_9.TabIndex = 5;
-		gform1_0.checkBox_9.Text = Class178.smethod_0(15754);
+		gform1_0.checkBox_9.Text = "Create fake debug directory";
 		gform1_0.checkBox_9.UseVisualStyleBackColor = true;
 		gform1_0.checkBox_7.AutoSize = true;
 		gform1_0.checkBox_7.Location = new Point(9, 67);
-		gform1_0.checkBox_7.Name = Class178.smethod_0(15791);
+		gform1_0.checkBox_7.Name = "moveRelocationTableCheckBox";
 		gform1_0.checkBox_7.Size = new Size(138, 17);
 		gform1_0.checkBox_7.TabIndex = 4;
-		gform1_0.checkBox_7.Text = Class178.smethod_0(15828);
+		gform1_0.checkBox_7.Text = "Move relocation table";
 		gform1_0.checkBox_7.UseVisualStyleBackColor = true;
 		gform1_0.checkBox_8.AutoSize = true;
 		gform1_0.checkBox_8.Location = new Point(9, 21);
-		gform1_0.checkBox_8.Name = Class178.smethod_0(15857);
+		gform1_0.checkBox_8.Name = "modifyImportTableCheckBox";
 		gform1_0.checkBox_8.Size = new Size(128, 17);
 		gform1_0.checkBox_8.TabIndex = 3;
-		gform1_0.checkBox_8.Text = Class178.smethod_0(15894);
+		gform1_0.checkBox_8.Text = "Modify import table";
 		gform1_0.checkBox_8.UseVisualStyleBackColor = true;
 		gform1_0.checkBox_12.AutoSize = true;
 		gform1_0.checkBox_12.Location = new Point(9, 113);
-		gform1_0.checkBox_12.Name = Class178.smethod_0(15923);
+		gform1_0.checkBox_12.Name = "shiftSectionMemoryCheckBox";
 		gform1_0.checkBox_12.Size = new Size(133, 17);
 		gform1_0.checkBox_12.TabIndex = 5;
-		gform1_0.checkBox_12.Text = Class178.smethod_0(15960);
+		gform1_0.checkBox_12.Text = "Shift section memory";
 		gform1_0.checkBox_12.UseVisualStyleBackColor = true;
 		gform1_0.checkBox_11.AutoSize = true;
 		gform1_0.checkBox_11.Location = new Point(9, 136);
-		gform1_0.checkBox_11.Name = Class178.smethod_0(15989);
+		gform1_0.checkBox_11.Name = "stripCharacteristicsCheckBox";
 		gform1_0.checkBox_11.Size = new Size(165, 17);
 		gform1_0.checkBox_11.TabIndex = 6;
-		gform1_0.checkBox_11.Text = Class178.smethod_0(16030);
+		gform1_0.checkBox_11.Text = "Strip section characteristics";
 		gform1_0.checkBox_11.UseVisualStyleBackColor = true;
 		gform1_0.AutoScaleDimensions = new SizeF(96f, 96f);
 		gform1_0.AutoScaleMode = AutoScaleMode.Dpi;
@@ -4811,12 +4710,12 @@ internal sealed class Class171
 		gform1_0.Controls.Add(gform1_0.groupBox_2);
 		gform1_0.Controls.Add(gform1_0.groupBox_1);
 		gform1_0.Controls.Add(gform1_0.groupBox_0);
-		gform1_0.Font = new Font(Class178.smethod_0(11956), 8.25f);
+		gform1_0.Font = new Font("Segoe UI", 8.25f);
 		gform1_0.FormBorderStyle = FormBorderStyle.FixedToolWindow;
-		gform1_0.Icon = (Icon)componentResourceManager.GetObject(Class178.smethod_0(13062));
-		gform1_0.Name = Class178.smethod_0(16071);
+		gform1_0.Icon = (Icon)componentResourceManager.GetObject("$this.Icon");
+		gform1_0.Name = "AdvancedScrambleForm";
 		gform1_0.StartPosition = FormStartPosition.CenterParent;
-		gform1_0.Text = Class178.smethod_0(16100);
+		gform1_0.Text = "Advanced Scramble Settings";
 		gform1_0.groupBox_0.ResumeLayout(performLayout: false);
 		gform1_0.groupBox_0.PerformLayout();
 		gform1_0.groupBox_1.ResumeLayout(performLayout: false);
@@ -4826,7 +4725,7 @@ internal sealed class Class171
 		gform1_0.ResumeLayout(performLayout: false);
 	}
 
-	static bool smethod_230(GClass4 gclass4_0)
+	internal static bool smethod_230(GClass4 gclass4_0)
 	{
 		if (gclass4_0.class154_0.method_6().method_3().imethod_49()[14].method_0() == 0 || gclass4_0.class154_0.method_6().method_3().imethod_49()[14].method_2() == 0)
 		{
@@ -4848,7 +4747,7 @@ internal sealed class Class171
 		return (smethod_441(binaryReader_) & 2) == 2;
 	}
 
-	static void smethod_231(int int_0, Class58 class58_0, Class47 class47_0)
+	internal static void smethod_231(int int_0, Class58 class58_0, Class47 class47_0)
 	{
 		Class63[] array = new Class63[4]
 		{
@@ -4867,9 +4766,9 @@ internal sealed class Class171
 	}
 
 	[DllImport("kernel32.dll", SetLastError = true)]
-	static extern bool QueryFullProcessImageName([In] IntPtr intptr_0, [In] int int_0, [Out] StringBuilder stringBuilder_0, ref int int_1);
+	internal static extern bool QueryFullProcessImageName([In] IntPtr intptr_0, [In] int int_0, [Out] StringBuilder stringBuilder_0, ref int int_1);
 
-	static void smethod_232(GForm1 gform1_0)
+	internal static void smethod_232(GForm1 gform1_0)
 	{
 		bool bool_ = smethod_628(gform1_0.checkBox_3);
 		smethod_468((Control)gform1_0.checkBox_9, bool_);
@@ -4877,12 +4776,12 @@ internal sealed class Class171
 		smethod_468((Control)gform1_0.checkBox_6, bool_);
 	}
 
-	static Class59 smethod_233(Class63 class63_0, long long_0 = 0L)
+	internal static Class59 smethod_233(Class63 class63_0, long long_0 = 0L)
 	{
 		return smethod_425((IntPtr)long_0, 8u, class63_0);
 	}
 
-	static bool smethod_234(Class53 class53_0, Class84 class84_0)
+	internal static bool smethod_234(Class53 class53_0, Class84 class84_0)
 	{
 		IntPtr intPtr = smethod_61(class53_0, class84_0);
 		if (!(intPtr == IntPtr.Zero))
@@ -4901,11 +4800,11 @@ internal sealed class Class171
 
 	[DllImport("user32.dll")]
 	[return: MarshalAs(UnmanagedType.Bool)]
-	static extern bool ChangeWindowMessageFilter(uint uint_0, Class10.Enum2 enum2_0);
+	internal static extern bool ChangeWindowMessageFilter(uint uint_0, Class10.Enum2 enum2_0);
 
-	static void smethod_235(Class154 class154_0, string string_0, GForm0 gform0_0)
+	internal static void smethod_235(Class154 class154_0, string string_0, GForm0 gform0_0)
 	{
-		if (!smethod_629(string_0, Class178.smethod_0(16137), StringComparison.OrdinalIgnoreCase))
+		if (!smethod_629(string_0, "msvc", StringComparison.OrdinalIgnoreCase))
 		{
 			return;
 		}
@@ -4937,57 +4836,57 @@ internal sealed class Class171
 				return;
 			}
 		}
-		bool flag2 = smethod_586(string_0, Class178.smethod_0(16146), StringComparison.OrdinalIgnoreCase);
+		bool flag2 = smethod_586(string_0, "d.dll", StringComparison.OrdinalIgnoreCase);
 		string string_ = ((!Class127.bool_0 || !smethod_19(class154_0)) ? Class127.string_1 : Class127.string_2);
-		if (!smethod_426(string_0, Class178.smethod_0(16155)))
+		if (!smethod_426(string_0, "100"))
 		{
-			if (smethod_426(string_0, Class178.smethod_0(16671)))
+			if (smethod_426(string_0, "110"))
 			{
-				string string_2 = Class178.smethod_0(16676);
-				string string_3 = Class178.smethod_0(16685);
-				string string_4 = Class178.smethod_0(16843);
-				string string_5 = Class178.smethod_0(17001);
+				string string_2 = "2012";
+				string string_3 = "https://cdn.rawgit.com/master131/ExtremeInjector/398da9b1/VC/Microsoft%20Visual%20C%2B%2B%202012%20x86%20(Debug).zip";
+				string string_4 = "https://cdn.rawgit.com/master131/ExtremeInjector/398da9b1/VC/Microsoft%20Visual%20C%2B%2B%202012%20x64%20(Debug).zip";
+				string string_5 = "http://www.microsoft.com/download/details.aspx?id=30679";
 				smethod_201(string_5, string_, string_0, class154_0, text, gform0_0, string_3, flag2, string_4, flag, string_2);
 			}
-			else if (smethod_426(string_0, Class178.smethod_0(17078)))
+			else if (smethod_426(string_0, "120"))
 			{
-				string string_2 = Class178.smethod_0(17083);
-				string string_3 = Class178.smethod_0(17092);
-				string string_4 = Class178.smethod_0(17250);
-				string string_5 = Class178.smethod_0(17408);
+				string string_2 = "2013";
+				string string_3 = "https://cdn.rawgit.com/master131/ExtremeInjector/398da9b1/VC/Microsoft%20Visual%20C%2B%2B%202013%20x86%20(Debug).zip";
+				string string_4 = "https://cdn.rawgit.com/master131/ExtremeInjector/398da9b1/VC/Microsoft%20Visual%20C%2B%2B%202013%20x64%20(Debug).zip";
+				string string_5 = "http://www.microsoft.com/download/details.aspx?id=40784";
 				smethod_201(string_5, string_, string_0, class154_0, text, gform0_0, string_3, flag2, string_4, flag, string_2);
 			}
-			else if (smethod_426(string_0, Class178.smethod_0(17485)))
+			else if (smethod_426(string_0, "140"))
 			{
-				string string_2 = Class178.smethod_0(17490);
-				string string_3 = Class178.smethod_0(17499);
-				string string_4 = Class178.smethod_0(17657);
-				string string_5 = Class178.smethod_0(17815);
+				string string_2 = "2015";
+				string string_3 = "https://cdn.rawgit.com/master131/ExtremeInjector/398da9b1/VC/Microsoft%20Visual%20C%2B%2B%202015%20x86%20(Debug).zip";
+				string string_4 = "https://cdn.rawgit.com/master131/ExtremeInjector/398da9b1/VC/Microsoft%20Visual%20C%2B%2B%202015%20x64%20(Debug).zip";
+				string string_5 = "https://www.microsoft.com/download/details.aspx?id=53840";
 				smethod_201(string_5, string_, string_0, class154_0, text, gform0_0, string_3, flag2, string_4, flag2, string_2);
 			}
 		}
 		else if (!flag2)
 		{
-			if (smethod_332(gform0_0, class154_0.method_2(), string_0, text, flag, Class178.smethod_0(16476)))
+			if (smethod_332(gform0_0, class154_0.method_2(), string_0, text, flag, "Microsoft Visual C++ 2010 Runtime"))
 			{
 				if (!smethod_19(class154_0))
 				{
-					smethod_630(Class178.smethod_0(16594));
+					smethod_630("http://www.microsoft.com/download/details.aspx?id=13523");
 				}
 				else
 				{
-					smethod_630(Class178.smethod_0(16521));
+					smethod_630("http://www.microsoft.com/download/details.aspx?id=8328");
 				}
 			}
 		}
 		else
 		{
-			string string_6 = (smethod_19(class154_0) ? Class178.smethod_0(16318) : Class178.smethod_0(16160));
+			string string_6 = (smethod_19(class154_0) ? "https://cdn.rawgit.com/master131/ExtremeInjector/398da9b1/VC/Microsoft%20Visual%20C%2B%2B%202010%20x86%20(Debug).zip" : "https://cdn.rawgit.com/master131/ExtremeInjector/398da9b1/VC/Microsoft%20Visual%20C%2B%2B%202010%20x64%20(Debug).zip");
 			smethod_398(class154_0.method_2(), gform0_0, string_, string_6, string_0);
 		}
 	}
 
-	static void smethod_236(IntPtr intptr_0)
+	internal static void smethod_236(IntPtr intptr_0)
 	{
 		Class169.Struct60 @struct = (Class169.Struct60)smethod_481(intptr_0, smethod_449(typeof(Class169.Struct60).TypeHandle));
 		for (int i = 0; i < @struct.uint_3; i++)
@@ -5035,7 +4934,7 @@ internal sealed class Class171
 		}
 	}
 
-	static void smethod_237(Class89 class89_0, Class89.Class172 class172_0)
+	internal static void smethod_237(Class89 class89_0, Class89.Class172 class172_0)
 	{
 		byte[] array = Class89.smethod_7(class172_0.method_0());
 		if (array != null)
@@ -5052,17 +4951,17 @@ internal sealed class Class171
 	}
 
 	[DllImport("shell32.dll")]
-	static extern bool DragQueryPoint(IntPtr intptr_0, out Class10.Struct4 struct4_0);
+	internal static extern bool DragQueryPoint(IntPtr intptr_0, out Class10.Struct4 struct4_0);
 
 	[DllImport("kernel32.dll")]
-	static extern ulong VerSetConditionMask(ulong ulong_0, uint uint_0, byte byte_0);
+	internal static extern ulong VerSetConditionMask(ulong ulong_0, uint uint_0, byte byte_0);
 
-	static string smethod_238(GForm0.Class21 class21_0)
+	internal static string smethod_238(GForm0.Class21 class21_0)
 	{
 		return class21_0.method_0().string_0;
 	}
 
-	static void smethod_239(GClass2 gclass2_0)
+	internal static void smethod_239(GClass2 gclass2_0)
 	{
 		GForm2 gForm = new GForm2();
 		gForm.method_1(gclass2_0);
@@ -5070,7 +4969,7 @@ internal sealed class Class171
 		smethod_521((Form)gForm);
 	}
 
-	static int smethod_240(Type type_0)
+	internal static int smethod_240(Type type_0)
 	{
 		if (!smethod_631(type_0, smethod_449(typeof(Class96).TypeHandle)))
 		{
@@ -5079,7 +4978,7 @@ internal sealed class Class171
 		return smethod_116(type_0);
 	}
 
-	static bool smethod_241(GClass1 gclass1_0)
+	internal static bool smethod_241(GClass1 gclass1_0)
 	{
 		IntPtr intPtr = smethod_245(gclass1_0.gclass2_0, Class124.Enum32.flag_4 | Class124.Enum32.flag_9, bool_0: false, gclass1_0.gclass2_0.method_0());
 		if (!(intPtr == IntPtr.Zero))
@@ -5111,17 +5010,17 @@ internal sealed class Class171
 		return false;
 	}
 
-	static void smethod_242(Class53 class53_0, Class58 class58_0)
+	internal static void smethod_242(Class53 class53_0, Class58 class58_0)
 	{
 		smethod_347((Class56)class58_0, Enum7.const_247, class53_0);
 	}
 
-	static IntPtr smethod_243(GClass1 gclass1_0, ushort ushort_0, bool bool_0 = 0)
+	internal static IntPtr smethod_243(GClass1 gclass1_0, ushort ushort_0, bool bool_0 = false)
 	{
 		return gclass1_0.method_14(ushort_0, bool_0);
 	}
 
-	static void smethod_244(byte[] byte_0, Class179.Class183 class183_0)
+	internal static void smethod_244(byte[] byte_0, Class179.Class183 class183_0)
 	{
 		int[] array = new int[16];
 		int[] array2 = new int[16];
@@ -5192,7 +5091,7 @@ internal sealed class Class171
 		}
 	}
 
-	static IntPtr smethod_245(GClass2 gclass2_0, Class124.Enum32 enum32_0, bool bool_0, int int_0)
+	internal static IntPtr smethod_245(GClass2 gclass2_0, Class124.Enum32 enum32_0, bool bool_0, int int_0)
 	{
 		if (gclass2_0.method_10() != IntPtr.Zero)
 		{
@@ -5201,7 +5100,7 @@ internal sealed class Class171
 		return OpenProcess(enum32_0, bool_0, int_0);
 	}
 
-	static void smethod_246(int int_0, byte[] byte_0, int int_1, Class179.Class181 class181_0)
+	internal static void smethod_246(int int_0, byte[] byte_0, int int_1, Class179.Class181 class181_0)
 	{
 		if (class181_0.int_0 < class181_0.int_1)
 		{
@@ -5223,12 +5122,12 @@ internal sealed class Class171
 		throw smethod_632();
 	}
 
-	static int smethod_247(Class53 class53_0)
+	internal static int smethod_247(Class53 class53_0)
 	{
 		return (int)(class53_0.struct18_0.struct16_0.intptr_1.ToInt64() - class53_0.struct18_0.struct16_0.intptr_0.ToInt64() + class53_0.struct18_0.intptr_3.ToInt64());
 	}
 
-	static IntPtr smethod_248(int int_0, Enum15 enum15_0)
+	internal static IntPtr smethod_248(int int_0, Enum15 enum15_0)
 	{
 		Class124.Enum32 @enum;
 		switch (enum15_0)
@@ -5247,7 +5146,7 @@ internal sealed class Class171
 		return OpenProcess(@enum, bool_0: false, int_0);
 	}
 
-	static void smethod_249(Class10 class10_0, Message message_0)
+	internal static void smethod_249(Class10 class10_0, Message message_0)
 	{
 		StringBuilder stringBuilder = smethod_540(260);
 		uint num = DragQueryFile(message_0.WParam, uint.MaxValue, stringBuilder, 0u);
@@ -5273,7 +5172,7 @@ internal sealed class Class171
 		}
 	}
 
-	static Class119 smethod_250(GClass2 gclass2_0)
+	internal static Class119 smethod_250(GClass2 gclass2_0)
 	{
 		if (Class127.bool_0 && gclass2_0.method_6())
 		{
@@ -5287,7 +5186,7 @@ internal sealed class Class171
 		return null;
 	}
 
-	static void smethod_251(Class58 class58_0, Enum12 enum12_0, Class53 class53_0, Enum7 enum7_0)
+	internal static void smethod_251(Class58 class58_0, Enum12 enum12_0, Class53 class53_0, Enum7 enum7_0)
 	{
 		if (Class49.bool_0)
 		{
@@ -5299,12 +5198,12 @@ internal sealed class Class171
 		}
 	}
 
-	static Class59 smethod_252(Class58 class58_0, long long_0 = 0L)
+	internal static Class59 smethod_252(Class58 class58_0, long long_0 = 0L)
 	{
 		return smethod_160(1u, (IntPtr)long_0, class58_0);
 	}
 
-	static void smethod_253(GForm2 gform2_0)
+	internal static void smethod_253(GForm2 gform2_0)
 	{
 		Class14 class14_ = Class12.class12_0.class14_0;
 		smethod_633((ListControl)gform2_0.comboBox_0, (int)class14_.Enum4_0);
@@ -5321,7 +5220,7 @@ internal sealed class Class171
 		smethod_414(gform2_0);
 	}
 
-	static void smethod_254(Class89 class89_0)
+	internal static void smethod_254(Class89 class89_0)
 	{
 		class89_0.method_31(bool_7: false);
 		class89_0.method_29(bool_7: false);
@@ -5331,9 +5230,9 @@ internal sealed class Class171
 	}
 
 	[DllImport("kernel32.dll")]
-	static extern IntPtr OpenProcess(Class124.Enum32 enum32_0, [MarshalAs(UnmanagedType.Bool)] bool bool_0, int int_0);
+	internal static extern IntPtr OpenProcess(Class124.Enum32 enum32_0, [MarshalAs(UnmanagedType.Bool)] bool bool_0, int int_0);
 
-	static bool smethod_255(GClass2 gclass2_0)
+	internal static bool smethod_255(GClass2 gclass2_0)
 	{
 		if (Class127.bool_0 && gclass2_0.method_6())
 		{
@@ -5360,7 +5259,7 @@ internal sealed class Class171
 		return true;
 	}
 
-	static void smethod_256(Class154 class154_0, GForm0 gform0_0)
+	internal static void smethod_256(Class154 class154_0, GForm0 gform0_0)
 	{
 		if (class154_0.method_10() == null)
 		{
@@ -5388,7 +5287,7 @@ internal sealed class Class171
 		}
 	}
 
-	static bool smethod_257(Class166 class166_0, long long_0)
+	internal static bool smethod_257(Class166 class166_0, long long_0)
 	{
 		if (!smethod_277(class166_0, long_0, 0))
 		{
@@ -5398,12 +5297,12 @@ internal sealed class Class171
 		return true;
 	}
 
-	static void smethod_258(Class53 class53_0, Class63 class63_0, Class59 class59_0)
+	internal static void smethod_258(Class53 class53_0, Class63 class63_0, Class59 class59_0)
 	{
 		smethod_136(class53_0, Enum7.const_251, (Class56)class63_0, (Class56)class59_0);
 	}
 
-	static Stream smethod_259(Class154 class154_0, long long_0, int int_0)
+	internal static Stream smethod_259(Class154 class154_0, long long_0, int int_0)
 	{
 		Stream object_ = class154_0.method_28();
 		smethod_594((object)object_);
@@ -5423,7 +5322,7 @@ internal sealed class Class171
 		}
 	}
 
-	static int smethod_260(int int_0, Class179.Class182 class182_0, int int_1, byte[] byte_0)
+	internal static int smethod_260(int int_0, Class179.Class182 class182_0, int int_1, byte[] byte_0)
 	{
 		int num = class182_0.int_0;
 		if (int_1 <= class182_0.int_1)
@@ -5451,7 +5350,7 @@ internal sealed class Class171
 		return num2;
 	}
 
-	static void smethod_261(Class69 class69_0, Class154 class154_0, IntPtr intptr_0, bool bool_0)
+	internal static void smethod_261(Class69 class69_0, Class154 class154_0, IntPtr intptr_0, bool bool_0)
 	{
 		GClass1 gClass = new GClass1(class69_0.gclass2_0, null, intptr_0, bool_0, bool_3: true);
 		string string_ = class154_0.method_0();
@@ -5462,34 +5361,34 @@ internal sealed class Class171
 		class69_0.gclass2_0.list_1.Add(gClass);
 	}
 
-	static void smethod_262(Encoding encoding_0, GClass4 gclass4_0, string string_0)
+	internal static void smethod_262(Encoding encoding_0, GClass4 gclass4_0, string string_0)
 	{
 		byte[] byte_ = smethod_510(encoding_0, string_0);
 		byte[] byte_2 = smethod_510(encoding_0, smethod_270(smethod_476(string_0)));
 		smethod_142(byte_2, byte_, gclass4_0);
 	}
 
-	static string smethod_263()
+	internal static string smethod_263()
 	{
 		StringBuilder stringBuilder = smethod_540(255);
 		if (GetWindowsDirectory(stringBuilder, smethod_541(stringBuilder)) != 0)
 		{
 			return smethod_538((object)stringBuilder);
 		}
-		return smethod_636(Class178.smethod_0(17892));
+		return smethod_636("windir");
 	}
 
-	static void smethod_264(Class53 class53_0, long long_0)
+	internal static void smethod_264(Class53 class53_0, long long_0)
 	{
 		smethod_303(8L, (object)long_0, class53_0);
 	}
 
-	static IntPtr smethod_265(Class117 class117_0)
+	internal static IntPtr smethod_265(Class117 class117_0)
 	{
 		return class117_0.method_17();
 	}
 
-	static bool smethod_266(ref Class161 class161_0, [Out] Class5 class5_0)
+	internal static bool smethod_266(ref Class161 class161_0, [Out] Class5 class5_0)
 	{
 		class161_0 = null;
 		uint uint_;
@@ -5530,22 +5429,22 @@ internal sealed class Class171
 		return true;
 	}
 
-	static bool smethod_267()
+	internal static bool smethod_267()
 	{
 		return smethod_639(smethod_638(smethod_637()), WindowsBuiltInRole.Administrator);
 	}
 
-	static string smethod_268(GClass4 gclass4_0)
+	internal static string smethod_268(GClass4 gclass4_0)
 	{
-		StringBuilder stringBuilder = smethod_528(Class178.smethod_0(952));
+		StringBuilder stringBuilder = smethod_528(".");
 		for (int i = 0; i < smethod_453(gclass4_0.random_0, 4, 8); i++)
 		{
-			smethod_534(stringBuilder, smethod_641(Class178.smethod_0(17901), smethod_443(gclass4_0.random_0, smethod_640(Class178.smethod_0(17901)))));
+			smethod_534(stringBuilder, smethod_641("abcdefghijklmnopqrstuvwxyz0123456789", smethod_443(gclass4_0.random_0, smethod_640("abcdefghijklmnopqrstuvwxyz0123456789"))));
 		}
 		return smethod_538((object)stringBuilder);
 	}
 
-	static Icon smethod_269(Class77 class77_0)
+	internal static Icon smethod_269(Class77 class77_0)
 	{
 		SendMessageTimeout(class77_0.method_0(), 127u, (UIntPtr)1uL, IntPtr.Zero, Class124.Enum20.flag_2, 250u, out IntPtr intptr_);
 		if (intptr_ != IntPtr.Zero)
@@ -5560,20 +5459,20 @@ internal sealed class Class171
 		return smethod_472(intptr_);
 	}
 
-	static string smethod_270(int int_0)
+	internal static string smethod_270(int int_0)
 	{
 		StringBuilder stringBuilder = smethod_599();
 		for (int i = 0; i < int_0; i++)
 		{
-			char c = smethod_641(Class178.smethod_0(17901), smethod_443(Class127.random_0, smethod_640(Class178.smethod_0(17901))));
+			char c = smethod_641("abcdefghijklmnopqrstuvwxyz0123456789", smethod_443(Class127.random_0, smethod_640("abcdefghijklmnopqrstuvwxyz0123456789")));
 			smethod_534(stringBuilder, (smethod_443(Class127.random_0, 2) == 1) ? c : char.ToUpper(c));
 		}
 		return smethod_538((object)stringBuilder);
 	}
 
-	static Class127.Delegate47 smethod_271(int int_0 = -1)
+	internal static Class127.Delegate47 smethod_271(int int_0 = -1)
 	{
-		DynamicMethod dynamicMethod_ = smethod_642(Class178.smethod_0(17950), smethod_449(typeof(void).TypeHandle), new Type[3]
+		DynamicMethod dynamicMethod_ = smethod_642("Memcpy", smethod_449(typeof(void).TypeHandle), new Type[3]
 		{
 			smethod_449(typeof(IntPtr).TypeHandle),
 			smethod_449(typeof(IntPtr).TypeHandle),
@@ -5592,30 +5491,30 @@ internal sealed class Class171
 		return (Class127.Delegate47)smethod_645(dynamicMethod_, smethod_449(typeof(Class127.Delegate47).TypeHandle));
 	}
 
-	static uint smethod_272(Class112 class112_0)
+	internal static uint smethod_272(Class112 class112_0)
 	{
 		return class112_0.method_21<uint>(1);
 	}
 
-	static bool smethod_273(Class59 class59_0, Class59 class59_1)
+	internal static bool smethod_273(Class59 class59_0, Class59 class59_1)
 	{
 		return !smethod_314(class59_0, class59_1);
 	}
 
-	static void smethod_274(Class56 class56_0, Class56.Struct7 struct7_0)
+	internal static void smethod_274(Class56 class56_0, Class56.Struct7 struct7_0)
 	{
 		class56_0.method_1(Class56.smethod_0<Class56.Struct7, Class56.Struct6>(struct7_0));
 	}
 
 	[DllImport("kernel32.dll", SetLastError = true)]
-	static extern IntPtr CreateToolhelp32Snapshot(Class124.Enum27 enum27_0, int int_0);
+	internal static extern IntPtr CreateToolhelp32Snapshot(Class124.Enum27 enum27_0, int int_0);
 
-	static void smethod_275(Class56 class56_0, Class56.Struct8 struct8_0)
+	internal static void smethod_275(Class56 class56_0, Class56.Struct8 struct8_0)
 	{
 		class56_0.method_1(Class56.smethod_0<Class56.Struct8, Class56.Struct6>(struct8_0));
 	}
 
-	static bool smethod_276(Class118 class118_0)
+	internal static bool smethod_276(Class118 class118_0)
 	{
 		if (Class127.bool_0)
 		{
@@ -5636,7 +5535,7 @@ internal sealed class Class171
 		return false;
 	}
 
-	static bool smethod_277(Class166 class166_0, long long_0, int int_0)
+	internal static bool smethod_277(Class166 class166_0, long long_0, int int_0)
 	{
 		if (long_0 >= 0L && long_0 + int_0 >= long_0)
 		{
@@ -5645,7 +5544,7 @@ internal sealed class Class171
 		return false;
 	}
 
-	static void smethod_278(IntPtr intptr_0, Class69 class69_0)
+	internal static void smethod_278(IntPtr intptr_0, Class69 class69_0)
 	{
 		int num = class69_0.gclass2_0.list_1.Count - 1;
 		while (num >= 0)
@@ -5660,7 +5559,7 @@ internal sealed class Class171
 		}
 	}
 
-	static void smethod_279(GClass4 gclass4_0, GClass5 gclass5_0)
+	internal static void smethod_279(GClass4 gclass4_0, GClass5 gclass5_0)
 	{
 		gclass5_0.method_19(Enum41.flag_32 | Enum41.flag_33 | Enum41.flag_34);
 		smethod_440(gclass4_0.class154_0.method_28(), (long)gclass5_0.method_8());
@@ -5674,7 +5573,7 @@ internal sealed class Class171
 		int num3 = -1;
 		for (int i = 0; i < smethod_453(gclass4_0.random_0, (int)(gclass5_0.method_2() / 10), (int)(gclass5_0.method_2() / 8)); i++)
 		{
-			int num4 = GClass4.smethod_0(num3, () => GClass4.smethod_12(gclass4_0.random_0, 53));
+			int num4 = GClass4.smethod_0(num3, new GClass4.Delegate48<int>(gclass4_0.method_10));
 			while (num3 != -1 && ((num4 >= 15 && num4 <= 30) || (num4 >= 39 && num4 <= 45)) && num3 >= 15 && num3 <= 30)
 			{
 				num4 = smethod_443(gclass4_0.random_0, 53);
@@ -5986,13 +5885,13 @@ internal sealed class Class171
 		{
 			BinaryWriter binaryWriter_17 = gclass4_0.binaryWriter_0;
 			byte[] array17 = new byte[3];
-			smethod_614((Array)array17, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+			smethod_614((Array)array17, Class173.struct71_15);
 			smethod_520(binaryWriter_17, array17);
 			smethod_520(gclass4_0.binaryWriter_0, new byte[3] { 198, 0, 96 });
 			smethod_444(gclass4_0.binaryWriter_0, GClass4.smethod_0<byte>(96, new GClass4.Delegate48<byte>(Class171.smethod_165)));
 			BinaryWriter binaryWriter_18 = gclass4_0.binaryWriter_0;
 			byte[] array18 = new byte[3];
-			smethod_614((Array)array18, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+			smethod_614((Array)array18, Class173.struct71_3);
 			smethod_520(binaryWriter_18, array18);
 			smethod_520(gclass4_0.binaryWriter_0, new byte[3] { 198, 0, 233 });
 			break;
@@ -6001,20 +5900,20 @@ internal sealed class Class171
 		{
 			BinaryWriter binaryWriter_13 = gclass4_0.binaryWriter_0;
 			byte[] array13 = new byte[3];
-			smethod_614((Array)array13, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+			smethod_614((Array)array13, Class173.struct71_17);
 			smethod_520(binaryWriter_13, array13);
 			BinaryWriter binaryWriter_14 = gclass4_0.binaryWriter_0;
 			byte[] array14 = new byte[3];
-			smethod_614((Array)array14, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+			smethod_614((Array)array14, Class173.struct71_1);
 			smethod_520(binaryWriter_14, array14);
 			smethod_444(gclass4_0.binaryWriter_0, GClass4.smethod_0<byte>(96, new GClass4.Delegate48<byte>(Class171.smethod_165)));
 			BinaryWriter binaryWriter_15 = gclass4_0.binaryWriter_0;
 			byte[] array15 = new byte[3];
-			smethod_614((Array)array15, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+			smethod_614((Array)array15, Class173.struct71_22);
 			smethod_520(binaryWriter_15, array15);
 			BinaryWriter binaryWriter_16 = gclass4_0.binaryWriter_0;
 			byte[] array16 = new byte[3];
-			smethod_614((Array)array16, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+			smethod_614((Array)array16, Class173.struct71_18);
 			smethod_520(binaryWriter_16, array16);
 			break;
 		}
@@ -6022,20 +5921,20 @@ internal sealed class Class171
 		{
 			BinaryWriter binaryWriter_9 = gclass4_0.binaryWriter_0;
 			byte[] array9 = new byte[3];
-			smethod_614((Array)array9, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+			smethod_614((Array)array9, Class173.struct71_10);
 			smethod_520(binaryWriter_9, array9);
 			BinaryWriter binaryWriter_10 = gclass4_0.binaryWriter_0;
 			byte[] array10 = new byte[3];
-			smethod_614((Array)array10, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+			smethod_614((Array)array10, Class173.struct71_5);
 			smethod_520(binaryWriter_10, array10);
 			smethod_444(gclass4_0.binaryWriter_0, GClass4.smethod_0<byte>(96, new GClass4.Delegate48<byte>(Class171.smethod_165)));
 			BinaryWriter binaryWriter_11 = gclass4_0.binaryWriter_0;
 			byte[] array11 = new byte[3];
-			smethod_614((Array)array11, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+			smethod_614((Array)array11, Class173.struct71_19);
 			smethod_520(binaryWriter_11, array11);
 			BinaryWriter binaryWriter_12 = gclass4_0.binaryWriter_0;
 			byte[] array12 = new byte[3];
-			smethod_614((Array)array12, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+			smethod_614((Array)array12, Class173.struct71_7);
 			smethod_520(binaryWriter_12, array12);
 			break;
 		}
@@ -6043,20 +5942,20 @@ internal sealed class Class171
 		{
 			BinaryWriter binaryWriter_5 = gclass4_0.binaryWriter_0;
 			byte[] array5 = new byte[3];
-			smethod_614((Array)array5, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+			smethod_614((Array)array5, Class173.struct71_12);
 			smethod_520(binaryWriter_5, array5);
 			BinaryWriter binaryWriter_6 = gclass4_0.binaryWriter_0;
 			byte[] array6 = new byte[3];
-			smethod_614((Array)array6, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+			smethod_614((Array)array6, Class173.struct71_21);
 			smethod_520(binaryWriter_6, array6);
 			smethod_444(gclass4_0.binaryWriter_0, GClass4.smethod_0<byte>(96, new GClass4.Delegate48<byte>(Class171.smethod_165)));
 			BinaryWriter binaryWriter_7 = gclass4_0.binaryWriter_0;
 			byte[] array7 = new byte[3];
-			smethod_614((Array)array7, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+			smethod_614((Array)array7, Class173.struct71_20);
 			smethod_520(binaryWriter_7, array7);
 			BinaryWriter binaryWriter_8 = gclass4_0.binaryWriter_0;
 			byte[] array8 = new byte[3];
-			smethod_614((Array)array8, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+			smethod_614((Array)array8, Class173.struct71_14);
 			smethod_520(binaryWriter_8, array8);
 			break;
 		}
@@ -6064,20 +5963,20 @@ internal sealed class Class171
 		{
 			BinaryWriter binaryWriter_ = gclass4_0.binaryWriter_0;
 			byte[] array = new byte[3];
-			smethod_614((Array)array, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+			smethod_614((Array)array, Class173.struct71_4);
 			smethod_520(binaryWriter_, array);
 			BinaryWriter binaryWriter_2 = gclass4_0.binaryWriter_0;
 			byte[] array2 = new byte[3];
-			smethod_614((Array)array2, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+			smethod_614((Array)array2, Class173.struct71_16);
 			smethod_520(binaryWriter_2, array2);
 			smethod_444(gclass4_0.binaryWriter_0, GClass4.smethod_0<byte>(96, new GClass4.Delegate48<byte>(Class171.smethod_165)));
 			BinaryWriter binaryWriter_3 = gclass4_0.binaryWriter_0;
 			byte[] array3 = new byte[3];
-			smethod_614((Array)array3, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+			smethod_614((Array)array3, Class173.struct71_2);
 			smethod_520(binaryWriter_3, array3);
 			BinaryWriter binaryWriter_4 = gclass4_0.binaryWriter_0;
 			byte[] array4 = new byte[3];
-			smethod_614((Array)array4, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+			smethod_614((Array)array4, Class173.struct71_11);
 			smethod_520(binaryWriter_4, array4);
 			break;
 		}
@@ -6093,7 +5992,7 @@ internal sealed class Class171
 		{
 			BinaryWriter binaryWriter_23 = gclass4_0.binaryWriter_0;
 			byte[] array23 = new byte[3];
-			smethod_614((Array)array23, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+			smethod_614((Array)array23, Class173.struct71_0);
 			smethod_520(binaryWriter_23, array23);
 			smethod_444(gclass4_0.binaryWriter_0, (byte)195);
 			break;
@@ -6102,7 +6001,7 @@ internal sealed class Class171
 		{
 			BinaryWriter binaryWriter_22 = gclass4_0.binaryWriter_0;
 			byte[] array22 = new byte[3];
-			smethod_614((Array)array22, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+			smethod_614((Array)array22, Class173.struct71_9);
 			smethod_520(binaryWriter_22, array22);
 			smethod_444(gclass4_0.binaryWriter_0, (byte)195);
 			break;
@@ -6111,7 +6010,7 @@ internal sealed class Class171
 		{
 			BinaryWriter binaryWriter_21 = gclass4_0.binaryWriter_0;
 			byte[] array21 = new byte[3];
-			smethod_614((Array)array21, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+			smethod_614((Array)array21, Class173.struct71_13);
 			smethod_520(binaryWriter_21, array21);
 			smethod_444(gclass4_0.binaryWriter_0, (byte)195);
 			break;
@@ -6120,7 +6019,7 @@ internal sealed class Class171
 		{
 			BinaryWriter binaryWriter_20 = gclass4_0.binaryWriter_0;
 			byte[] array20 = new byte[3];
-			smethod_614((Array)array20, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+			smethod_614((Array)array20, Class173.struct71_6);
 			smethod_520(binaryWriter_20, array20);
 			smethod_444(gclass4_0.binaryWriter_0, (byte)195);
 			break;
@@ -6129,7 +6028,7 @@ internal sealed class Class171
 		{
 			BinaryWriter binaryWriter_19 = gclass4_0.binaryWriter_0;
 			byte[] array19 = new byte[3];
-			smethod_614((Array)array19, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+			smethod_614((Array)array19, Class173.struct71_8);
 			smethod_520(binaryWriter_19, array19);
 			smethod_444(gclass4_0.binaryWriter_0, (byte)195);
 			break;
@@ -6140,15 +6039,15 @@ internal sealed class Class171
 		gclass4_0.class154_0.method_6().method_3().imethod_12(gclass5_0.method_4());
 	}
 
-	static GClass3 smethod_280(GClass2 gclass2_0)
+	internal static GClass3 smethod_280(GClass2 gclass2_0)
 	{
 		return gclass2_0.gclass3_0 ?? (gclass2_0.gclass3_0 = new GClass3(gclass2_0));
 	}
 
 	[DllImport("user32.dll")]
-	static extern IntPtr GetClassLongPtr(IntPtr intptr_0, int int_0);
+	internal static extern IntPtr GetClassLongPtr(IntPtr intptr_0, int int_0);
 
-	static void smethod_281(Class47 class47_0, IntPtr intptr_0)
+	internal static void smethod_281(Class47 class47_0, IntPtr intptr_0)
 	{
 		if (class47_0.bool_0)
 		{
@@ -6160,17 +6059,17 @@ internal sealed class Class171
 		}
 	}
 
-	static bool smethod_282(Class77 class77_0)
+	internal static bool smethod_282(Class77 class77_0)
 	{
 		return IsWindowVisible(class77_0.method_0());
 	}
 
-	static void smethod_283(Class53 class53_0)
+	internal static void smethod_283(Class53 class53_0)
 	{
 		class53_0.struct18_0.uint_2 |= 8u;
 	}
 
-	static void smethod_284(GForm0 gform0_0)
+	internal static void smethod_284(GForm0 gform0_0)
 	{
 		Color color_ = Class12.class12_0.class14_0.Color_2;
 		smethod_647((Control)gform0_0.label_0, color_);
@@ -6178,7 +6077,7 @@ internal sealed class Class171
 		smethod_647((Control)gform0_0.label_2, color_);
 	}
 
-	static Class59 smethod_285(Class58 class58_0, long long_0, Class47 class47_0)
+	internal static Class59 smethod_285(Class58 class58_0, long long_0, Class47 class47_0)
 	{
 		if (class47_0.bool_0)
 		{
@@ -6187,7 +6086,7 @@ internal sealed class Class171
 		return smethod_252(class58_0, long_0);
 	}
 
-	static void smethod_286(string string_0)
+	internal static void smethod_286(string string_0)
 	{
 		FileStream fileStream = smethod_512(string_0, FileMode.Open, FileAccess.ReadWrite, FileShare.Read);
 		try
@@ -6257,15 +6156,15 @@ internal sealed class Class171
 		}
 	}
 
-	static byte[] smethod_287()
+	internal static byte[] smethod_287()
 	{
-		return (byte[])smethod_548(smethod_123(), Class178.smethod_0(17959), Class68.cultureInfo_0);
+		return (byte[])smethod_548(smethod_123(), "AsmJitx86", Class68.cultureInfo_0);
 	}
 
 	[DllImport("shell32.dll")]
-	static extern IntPtr SHGetFileInfo(string string_0, uint uint_0, ref Class122.Struct35 struct35_0, uint uint_1, Class122.Enum19 enum19_0);
+	internal static extern IntPtr SHGetFileInfo(string string_0, uint uint_0, ref Class122.Struct35 struct35_0, uint uint_1, Class122.Enum19 enum19_0);
 
-	static Class149 smethod_288(Class5 class5_0, Class154 class154_0)
+	internal static Class149 smethod_288(Class5 class5_0, Class154 class154_0)
 	{
 		Class157 @class = class154_0.method_6().method_3().imethod_49()[13];
 		if (@class.method_0() != 0 && @class.method_2() != 0)
@@ -6287,15 +6186,15 @@ internal sealed class Class171
 
 	[DllImport("kernel32.dll", SetLastError = true)]
 	[return: MarshalAs(UnmanagedType.Bool)]
-	static extern bool GetExitCodeThread(IntPtr intptr_0, out uint uint_0);
+	internal static extern bool GetExitCodeThread(IntPtr intptr_0, out uint uint_0);
 
 	[DllImport("kernel32.dll")]
-	static extern IntPtr OpenThread(Class124.Enum31 enum31_0, bool bool_0, int int_0);
+	internal static extern IntPtr OpenThread(Class124.Enum31 enum31_0, bool bool_0, int int_0);
 
 	[DllImport("ntdll.dll", SetLastError = true)]
-	static extern uint NtQueryInformationThread(IntPtr intptr_0, Class124.Enum25 enum25_0, out Class124.Struct48 struct48_0, int int_0, out int int_1);
+	internal static extern uint NtQueryInformationThread(IntPtr intptr_0, Class124.Enum25 enum25_0, out Class124.Struct48 struct48_0, int int_0, out int int_1);
 
-	static void smethod_289(GForm2 gform2_0)
+	internal static void smethod_289(GForm2 gform2_0)
 	{
 		ComponentResourceManager componentResourceManager = smethod_564(smethod_449(typeof(GForm2).TypeHandle));
 		gform2_0.groupBox_0 = smethod_482();
@@ -6341,30 +6240,30 @@ internal sealed class Class171
 		smethod_493(smethod_492((Control)gform2_0.groupBox_0), (Control)gform2_0.button_0);
 		smethod_493(smethod_492((Control)gform2_0.groupBox_0), (Control)gform2_0.comboBox_0);
 		gform2_0.groupBox_0.Location = new Point(12, 12);
-		gform2_0.groupBox_0.Name = Class178.smethod_0(17972);
+		gform2_0.groupBox_0.Name = "injectionMethodGroupBox";
 		gform2_0.groupBox_0.Size = new Size(180, 84);
 		gform2_0.groupBox_0.TabIndex = 0;
 		gform2_0.groupBox_0.TabStop = false;
-		gform2_0.groupBox_0.Text = Class178.smethod_0(18005);
+		gform2_0.groupBox_0.Text = "Injection Method:";
 		gform2_0.button_0.Location = new Point(9, 48);
-		gform2_0.button_0.Name = Class178.smethod_0(18030);
+		gform2_0.button_0.Name = "advancedInjectOptions";
 		gform2_0.button_0.Size = new Size(162, 23);
 		gform2_0.button_0.TabIndex = 1;
-		gform2_0.button_0.Text = Class178.smethod_0(18059);
+		gform2_0.button_0.Text = "Advanced";
 		gform2_0.button_0.UseVisualStyleBackColor = true;
 		gform2_0.button_0.Click += new EventHandler(gform2_0.method_4);
 		gform2_0.comboBox_0.DropDownStyle = ComboBoxStyle.DropDownList;
 		gform2_0.comboBox_0.FormattingEnabled = true;
 		gform2_0.comboBox_0.Items.AddRange(new object[5]
 		{
-			Class178.smethod_0(18072),
-			Class178.smethod_0(18097),
-			Class178.smethod_0(18122),
-			Class178.smethod_0(18143),
-			Class178.smethod_0(18168)
+			"Standard Injection",
+			"Thread Hijacking",
+			"LdrLoadDll Stub",
+			"LdrpLoadDll Stub",
+			"Manual Map"
 		});
 		gform2_0.comboBox_0.Location = new Point(9, 21);
-		gform2_0.comboBox_0.Name = Class178.smethod_0(18185);
+		gform2_0.comboBox_0.Name = "injectionMethodComboBox";
 		gform2_0.comboBox_0.Size = new Size(162, 21);
 		gform2_0.comboBox_0.TabIndex = 0;
 		gform2_0.groupBox_1.Controls.Add(gform2_0.numericUpDown_0);
@@ -6375,108 +6274,108 @@ internal sealed class Class171
 		gform2_0.groupBox_1.Controls.Add(gform2_0.checkBox_1);
 		gform2_0.groupBox_1.Controls.Add(gform2_0.checkBox_2);
 		gform2_0.groupBox_1.Location = new Point(12, 102);
-		gform2_0.groupBox_1.Name = Class178.smethod_0(18218);
+		gform2_0.groupBox_1.Name = "injectionOptionsGroupBox";
 		gform2_0.groupBox_1.Size = new Size(180, 149);
 		gform2_0.groupBox_1.TabIndex = 1;
 		gform2_0.groupBox_1.TabStop = false;
-		gform2_0.groupBox_1.Text = Class178.smethod_0(18251);
+		gform2_0.groupBox_1.Text = "Injection Options:";
 		gform2_0.numericUpDown_0.Increment = new decimal(new int[4] { 100, 0, 0, 0 });
 		gform2_0.numericUpDown_0.Location = new Point(98, 115);
 		gform2_0.numericUpDown_0.Maximum = new decimal(new int[4] { 30000, 0, 0, 0 });
-		gform2_0.numericUpDown_0.Name = Class178.smethod_0(18276);
+		gform2_0.numericUpDown_0.Name = "delayBetweenNumericUpDown";
 		gform2_0.numericUpDown_0.Size = new Size(73, 22);
 		gform2_0.numericUpDown_0.TabIndex = 6;
 		gform2_0.label_0.AutoSize = true;
 		gform2_0.label_0.Location = new Point(6, 117);
-		gform2_0.label_0.Name = Class178.smethod_0(18313);
+		gform2_0.label_0.Name = "delayBetweenLabel";
 		gform2_0.label_0.Size = new Size(86, 13);
 		gform2_0.label_0.TabIndex = 5;
-		gform2_0.label_0.Text = Class178.smethod_0(18338);
+		gform2_0.label_0.Text = "Delay between:";
 		gform2_0.numericUpDown_1.Increment = new decimal(new int[4] { 100, 0, 0, 0 });
 		gform2_0.numericUpDown_1.Location = new Point(98, 90);
 		gform2_0.numericUpDown_1.Maximum = new decimal(new int[4] { 30000, 0, 0, 0 });
-		gform2_0.numericUpDown_1.Name = Class178.smethod_0(18359);
+		gform2_0.numericUpDown_1.Name = "injectDelayNumericUpDown";
 		gform2_0.numericUpDown_1.Size = new Size(73, 22);
 		gform2_0.numericUpDown_1.TabIndex = 4;
 		gform2_0.label_1.AutoSize = true;
 		gform2_0.label_1.Location = new Point(6, 92);
-		gform2_0.label_1.Name = Class178.smethod_0(18392);
+		gform2_0.label_1.Name = "injectDelayLabel";
 		gform2_0.label_1.Size = new Size(68, 13);
 		gform2_0.label_1.TabIndex = 3;
-		gform2_0.label_1.Text = Class178.smethod_0(18417);
+		gform2_0.label_1.Text = "Inject delay:";
 		gform2_0.checkBox_0.AutoSize = true;
 		gform2_0.checkBox_0.Location = new Point(9, 67);
-		gform2_0.checkBox_0.Name = Class178.smethod_0(18438);
+		gform2_0.checkBox_0.Name = "stealthInjectCheckBox";
 		gform2_0.checkBox_0.Size = new Size(93, 17);
 		gform2_0.checkBox_0.TabIndex = 2;
-		gform2_0.checkBox_0.Text = Class178.smethod_0(18467);
+		gform2_0.checkBox_0.Text = "Stealth Inject";
 		gform2_0.checkBox_0.UseVisualStyleBackColor = true;
 		gform2_0.checkBox_1.AutoSize = true;
 		gform2_0.checkBox_1.Location = new Point(9, 44);
-		gform2_0.checkBox_1.Name = Class178.smethod_0(18488);
+		gform2_0.checkBox_1.Name = "closeOnInjectCheckBox";
 		gform2_0.checkBox_1.Size = new Size(102, 17);
 		gform2_0.checkBox_1.TabIndex = 1;
-		gform2_0.checkBox_1.Text = Class178.smethod_0(18517);
+		gform2_0.checkBox_1.Text = "Close on inject";
 		gform2_0.checkBox_1.UseVisualStyleBackColor = true;
 		gform2_0.checkBox_2.AutoSize = true;
 		gform2_0.checkBox_2.Location = new Point(9, 21);
-		gform2_0.checkBox_2.Name = Class178.smethod_0(18538);
+		gform2_0.checkBox_2.Name = "autoInjectCheckBox";
 		gform2_0.checkBox_2.Size = new Size(82, 17);
 		gform2_0.checkBox_2.TabIndex = 0;
-		gform2_0.checkBox_2.Text = Class178.smethod_0(18563);
+		gform2_0.checkBox_2.Text = "Auto Inject";
 		gform2_0.checkBox_2.UseVisualStyleBackColor = true;
 		gform2_0.checkBox_2.CheckedChanged += new EventHandler(gform2_0.method_2);
 		gform2_0.groupBox_2.Controls.Add(gform2_0.button_1);
 		gform2_0.groupBox_2.Controls.Add(gform2_0.comboBox_1);
 		gform2_0.groupBox_2.Location = new Point(203, 12);
-		gform2_0.groupBox_2.Name = Class178.smethod_0(18580);
+		gform2_0.groupBox_2.Name = "scrambleGroupBox";
 		gform2_0.groupBox_2.Size = new Size(180, 84);
 		gform2_0.groupBox_2.TabIndex = 2;
 		gform2_0.groupBox_2.TabStop = false;
-		gform2_0.groupBox_2.Text = Class178.smethod_0(18605);
+		gform2_0.groupBox_2.Text = "Scrambling Options:";
 		gform2_0.button_1.Location = new Point(9, 48);
-		gform2_0.button_1.Name = Class178.smethod_0(18634);
+		gform2_0.button_1.Name = "advancedScramblingOptions";
 		gform2_0.button_1.Size = new Size(162, 23);
 		gform2_0.button_1.TabIndex = 3;
-		gform2_0.button_1.Text = Class178.smethod_0(18059);
+		gform2_0.button_1.Text = "Advanced";
 		gform2_0.button_1.UseVisualStyleBackColor = true;
 		gform2_0.button_1.Click += new EventHandler(gform2_0.method_3);
 		gform2_0.comboBox_1.DropDownStyle = ComboBoxStyle.DropDownList;
 		gform2_0.comboBox_1.FormattingEnabled = true;
 		gform2_0.comboBox_1.Items.AddRange(new object[5]
 		{
-			Class178.smethod_0(18671),
-			Class178.smethod_0(18680),
-			Class178.smethod_0(18689),
-			Class178.smethod_0(18702),
-			Class178.smethod_0(18715)
+			"None",
+			"Basic",
+			"Standard",
+			"Extreme",
+			"Custom"
 		});
 		gform2_0.comboBox_1.Location = new Point(9, 21);
-		gform2_0.comboBox_1.Name = Class178.smethod_0(18724);
+		gform2_0.comboBox_1.Name = "scramblePresetCheckBox";
 		gform2_0.comboBox_1.Size = new Size(162, 21);
 		gform2_0.comboBox_1.TabIndex = 3;
 		gform2_0.comboBox_1.SelectedIndexChanged += new EventHandler(gform2_0.method_6);
 		gform2_0.groupBox_3.Controls.Add(gform2_0.checkBox_3);
 		gform2_0.groupBox_3.Controls.Add(gform2_0.checkBox_4);
 		gform2_0.groupBox_3.Location = new Point(12, 257);
-		gform2_0.groupBox_3.Name = Class178.smethod_0(18757);
+		gform2_0.groupBox_3.Name = "postInjectGroupBox";
 		gform2_0.groupBox_3.Size = new Size(180, 48);
 		gform2_0.groupBox_3.TabIndex = 3;
 		gform2_0.groupBox_3.TabStop = false;
-		gform2_0.groupBox_3.Text = Class178.smethod_0(18782);
+		gform2_0.groupBox_3.Text = "Post-Inject Options:";
 		gform2_0.checkBox_3.AutoSize = true;
 		gform2_0.checkBox_3.Location = new Point(83, 21);
-		gform2_0.checkBox_3.Name = Class178.smethod_0(18811);
+		gform2_0.checkBox_3.Name = "hideModuleCheckBox";
 		gform2_0.checkBox_3.Size = new Size(93, 17);
 		gform2_0.checkBox_3.TabIndex = 1;
-		gform2_0.checkBox_3.Text = Class178.smethod_0(18836);
+		gform2_0.checkBox_3.Text = "Hide Module";
 		gform2_0.checkBox_3.UseVisualStyleBackColor = true;
 		gform2_0.checkBox_4.AutoSize = true;
 		gform2_0.checkBox_4.Location = new Point(9, 21);
-		gform2_0.checkBox_4.Name = Class178.smethod_0(18853);
+		gform2_0.checkBox_4.Name = "erasePECheckBox";
 		gform2_0.checkBox_4.Size = new Size(68, 17);
 		gform2_0.checkBox_4.TabIndex = 0;
-		gform2_0.checkBox_4.Text = Class178.smethod_0(18874);
+		gform2_0.checkBox_4.Text = "Erase PE";
 		gform2_0.checkBox_4.UseVisualStyleBackColor = true;
 		gform2_0.groupBox_4.Controls.Add(gform2_0.label_2);
 		gform2_0.groupBox_4.Controls.Add(gform2_0.panel_0);
@@ -6485,92 +6384,92 @@ internal sealed class Class171
 		gform2_0.groupBox_4.Controls.Add(gform2_0.label_4);
 		gform2_0.groupBox_4.Controls.Add(gform2_0.panel_2);
 		gform2_0.groupBox_4.Location = new Point(202, 102);
-		gform2_0.groupBox_4.Name = Class178.smethod_0(18887);
+		gform2_0.groupBox_4.Name = "themeOptionsGroupBox";
 		gform2_0.groupBox_4.Size = new Size(181, 102);
 		gform2_0.groupBox_4.TabIndex = 4;
 		gform2_0.groupBox_4.TabStop = false;
-		gform2_0.groupBox_4.Text = Class178.smethod_0(18916);
+		gform2_0.groupBox_4.Text = "Theme Options:";
 		gform2_0.label_2.AutoSize = true;
 		gform2_0.label_2.Location = new Point(7, 71);
-		gform2_0.label_2.Name = Class178.smethod_0(18937);
+		gform2_0.label_2.Name = "backgroundColor2Label";
 		gform2_0.label_2.Size = new Size(120, 13);
 		gform2_0.label_2.TabIndex = 5;
-		gform2_0.label_2.Text = Class178.smethod_0(18966);
+		gform2_0.label_2.Text = "Background Color #2:";
 		gform2_0.panel_0.BorderStyle = BorderStyle.FixedSingle;
 		gform2_0.panel_0.Cursor = Cursors.Hand;
 		gform2_0.panel_0.Location = new Point(152, 67);
-		gform2_0.panel_0.Name = Class178.smethod_0(18995);
+		gform2_0.panel_0.Name = "backgroundColor2Box";
 		gform2_0.panel_0.Size = new Size(20, 20);
 		gform2_0.panel_0.TabIndex = 4;
 		gform2_0.panel_0.Click += new EventHandler(gform2_0.method_15);
 		gform2_0.panel_1.BorderStyle = BorderStyle.FixedSingle;
 		gform2_0.panel_1.Cursor = Cursors.Hand;
 		gform2_0.panel_1.Location = new Point(152, 44);
-		gform2_0.panel_1.Name = Class178.smethod_0(19024);
+		gform2_0.panel_1.Name = "backgroundColor1Box";
 		gform2_0.panel_1.Size = new Size(20, 20);
 		gform2_0.panel_1.TabIndex = 3;
 		gform2_0.panel_1.Click += new EventHandler(gform2_0.method_14);
 		gform2_0.label_3.AutoSize = true;
 		gform2_0.label_3.Location = new Point(7, 48);
-		gform2_0.label_3.Name = Class178.smethod_0(19053);
+		gform2_0.label_3.Name = "backgroundColor1Label";
 		gform2_0.label_3.Size = new Size(120, 13);
 		gform2_0.label_3.TabIndex = 2;
-		gform2_0.label_3.Text = Class178.smethod_0(19082);
+		gform2_0.label_3.Text = "Background Color #1:";
 		gform2_0.label_4.AutoSize = true;
 		gform2_0.label_4.Location = new Point(7, 25);
-		gform2_0.label_4.Name = Class178.smethod_0(19111);
+		gform2_0.label_4.Name = "textColorLabel";
 		gform2_0.label_4.Size = new Size(61, 13);
 		gform2_0.label_4.TabIndex = 1;
-		gform2_0.label_4.Text = Class178.smethod_0(19132);
+		gform2_0.label_4.Text = "Text Color:";
 		gform2_0.panel_2.BorderStyle = BorderStyle.FixedSingle;
 		gform2_0.panel_2.Cursor = Cursors.Hand;
 		gform2_0.panel_2.Location = new Point(152, 21);
-		gform2_0.panel_2.Name = Class178.smethod_0(19149);
+		gform2_0.panel_2.Name = "textColorBox";
 		gform2_0.panel_2.Size = new Size(20, 20);
 		gform2_0.panel_2.TabIndex = 0;
 		gform2_0.panel_2.Click += new EventHandler(gform2_0.method_13);
 		gform2_0.button_2.Location = new Point(12, 315);
-		gform2_0.button_2.Name = Class178.smethod_0(19166);
+		gform2_0.button_2.Name = "resetButton";
 		gform2_0.button_2.Size = new Size(110, 23);
 		gform2_0.button_2.TabIndex = 5;
-		gform2_0.button_2.Text = Class178.smethod_0(19183);
+		gform2_0.button_2.Text = "Reset";
 		gform2_0.button_2.UseVisualStyleBackColor = true;
 		gform2_0.button_2.Click += new EventHandler(gform2_0.method_7);
 		gform2_0.button_3.Location = new Point(273, 315);
-		gform2_0.button_3.Name = Class178.smethod_0(19192);
+		gform2_0.button_3.Name = "okButton";
 		gform2_0.button_3.Size = new Size(110, 23);
 		gform2_0.button_3.TabIndex = 7;
-		gform2_0.button_3.Text = Class178.smethod_0(19205);
+		gform2_0.button_3.Text = "OK";
 		gform2_0.button_3.UseVisualStyleBackColor = true;
 		gform2_0.button_3.Click += new EventHandler(gform2_0.method_8);
 		gform2_0.groupBox_5.Controls.Add(gform2_0.button_4);
 		gform2_0.groupBox_5.Controls.Add(gform2_0.button_5);
 		gform2_0.groupBox_5.Controls.Add(gform2_0.button_6);
 		gform2_0.groupBox_5.Location = new Point(203, 210);
-		gform2_0.groupBox_5.Name = Class178.smethod_0(19210);
+		gform2_0.groupBox_5.Name = "toolsGroupBox";
 		gform2_0.groupBox_5.Size = new Size(180, 95);
 		gform2_0.groupBox_5.TabIndex = 8;
 		gform2_0.groupBox_5.TabStop = false;
-		gform2_0.groupBox_5.Text = Class178.smethod_0(19231);
+		gform2_0.groupBox_5.Text = "Tools:";
 		gform2_0.button_4.Location = new Point(9, 65);
-		gform2_0.button_4.Name = Class178.smethod_0(19240);
+		gform2_0.button_4.Name = "startInSecureModeButton";
 		gform2_0.button_4.Size = new Size(162, 23);
 		gform2_0.button_4.TabIndex = 2;
-		gform2_0.button_4.Text = Class178.smethod_0(19273);
+		gform2_0.button_4.Text = "Start in Secure Mode";
 		gform2_0.button_4.UseVisualStyleBackColor = true;
 		gform2_0.button_4.Click += new EventHandler(gform2_0.method_12);
 		gform2_0.button_5.Location = new Point(9, 41);
-		gform2_0.button_5.Name = Class178.smethod_0(19302);
+		gform2_0.button_5.Name = "scrambleDLLButton";
 		gform2_0.button_5.Size = new Size(162, 23);
 		gform2_0.button_5.TabIndex = 1;
-		gform2_0.button_5.Text = Class178.smethod_0(19327);
+		gform2_0.button_5.Text = "Scramble DLL";
 		gform2_0.button_5.UseVisualStyleBackColor = true;
 		gform2_0.button_5.Click += new EventHandler(gform2_0.method_11);
 		gform2_0.button_6.Location = new Point(9, 17);
-		gform2_0.button_6.Name = Class178.smethod_0(19344);
+		gform2_0.button_6.Name = "viewProcessInformationButton";
 		gform2_0.button_6.Size = new Size(162, 23);
 		gform2_0.button_6.TabIndex = 0;
-		gform2_0.button_6.Text = Class178.smethod_0(19385);
+		gform2_0.button_6.Text = "View Process Information";
 		gform2_0.button_6.UseVisualStyleBackColor = true;
 		gform2_0.button_6.Click += new EventHandler(gform2_0.method_10);
 		gform2_0.AutoScaleDimensions = new SizeF(96f, 96f);
@@ -6584,13 +6483,13 @@ internal sealed class Class171
 		gform2_0.Controls.Add(gform2_0.groupBox_2);
 		gform2_0.Controls.Add(gform2_0.groupBox_1);
 		gform2_0.Controls.Add(gform2_0.groupBox_0);
-		gform2_0.Font = new Font(Class178.smethod_0(11956), 8.25f);
+		gform2_0.Font = new Font("Segoe UI", 8.25f);
 		gform2_0.FormBorderStyle = FormBorderStyle.FixedToolWindow;
-		gform2_0.Icon = (Icon)componentResourceManager.GetObject(Class178.smethod_0(13062));
+		gform2_0.Icon = (Icon)componentResourceManager.GetObject("$this.Icon");
 		gform2_0.MaximizeBox = false;
 		gform2_0.MinimizeBox = false;
-		gform2_0.Name = Class178.smethod_0(19418);
-		gform2_0.Text = Class178.smethod_0(19435);
+		gform2_0.Name = "SettingsForm";
+		gform2_0.Text = "Settings";
 		gform2_0.FormClosing += new FormClosingEventHandler(gform2_0.method_9);
 		gform2_0.groupBox_0.ResumeLayout(performLayout: false);
 		gform2_0.groupBox_1.ResumeLayout(performLayout: false);
@@ -6606,10 +6505,10 @@ internal sealed class Class171
 		gform2_0.ResumeLayout(performLayout: false);
 	}
 
-	static bool smethod_290(int int_0, ushort ushort_0, int int_1, int int_2 = -1)
+	internal static bool smethod_290(int int_0, ushort ushort_0, int int_1, int int_2 = -1)
 	{
 		Class124.Struct37 @struct;
-		if (GetProcAddress(GetModuleHandle(Class178.smethod_0(8549)), Class178.smethod_0(19448)) != IntPtr.Zero)
+		if (GetProcAddress(GetModuleHandle("ntdll.dll"), "RtlGetVersion") != IntPtr.Zero)
 		{
 			@struct = default(Class124.Struct37);
 			@struct.int_0 = smethod_449(typeof(Class124.Struct37).TypeHandle).smethod_7();
@@ -6660,26 +6559,26 @@ internal sealed class Class171
 		return VerifyVersionInfo(ref struct37_2, 35u, ulong_);
 	}
 
-	static void smethod_291(GForm0.Class21 class21_0, string string_0)
+	internal static void smethod_291(GForm0.Class21 class21_0, string string_0)
 	{
 		class21_0.method_0().string_0 = string_0;
 	}
 
-	static void smethod_292(Class53 class53_0)
+	internal static void smethod_292(Class53 class53_0)
 	{
 		if (!class53_0.method_0() && !Class49.bool_0)
 		{
-			throw smethod_479(Class178.smethod_0(11455));
+			throw smethod_479("This instruction is only available in x64 mode.");
 		}
 		smethod_31(class53_0, Enum7.const_423);
 	}
 
-	static void smethod_293(Class53 class53_0, Class57 class57_0)
+	internal static void smethod_293(Class53 class53_0, Class57 class57_0)
 	{
 		smethod_347((Class56)class57_0, Enum7.const_463, class53_0);
 	}
 
-	static void smethod_294(string string_0, Class154 class154_0)
+	internal static void smethod_294(string string_0, Class154 class154_0)
 	{
 		FileStream fileStream = smethod_657(string_0);
 		try
@@ -6696,7 +6595,7 @@ internal sealed class Class171
 		}
 	}
 
-	static bool smethod_295(Class75 class75_0)
+	internal static bool smethod_295(Class75 class75_0)
 	{
 		IntPtr intPtr = OpenThread(Class124.Enum31.flag_1, bool_0: false, class75_0.method_0());
 		if (intPtr == IntPtr.Zero)
@@ -6708,12 +6607,12 @@ internal sealed class Class171
 		return num != -1;
 	}
 
-	static Class57 smethod_296(UIntPtr uintptr_0)
+	internal static Class57 smethod_296(UIntPtr uintptr_0)
 	{
 		return new Class57((IntPtr)(long)(ulong)uintptr_0, bool_0: true);
 	}
 
-	static bool smethod_297(GClass2 gclass2_0)
+	internal static bool smethod_297(GClass2 gclass2_0)
 	{
 		if (gclass2_0.bool_4 && !gclass2_0.bool_3)
 		{
@@ -6738,9 +6637,9 @@ internal sealed class Class171
 
 	[DllImport("user32.dll")]
 	[return: MarshalAs(UnmanagedType.Bool)]
-	static extern bool ChangeWindowMessageFilterEx(IntPtr intptr_0, uint uint_0, Class10.Enum1 enum1_0, ref Class10.Struct5 struct5_0);
+	internal static extern bool ChangeWindowMessageFilterEx(IntPtr intptr_0, uint uint_0, Class10.Enum1 enum1_0, ref Class10.Struct5 struct5_0);
 
-	static Class141 smethod_298(Class154 class154_0, Class5 class5_0)
+	internal static Class141 smethod_298(Class154 class154_0, Class5 class5_0)
 	{
 		Class157 @class = class154_0.method_6().method_3().imethod_49()[3];
 		if (@class.method_0() != 0 && @class.method_2() != 0)
@@ -6760,7 +6659,7 @@ internal sealed class Class171
 		return null;
 	}
 
-	static void smethod_299(GClass4 gclass4_0, GClass5 gclass5_0)
+	internal static void smethod_299(GClass4 gclass4_0, GClass5 gclass5_0)
 	{
 		Class157 @class = gclass4_0.class154_0.method_6().method_3().imethod_49()[5];
 		long num = smethod_134(gclass4_0.class154_0, @class.method_0());
@@ -6806,7 +6705,7 @@ internal sealed class Class171
 		@class.method_1(gclass5_0.method_4());
 	}
 
-	static bool smethod_300(Class179.Class184 class184_0, Class179.Class181 class181_0)
+	internal static bool smethod_300(Class179.Class184 class184_0, Class179.Class181 class181_0)
 	{
 		while (true)
 		{
@@ -6914,12 +6813,12 @@ internal sealed class Class171
 		}
 	}
 
-	static void smethod_301(Class53 class53_0, Class63 class63_0, Class57 class57_0)
+	internal static void smethod_301(Class53 class53_0, Class63 class63_0, Class57 class57_0)
 	{
 		smethod_136(class53_0, Enum7.const_266, (Class56)class63_0, (Class56)class57_0);
 	}
 
-	static void smethod_302(Form1 form1_0)
+	internal static void smethod_302(Form1 form1_0)
 	{
 		ComponentResourceManager componentResourceManager = smethod_564(smethod_449(typeof(Form1).TypeHandle));
 		form1_0.panel_0 = smethod_655();
@@ -6939,56 +6838,56 @@ internal sealed class Class171
 		smethod_493(smethod_492((Control)form1_0.panel_0), (Control)form1_0.label_0);
 		smethod_493(smethod_492((Control)form1_0.panel_0), (Control)form1_0.label_1);
 		form1_0.panel_0.Location = new Point(-3, -1);
-		form1_0.panel_0.Name = Class178.smethod_0(19469);
+		form1_0.panel_0.Name = "whiteBackPanel";
 		form1_0.panel_0.Size = new Size(346, 89);
 		form1_0.panel_0.TabIndex = 0;
-		form1_0.pictureBox_0.BackgroundImage = (Image)componentResourceManager.GetObject(Class178.smethod_0(19490));
+		form1_0.pictureBox_0.BackgroundImage = (Image)componentResourceManager.GetObject("logoPictureBox.BackgroundImage");
 		form1_0.pictureBox_0.Location = new Point(15, 16);
-		form1_0.pictureBox_0.Name = Class178.smethod_0(19531);
+		form1_0.pictureBox_0.Name = "logoPictureBox";
 		form1_0.pictureBox_0.Size = new Size(48, 48);
 		form1_0.pictureBox_0.TabIndex = 2;
 		form1_0.pictureBox_0.TabStop = false;
 		form1_0.label_0.AutoSize = true;
-		form1_0.label_0.Font = new Font(Class178.smethod_0(11956), 11.25f);
+		form1_0.label_0.Font = new Font("Segoe UI", 11.25f);
 		form1_0.label_0.Location = new Point(80, 45);
-		form1_0.label_0.Name = Class178.smethod_0(19552);
+		form1_0.label_0.Name = "versionLabel";
 		form1_0.label_0.Size = new Size(0, 20);
 		form1_0.label_0.TabIndex = 1;
 		form1_0.label_1.AutoSize = true;
-		form1_0.label_1.Font = new Font(Class178.smethod_0(19569), 15.75f, FontStyle.Bold);
+		form1_0.label_1.Font = new Font("Segoe UI Semibold", 15.75f, FontStyle.Bold);
 		form1_0.label_1.Location = new Point(79, 12);
-		form1_0.label_1.Name = Class178.smethod_0(19594);
+		form1_0.label_1.Name = "extremeInjectorLabel";
 		form1_0.label_1.Size = new Size(171, 30);
 		form1_0.label_1.TabIndex = 0;
-		form1_0.label_1.Text = Class178.smethod_0(3275);
-		form1_0.label_2.Font = new Font(Class178.smethod_0(11956), 9f, FontStyle.Italic, GraphicsUnit.Point, 0);
+		form1_0.label_1.Text = "Extreme Injector";
+		form1_0.label_2.Font = new Font("Segoe UI", 9f, FontStyle.Italic, GraphicsUnit.Point, 0);
 		form1_0.label_2.Location = new Point(24, 96);
-		form1_0.label_2.Name = Class178.smethod_0(19623);
+		form1_0.label_2.Name = "descriptionLabel";
 		form1_0.label_2.Size = new Size(294, 24);
 		form1_0.label_2.TabIndex = 1;
-		form1_0.label_2.Text = Class178.smethod_0(19648);
+		form1_0.label_2.Text = "A powerful and advanced injector in a simple GUI!";
 		form1_0.label_2.TextAlign = ContentAlignment.TopCenter;
-		form1_0.label_3.Font = new Font(Class178.smethod_0(11956), 8.75f);
+		form1_0.label_3.Font = new Font("Segoe UI", 8.75f);
 		form1_0.label_3.Location = new Point(44, 120);
-		form1_0.label_3.Name = Class178.smethod_0(19717);
+		form1_0.label_3.Name = "thanksLabel";
 		form1_0.label_3.Size = new Size(254, 18);
 		form1_0.label_3.TabIndex = 2;
-		form1_0.label_3.Text = Class178.smethod_0(19734);
+		form1_0.label_3.Text = "Special thanks to Darawk and DarthTon.";
 		form1_0.label_3.TextAlign = ContentAlignment.TopCenter;
 		form1_0.linkLabel_0.Location = new Point(19, 140);
-		form1_0.linkLabel_0.Name = Class178.smethod_0(19787);
+		form1_0.linkLabel_0.Name = "githubLabel";
 		form1_0.linkLabel_0.Size = new Size(305, 21);
 		form1_0.linkLabel_0.TabIndex = 4;
 		form1_0.linkLabel_0.TabStop = true;
-		form1_0.linkLabel_0.Text = Class178.smethod_0(19804);
+		form1_0.linkLabel_0.Text = "Report Issues && Donate";
 		form1_0.linkLabel_0.TextAlign = ContentAlignment.MiddleCenter;
 		form1_0.linkLabel_0.LinkClicked += new LinkLabelLinkClickedEventHandler(form1_0.method_0);
-		form1_0.label_4.Font = new Font(Class178.smethod_0(11956), 8.75f);
+		form1_0.label_4.Font = new Font("Segoe UI", 8.75f);
 		form1_0.label_4.Location = new Point(44, 167);
-		form1_0.label_4.Name = Class178.smethod_0(19837);
+		form1_0.label_4.Name = "copyrightLabel";
 		form1_0.label_4.Size = new Size(254, 18);
 		form1_0.label_4.TabIndex = 5;
-		form1_0.label_4.Text = Class178.smethod_0(19858);
+		form1_0.label_4.Text = "Copyright \u00A9 2011-2017 master131";
 		form1_0.label_4.TextAlign = ContentAlignment.TopCenter;
 		form1_0.AutoScaleDimensions = new SizeF(96f, 96f);
 		form1_0.AutoScaleMode = AutoScaleMode.Dpi;
@@ -6998,20 +6897,20 @@ internal sealed class Class171
 		form1_0.Controls.Add(form1_0.label_3);
 		form1_0.Controls.Add(form1_0.label_2);
 		form1_0.Controls.Add(form1_0.panel_0);
-		form1_0.Font = new Font(Class178.smethod_0(11956), 8.25f);
+		form1_0.Font = new Font("Segoe UI", 8.25f);
 		form1_0.FormBorderStyle = FormBorderStyle.FixedDialog;
 		form1_0.MaximizeBox = false;
 		form1_0.MinimizeBox = false;
-		form1_0.Name = Class178.smethod_0(19903);
+		form1_0.Name = "AboutForm";
 		form1_0.StartPosition = FormStartPosition.CenterParent;
-		form1_0.Text = Class178.smethod_0(19916);
+		form1_0.Text = "About Extreme Injector";
 		form1_0.panel_0.ResumeLayout(performLayout: false);
 		form1_0.panel_0.PerformLayout();
 		((ISupportInitialize)form1_0.pictureBox_0).EndInit();
 		form1_0.ResumeLayout(performLayout: false);
 	}
 
-	static void smethod_303(long long_0, object object_0, Class53 class53_0)
+	internal static void smethod_303(long long_0, object object_0, Class53 class53_0)
 	{
 		if (Class49.bool_0)
 		{
@@ -7024,146 +6923,146 @@ internal sealed class Class171
 	}
 
 	[DllImport("kernel32.dll", CharSet = CharSet.Auto, SetLastError = true)]
-	static extern uint GetWindowsDirectory(StringBuilder stringBuilder_0, int int_0);
+	internal static extern uint GetWindowsDirectory(StringBuilder stringBuilder_0, int int_0);
 
-	static byte[] smethod_304()
+	internal static byte[] smethod_304()
 	{
-		return (byte[])smethod_548(smethod_123(), Class178.smethod_0(19949), Class68.cultureInfo_0);
+		return (byte[])smethod_548(smethod_123(), "AsmJitx64", Class68.cultureInfo_0);
 	}
 
-	static void smethod_305(Class63 class63_0, Class63 class63_1, Class53 class53_0)
+	internal static void smethod_305(Class63 class63_0, Class63 class63_1, Class53 class53_0)
 	{
 		smethod_136(class53_0, Enum7.const_565, (Class56)class63_0, (Class56)class63_1);
 	}
 
 	[DllImport("kernel32.dll", SetLastError = true)]
 	[return: MarshalAs(UnmanagedType.Bool)]
-	static extern bool GetProcessDEPPolicy(IntPtr intptr_0, out uint uint_0, out bool bool_0);
+	internal static extern bool GetProcessDEPPolicy(IntPtr intptr_0, out uint uint_0, out bool bool_0);
 
-	static void smethod_306()
+	internal static void smethod_306()
 	{
-		Class49.class63_0 = Class51.smethod_1<Class63>(Class178.smethod_0(19962));
-		Class49.class63_1 = Class51.smethod_1<Class63>(Class178.smethod_0(19999));
-		Class49.class63_2 = Class51.smethod_1<Class63>(Class178.smethod_0(20032));
-		Class49.class63_3 = Class51.smethod_1<Class63>(Class178.smethod_0(20065));
-		Class49.class63_4 = Class51.smethod_1<Class63>(Class178.smethod_0(20098));
+		Class49.class63_0 = Class51.smethod_1<Class63>("?no_reg@AsmJit@@3UGPReg@1@B");
+		Class49.class63_1 = Class51.smethod_1<Class63>("?al@AsmJit@@3UGPReg@1@B");
+		Class49.class63_2 = Class51.smethod_1<Class63>("?cl@AsmJit@@3UGPReg@1@B");
+		Class49.class63_3 = Class51.smethod_1<Class63>("?dl@AsmJit@@3UGPReg@1@B");
+		Class49.class63_4 = Class51.smethod_1<Class63>("?bl@AsmJit@@3UGPReg@1@B");
 		if (Class49.bool_0)
 		{
-			Class49.class63_5 = Class51.smethod_1<Class63>(Class178.smethod_0(20131));
-			Class49.class63_6 = Class51.smethod_1<Class63>(Class178.smethod_0(20164));
-			Class49.class63_7 = Class51.smethod_1<Class63>(Class178.smethod_0(20197));
-			Class49.class63_8 = Class51.smethod_1<Class63>(Class178.smethod_0(20230));
-			Class49.class63_9 = Class51.smethod_1<Class63>(Class178.smethod_0(20263));
-			Class49.class63_10 = Class51.smethod_1<Class63>(Class178.smethod_0(20296));
-			Class49.class63_11 = Class51.smethod_1<Class63>(Class178.smethod_0(20329));
-			Class49.class63_12 = Class51.smethod_1<Class63>(Class178.smethod_0(20366));
-			Class49.class63_13 = Class51.smethod_1<Class63>(Class178.smethod_0(20403));
-			Class49.class63_14 = Class51.smethod_1<Class63>(Class178.smethod_0(20440));
-			Class49.class63_15 = Class51.smethod_1<Class63>(Class178.smethod_0(20477));
-			Class49.class63_16 = Class51.smethod_1<Class63>(Class178.smethod_0(20514));
+			Class49.class63_5 = Class51.smethod_1<Class63>("?spl@AsmJit@@3UGPReg@1@B");
+			Class49.class63_6 = Class51.smethod_1<Class63>("?bpl@AsmJit@@3UGPReg@1@B");
+			Class49.class63_7 = Class51.smethod_1<Class63>("?sil@AsmJit@@3UGPReg@1@B");
+			Class49.class63_8 = Class51.smethod_1<Class63>("?dil@AsmJit@@3UGPReg@1@B");
+			Class49.class63_9 = Class51.smethod_1<Class63>("?r8b@AsmJit@@3UGPReg@1@B");
+			Class49.class63_10 = Class51.smethod_1<Class63>("?r9b@AsmJit@@3UGPReg@1@B");
+			Class49.class63_11 = Class51.smethod_1<Class63>("?r10b@AsmJit@@3UGPReg@1@B");
+			Class49.class63_12 = Class51.smethod_1<Class63>("?r11b@AsmJit@@3UGPReg@1@B");
+			Class49.class63_13 = Class51.smethod_1<Class63>("?r12b@AsmJit@@3UGPReg@1@B");
+			Class49.class63_14 = Class51.smethod_1<Class63>("?r13b@AsmJit@@3UGPReg@1@B");
+			Class49.class63_15 = Class51.smethod_1<Class63>("?r14b@AsmJit@@3UGPReg@1@B");
+			Class49.class63_16 = Class51.smethod_1<Class63>("?r15b@AsmJit@@3UGPReg@1@B");
 		}
-		Class49.class63_17 = Class51.smethod_1<Class63>(Class178.smethod_0(20551));
-		Class49.class63_18 = Class51.smethod_1<Class63>(Class178.smethod_0(20584));
-		Class49.class63_19 = Class51.smethod_1<Class63>(Class178.smethod_0(20617));
-		Class49.class63_20 = Class51.smethod_1<Class63>(Class178.smethod_0(20650));
-		Class49.class63_21 = Class51.smethod_1<Class63>(Class178.smethod_0(20683));
-		Class49.class63_22 = Class51.smethod_1<Class63>(Class178.smethod_0(20716));
-		Class49.class63_23 = Class51.smethod_1<Class63>(Class178.smethod_0(20749));
-		Class49.class63_24 = Class51.smethod_1<Class63>(Class178.smethod_0(20782));
-		Class49.class63_25 = Class51.smethod_1<Class63>(Class178.smethod_0(20815));
-		Class49.class63_26 = Class51.smethod_1<Class63>(Class178.smethod_0(20848));
-		Class49.class63_27 = Class51.smethod_1<Class63>(Class178.smethod_0(20881));
-		Class49.class63_28 = Class51.smethod_1<Class63>(Class178.smethod_0(20914));
+		Class49.class63_17 = Class51.smethod_1<Class63>("?ah@AsmJit@@3UGPReg@1@B");
+		Class49.class63_18 = Class51.smethod_1<Class63>("?ch@AsmJit@@3UGPReg@1@B");
+		Class49.class63_19 = Class51.smethod_1<Class63>("?dh@AsmJit@@3UGPReg@1@B");
+		Class49.class63_20 = Class51.smethod_1<Class63>("?bh@AsmJit@@3UGPReg@1@B");
+		Class49.class63_21 = Class51.smethod_1<Class63>("?ax@AsmJit@@3UGPReg@1@B");
+		Class49.class63_22 = Class51.smethod_1<Class63>("?cx@AsmJit@@3UGPReg@1@B");
+		Class49.class63_23 = Class51.smethod_1<Class63>("?dx@AsmJit@@3UGPReg@1@B");
+		Class49.class63_24 = Class51.smethod_1<Class63>("?bx@AsmJit@@3UGPReg@1@B");
+		Class49.class63_25 = Class51.smethod_1<Class63>("?sp@AsmJit@@3UGPReg@1@B");
+		Class49.class63_26 = Class51.smethod_1<Class63>("?bp@AsmJit@@3UGPReg@1@B");
+		Class49.class63_27 = Class51.smethod_1<Class63>("?si@AsmJit@@3UGPReg@1@B");
+		Class49.class63_28 = Class51.smethod_1<Class63>("?di@AsmJit@@3UGPReg@1@B");
 		if (Class49.bool_0)
 		{
-			Class49.class63_29 = Class51.smethod_1<Class63>(Class178.smethod_0(20947));
-			Class49.class63_30 = Class51.smethod_1<Class63>(Class178.smethod_0(20980));
-			Class49.class63_31 = Class51.smethod_1<Class63>(Class178.smethod_0(21013));
-			Class49.class63_32 = Class51.smethod_1<Class63>(Class178.smethod_0(21050));
-			Class49.class63_33 = Class51.smethod_1<Class63>(Class178.smethod_0(21087));
-			Class49.class63_34 = Class51.smethod_1<Class63>(Class178.smethod_0(21124));
-			Class49.class63_35 = Class51.smethod_1<Class63>(Class178.smethod_0(21161));
-			Class49.class63_36 = Class51.smethod_1<Class63>(Class178.smethod_0(21198));
+			Class49.class63_29 = Class51.smethod_1<Class63>("?r8w@AsmJit@@3UGPReg@1@B");
+			Class49.class63_30 = Class51.smethod_1<Class63>("?r9w@AsmJit@@3UGPReg@1@B");
+			Class49.class63_31 = Class51.smethod_1<Class63>("?r10w@AsmJit@@3UGPReg@1@B");
+			Class49.class63_32 = Class51.smethod_1<Class63>("?r11w@AsmJit@@3UGPReg@1@B");
+			Class49.class63_33 = Class51.smethod_1<Class63>("?r12w@AsmJit@@3UGPReg@1@B");
+			Class49.class63_34 = Class51.smethod_1<Class63>("?r13w@AsmJit@@3UGPReg@1@B");
+			Class49.class63_35 = Class51.smethod_1<Class63>("?r14w@AsmJit@@3UGPReg@1@B");
+			Class49.class63_36 = Class51.smethod_1<Class63>("?r15w@AsmJit@@3UGPReg@1@B");
 		}
-		Class49.class63_37 = Class51.smethod_1<Class63>(Class178.smethod_0(21235));
-		Class49.class63_38 = Class51.smethod_1<Class63>(Class178.smethod_0(21268));
-		Class49.class63_39 = Class51.smethod_1<Class63>(Class178.smethod_0(21301));
-		Class49.class63_40 = Class51.smethod_1<Class63>(Class178.smethod_0(21334));
-		Class49.class63_41 = Class51.smethod_1<Class63>(Class178.smethod_0(21367));
-		Class49.class63_42 = Class51.smethod_1<Class63>(Class178.smethod_0(21400));
-		Class49.class63_43 = Class51.smethod_1<Class63>(Class178.smethod_0(21433));
-		Class49.class63_44 = Class51.smethod_1<Class63>(Class178.smethod_0(21466));
+		Class49.class63_37 = Class51.smethod_1<Class63>("?eax@AsmJit@@3UGPReg@1@B");
+		Class49.class63_38 = Class51.smethod_1<Class63>("?ecx@AsmJit@@3UGPReg@1@B");
+		Class49.class63_39 = Class51.smethod_1<Class63>("?edx@AsmJit@@3UGPReg@1@B");
+		Class49.class63_40 = Class51.smethod_1<Class63>("?ebx@AsmJit@@3UGPReg@1@B");
+		Class49.class63_41 = Class51.smethod_1<Class63>("?esp@AsmJit@@3UGPReg@1@B");
+		Class49.class63_42 = Class51.smethod_1<Class63>("?ebp@AsmJit@@3UGPReg@1@B");
+		Class49.class63_43 = Class51.smethod_1<Class63>("?esi@AsmJit@@3UGPReg@1@B");
+		Class49.class63_44 = Class51.smethod_1<Class63>("?edi@AsmJit@@3UGPReg@1@B");
 		if (Class49.bool_0)
 		{
-			Class49.class63_45 = Class51.smethod_1<Class63>(Class178.smethod_0(21499));
-			Class49.class63_46 = Class51.smethod_1<Class63>(Class178.smethod_0(21532));
-			Class49.class63_47 = Class51.smethod_1<Class63>(Class178.smethod_0(21565));
-			Class49.class63_48 = Class51.smethod_1<Class63>(Class178.smethod_0(21602));
-			Class49.class63_49 = Class51.smethod_1<Class63>(Class178.smethod_0(21639));
-			Class49.class63_50 = Class51.smethod_1<Class63>(Class178.smethod_0(21676));
-			Class49.class63_51 = Class51.smethod_1<Class63>(Class178.smethod_0(21713));
-			Class49.class63_52 = Class51.smethod_1<Class63>(Class178.smethod_0(21750));
+			Class49.class63_45 = Class51.smethod_1<Class63>("?r8d@AsmJit@@3UGPReg@1@B");
+			Class49.class63_46 = Class51.smethod_1<Class63>("?r9d@AsmJit@@3UGPReg@1@B");
+			Class49.class63_47 = Class51.smethod_1<Class63>("?r10d@AsmJit@@3UGPReg@1@B");
+			Class49.class63_48 = Class51.smethod_1<Class63>("?r11d@AsmJit@@3UGPReg@1@B");
+			Class49.class63_49 = Class51.smethod_1<Class63>("?r12d@AsmJit@@3UGPReg@1@B");
+			Class49.class63_50 = Class51.smethod_1<Class63>("?r13d@AsmJit@@3UGPReg@1@B");
+			Class49.class63_51 = Class51.smethod_1<Class63>("?r14d@AsmJit@@3UGPReg@1@B");
+			Class49.class63_52 = Class51.smethod_1<Class63>("?r15d@AsmJit@@3UGPReg@1@B");
 		}
 		if (Class49.bool_0)
 		{
-			Class49.class63_53 = Class51.smethod_1<Class63>(Class178.smethod_0(21787));
-			Class49.class63_54 = Class51.smethod_1<Class63>(Class178.smethod_0(21820));
-			Class49.class63_55 = Class51.smethod_1<Class63>(Class178.smethod_0(21853));
-			Class49.class63_56 = Class51.smethod_1<Class63>(Class178.smethod_0(21886));
-			Class49.class63_57 = Class51.smethod_1<Class63>(Class178.smethod_0(21919));
-			Class49.class63_58 = Class51.smethod_1<Class63>(Class178.smethod_0(21952));
-			Class49.class63_59 = Class51.smethod_1<Class63>(Class178.smethod_0(21985));
-			Class49.class63_60 = Class51.smethod_1<Class63>(Class178.smethod_0(22018));
-			Class49.class63_61 = Class51.smethod_1<Class63>(Class178.smethod_0(22051));
-			Class49.class63_62 = Class51.smethod_1<Class63>(Class178.smethod_0(22084));
-			Class49.class63_63 = Class51.smethod_1<Class63>(Class178.smethod_0(22117));
-			Class49.class63_64 = Class51.smethod_1<Class63>(Class178.smethod_0(22150));
-			Class49.class63_65 = Class51.smethod_1<Class63>(Class178.smethod_0(22183));
-			Class49.class63_66 = Class51.smethod_1<Class63>(Class178.smethod_0(22216));
-			Class49.class63_67 = Class51.smethod_1<Class63>(Class178.smethod_0(22249));
-			Class49.class63_68 = Class51.smethod_1<Class63>(Class178.smethod_0(22282));
+			Class49.class63_53 = Class51.smethod_1<Class63>("?rax@AsmJit@@3UGPReg@1@B");
+			Class49.class63_54 = Class51.smethod_1<Class63>("?rcx@AsmJit@@3UGPReg@1@B");
+			Class49.class63_55 = Class51.smethod_1<Class63>("?rdx@AsmJit@@3UGPReg@1@B");
+			Class49.class63_56 = Class51.smethod_1<Class63>("?rbx@AsmJit@@3UGPReg@1@B");
+			Class49.class63_57 = Class51.smethod_1<Class63>("?rsp@AsmJit@@3UGPReg@1@B");
+			Class49.class63_58 = Class51.smethod_1<Class63>("?rbp@AsmJit@@3UGPReg@1@B");
+			Class49.class63_59 = Class51.smethod_1<Class63>("?rsi@AsmJit@@3UGPReg@1@B");
+			Class49.class63_60 = Class51.smethod_1<Class63>("?rdi@AsmJit@@3UGPReg@1@B");
+			Class49.class63_61 = Class51.smethod_1<Class63>("?r8@AsmJit@@3UGPReg@1@B");
+			Class49.class63_62 = Class51.smethod_1<Class63>("?r9@AsmJit@@3UGPReg@1@B");
+			Class49.class63_63 = Class51.smethod_1<Class63>("?r10@AsmJit@@3UGPReg@1@B");
+			Class49.class63_64 = Class51.smethod_1<Class63>("?r11@AsmJit@@3UGPReg@1@B");
+			Class49.class63_65 = Class51.smethod_1<Class63>("?r12@AsmJit@@3UGPReg@1@B");
+			Class49.class63_66 = Class51.smethod_1<Class63>("?r13@AsmJit@@3UGPReg@1@B");
+			Class49.class63_67 = Class51.smethod_1<Class63>("?r14@AsmJit@@3UGPReg@1@B");
+			Class49.class63_68 = Class51.smethod_1<Class63>("?r15@AsmJit@@3UGPReg@1@B");
 		}
-		Class49.class63_69 = Class51.smethod_1<Class63>(Class178.smethod_0(22315));
-		Class49.class63_70 = Class51.smethod_1<Class63>(Class178.smethod_0(22348));
-		Class49.class63_71 = Class51.smethod_1<Class63>(Class178.smethod_0(22381));
-		Class49.class63_72 = Class51.smethod_1<Class63>(Class178.smethod_0(22414));
-		Class49.class63_73 = Class51.smethod_1<Class63>(Class178.smethod_0(22447));
-		Class49.class63_74 = Class51.smethod_1<Class63>(Class178.smethod_0(22480));
-		Class49.class63_75 = Class51.smethod_1<Class63>(Class178.smethod_0(22513));
-		Class49.class63_76 = Class51.smethod_1<Class63>(Class178.smethod_0(22546));
-		Class49.class64_0 = Class51.smethod_1<Class64>(Class178.smethod_0(22579));
-		Class49.class64_1 = Class51.smethod_1<Class64>(Class178.smethod_0(22612));
-		Class49.class64_2 = Class51.smethod_1<Class64>(Class178.smethod_0(22645));
-		Class49.class64_3 = Class51.smethod_1<Class64>(Class178.smethod_0(22678));
-		Class49.class64_4 = Class51.smethod_1<Class64>(Class178.smethod_0(22711));
-		Class49.class64_5 = Class51.smethod_1<Class64>(Class178.smethod_0(22744));
-		Class49.class64_6 = Class51.smethod_1<Class64>(Class178.smethod_0(22777));
-		Class49.class64_7 = Class51.smethod_1<Class64>(Class178.smethod_0(22810));
-		Class49.class65_0 = Class51.smethod_1<Class65>(Class178.smethod_0(22843));
-		Class49.class65_1 = Class51.smethod_1<Class65>(Class178.smethod_0(22880));
-		Class49.class65_2 = Class51.smethod_1<Class65>(Class178.smethod_0(22917));
-		Class49.class65_3 = Class51.smethod_1<Class65>(Class178.smethod_0(22954));
-		Class49.class65_4 = Class51.smethod_1<Class65>(Class178.smethod_0(22991));
-		Class49.class65_5 = Class51.smethod_1<Class65>(Class178.smethod_0(23028));
-		Class49.class65_6 = Class51.smethod_1<Class65>(Class178.smethod_0(23065));
-		Class49.class65_7 = Class51.smethod_1<Class65>(Class178.smethod_0(23102));
+		Class49.class63_69 = Class51.smethod_1<Class63>("?nax@AsmJit@@3UGPReg@1@B");
+		Class49.class63_70 = Class51.smethod_1<Class63>("?ncx@AsmJit@@3UGPReg@1@B");
+		Class49.class63_71 = Class51.smethod_1<Class63>("?ndx@AsmJit@@3UGPReg@1@B");
+		Class49.class63_72 = Class51.smethod_1<Class63>("?nbx@AsmJit@@3UGPReg@1@B");
+		Class49.class63_73 = Class51.smethod_1<Class63>("?nsp@AsmJit@@3UGPReg@1@B");
+		Class49.class63_74 = Class51.smethod_1<Class63>("?nbp@AsmJit@@3UGPReg@1@B");
+		Class49.class63_75 = Class51.smethod_1<Class63>("?nsi@AsmJit@@3UGPReg@1@B");
+		Class49.class63_76 = Class51.smethod_1<Class63>("?ndi@AsmJit@@3UGPReg@1@B");
+		Class49.class64_0 = Class51.smethod_1<Class64>("?mm0@AsmJit@@3UMMReg@1@B");
+		Class49.class64_1 = Class51.smethod_1<Class64>("?mm1@AsmJit@@3UMMReg@1@B");
+		Class49.class64_2 = Class51.smethod_1<Class64>("?mm2@AsmJit@@3UMMReg@1@B");
+		Class49.class64_3 = Class51.smethod_1<Class64>("?mm3@AsmJit@@3UMMReg@1@B");
+		Class49.class64_4 = Class51.smethod_1<Class64>("?mm4@AsmJit@@3UMMReg@1@B");
+		Class49.class64_5 = Class51.smethod_1<Class64>("?mm5@AsmJit@@3UMMReg@1@B");
+		Class49.class64_6 = Class51.smethod_1<Class64>("?mm6@AsmJit@@3UMMReg@1@B");
+		Class49.class64_7 = Class51.smethod_1<Class64>("?mm7@AsmJit@@3UMMReg@1@B");
+		Class49.class65_0 = Class51.smethod_1<Class65>("?xmm0@AsmJit@@3UXMMReg@1@B");
+		Class49.class65_1 = Class51.smethod_1<Class65>("?xmm1@AsmJit@@3UXMMReg@1@B");
+		Class49.class65_2 = Class51.smethod_1<Class65>("?xmm2@AsmJit@@3UXMMReg@1@B");
+		Class49.class65_3 = Class51.smethod_1<Class65>("?xmm3@AsmJit@@3UXMMReg@1@B");
+		Class49.class65_4 = Class51.smethod_1<Class65>("?xmm4@AsmJit@@3UXMMReg@1@B");
+		Class49.class65_5 = Class51.smethod_1<Class65>("?xmm5@AsmJit@@3UXMMReg@1@B");
+		Class49.class65_6 = Class51.smethod_1<Class65>("?xmm6@AsmJit@@3UXMMReg@1@B");
+		Class49.class65_7 = Class51.smethod_1<Class65>("?xmm7@AsmJit@@3UXMMReg@1@B");
 		if (Class49.bool_0)
 		{
-			Class49.class65_8 = Class51.smethod_1<Class65>(Class178.smethod_0(23139));
-			Class49.class65_9 = Class51.smethod_1<Class65>(Class178.smethod_0(23176));
-			Class49.class65_10 = Class51.smethod_1<Class65>(Class178.smethod_0(23213));
-			Class49.class65_11 = Class51.smethod_1<Class65>(Class178.smethod_0(23250));
-			Class49.class65_12 = Class51.smethod_1<Class65>(Class178.smethod_0(23287));
-			Class49.class65_13 = Class51.smethod_1<Class65>(Class178.smethod_0(23324));
-			Class49.class65_14 = Class51.smethod_1<Class65>(Class178.smethod_0(23361));
-			Class49.class65_15 = Class51.smethod_1<Class65>(Class178.smethod_0(23398));
+			Class49.class65_8 = Class51.smethod_1<Class65>("?xmm8@AsmJit@@3UXMMReg@1@B");
+			Class49.class65_9 = Class51.smethod_1<Class65>("?xmm9@AsmJit@@3UXMMReg@1@B");
+			Class49.class65_10 = Class51.smethod_1<Class65>("?xmm10@AsmJit@@3UXMMReg@1@B");
+			Class49.class65_11 = Class51.smethod_1<Class65>("?xmm11@AsmJit@@3UXMMReg@1@B");
+			Class49.class65_12 = Class51.smethod_1<Class65>("?xmm12@AsmJit@@3UXMMReg@1@B");
+			Class49.class65_13 = Class51.smethod_1<Class65>("?xmm13@AsmJit@@3UXMMReg@1@B");
+			Class49.class65_14 = Class51.smethod_1<Class65>("?xmm14@AsmJit@@3UXMMReg@1@B");
+			Class49.class65_15 = Class51.smethod_1<Class65>("?xmm15@AsmJit@@3UXMMReg@1@B");
 		}
 	}
 
 	[DllImport("kernel32.dll")]
-	static extern bool Wow64SetThreadContext(IntPtr intptr_0, ref Class124.Struct53 struct53_0);
+	internal static extern bool Wow64SetThreadContext(IntPtr intptr_0, ref Class124.Struct53 struct53_0);
 
-	static Class142 smethod_307(Class154 class154_0, Class5 class5_0)
+	internal static Class142 smethod_307(Class154 class154_0, Class5 class5_0)
 	{
 		Class157 @class = class154_0.method_6().method_3().imethod_49()[14];
 		if (@class.method_0() != 0 && @class.method_2() != 0)
@@ -7188,7 +7087,7 @@ internal sealed class Class171
 		return null;
 	}
 
-	static void smethod_308(string string_0, string string_1, IntPtr intptr_0, GClass1 gclass1_0, uint uint_0)
+	internal static void smethod_308(string string_0, string string_1, IntPtr intptr_0, GClass1 gclass1_0, uint uint_0)
 	{
 		gclass1_0.method_7(string_0);
 		gclass1_0.method_9(string_1);
@@ -7197,19 +7096,19 @@ internal sealed class Class171
 	}
 
 	[DllImport("kernel32.dll", SetLastError = true)]
-	static extern bool VirtualProtectEx(IntPtr intptr_0, IntPtr intptr_1, UIntPtr uintptr_0, Class124.Enum34 enum34_0, out Class124.Enum34 enum34_1);
+	internal static extern bool VirtualProtectEx(IntPtr intptr_0, IntPtr intptr_1, UIntPtr uintptr_0, Class124.Enum34 enum34_0, out Class124.Enum34 enum34_1);
 
-	static uint smethod_309(Class166 class166_0)
+	internal static uint smethod_309(Class166 class166_0)
 	{
 		return smethod_441((BinaryReader)class166_0.class5_0);
 	}
 
-	static void smethod_310(Stream stream_0, Class154 class154_0)
+	internal static void smethod_310(Stream stream_0, Class154 class154_0)
 	{
 		smethod_76(stream_0, new Class165(class154_0));
 	}
 
-	static Class96.Class168 smethod_311(Type type_0)
+	internal static Class96.Class168 smethod_311(Type type_0)
 	{
 		int int_ = smethod_240(type_0);
 		return new Class96.Class168
@@ -7218,20 +7117,20 @@ internal sealed class Class171
 		};
 	}
 
-	static string smethod_312()
+	internal static string smethod_312()
 	{
-		string string_ = smethod_584(smethod_661(smethod_602()), Class178.smethod_0(102));
+		string string_ = smethod_584(smethod_661(smethod_602()), "settings.xml");
 		char[] array = smethod_664(smethod_663(smethod_510(smethod_662(), string_)));
 		smethod_597((Array)array);
 		return smethod_665(array);
 	}
 
-	static void smethod_313(Class53 class53_0, Class63 class63_0, Class63 class63_1)
+	internal static void smethod_313(Class53 class53_0, Class63 class63_0, Class63 class63_1)
 	{
 		smethod_136(class53_0, Enum7.const_266, (Class56)class63_0, (Class56)class63_1);
 	}
 
-	static bool smethod_314(Class59 class59_0, Class59 class59_1)
+	internal static bool smethod_314(Class59 class59_0, Class59 class59_1)
 	{
 		if (class59_0 == null && class59_1 == null)
 		{
@@ -7245,35 +7144,35 @@ internal sealed class Class171
 	}
 
 	[DllImport("kernel32.dll")]
-	static extern uint GetCurrentProcessId();
+	internal static extern uint GetCurrentProcessId();
 
-	static void smethod_315(Class53 class53_0, byte[] byte_0)
+	internal static void smethod_315(Class53 class53_0, byte[] byte_0)
 	{
 		smethod_303((long)byte_0.Length, (object)byte_0, class53_0);
 	}
 
 	[DllImport("user32.dll", CharSet = CharSet.Auto, SetLastError = true)]
-	static extern int GetWindowText(IntPtr intptr_0, StringBuilder stringBuilder_0, int int_0);
+	internal static extern int GetWindowText(IntPtr intptr_0, StringBuilder stringBuilder_0, int int_0);
 
-	static IntPtr smethod_316(Class83 class83_0, IntPtr intptr_0, IntPtr intptr_1)
+	internal static IntPtr smethod_316(Class83 class83_0, IntPtr intptr_0, IntPtr intptr_1)
 	{
 		return smethod_145(intptr_1, intptr_0, class83_0.method_17(), class83_0);
 	}
 
-	static short smethod_317(int int_0)
+	internal static short smethod_317(int int_0)
 	{
 		return (short)((Class179.Class185.byte_0[int_0 & 0xF] << 12) | (Class179.Class185.byte_0[(int_0 >> 4) & 0xF] << 8) | (Class179.Class185.byte_0[(int_0 >> 8) & 0xF] << 4) | Class179.Class185.byte_0[int_0 >> 12]);
 	}
 
 	[DllImport("kernel32.dll", SetLastError = true)]
-	static extern int ResumeThread(IntPtr intptr_0);
+	internal static extern int ResumeThread(IntPtr intptr_0);
 
-	static IntPtr smethod_318(Class113 class113_0)
+	internal static IntPtr smethod_318(Class113 class113_0)
 	{
 		return (IntPtr)class113_0.method_21<uint>(1);
 	}
 
-	static void smethod_319(Class59 class59_0, Class47 class47_0, int int_0)
+	internal static void smethod_319(Class59 class59_0, Class47 class47_0, int int_0)
 	{
 		Class63[] array = new Class63[4]
 		{
@@ -7291,7 +7190,7 @@ internal sealed class Class171
 		smethod_75(class47_0.class53_0, smethod_233(Class49.class63_57, (long)(int_0 * 8)), Class49.class63_53);
 	}
 
-	static void smethod_320(GForm0 gform0_0, string string_0, string string_1)
+	internal static void smethod_320(GForm0 gform0_0, string string_0, string string_1)
 	{
 		InjectorScrambleOptions injectorScrambleOptions_ = Class12.class12_0.class14_0.injectorScrambleOptions_0;
 		Class131 @class = new Class131();
@@ -7342,7 +7241,7 @@ internal sealed class Class171
 		}
 	}
 
-	static void smethod_321()
+	internal static void smethod_321()
 	{
 		try
 		{
@@ -7353,19 +7252,19 @@ internal sealed class Class171
 		}
 	}
 
-	static bool smethod_322(Class129 class129_0, IntPtr intptr_0)
+	internal static bool smethod_322(Class129 class129_0, IntPtr intptr_0)
 	{
 		Class129.Class130 closure8_0 = new Class129.Class130();
 		closure8_0.intptr_0 = intptr_0;
 		GClass1 gClass = smethod_42(class129_0.method_0()).FirstOrDefault((GClass1 gclass1_0) => gclass1_0.method_0() == closure8_0.intptr_0);
 		if (gClass == null)
 		{
-			throw smethod_479(Class178.smethod_0(23435));
+			throw smethod_479("Unable to find the specified module in the process.");
 		}
 		return smethod_224(class129_0, gClass);
 	}
 
-	static bool smethod_323(Class56 class56_0, Class56 class56_1)
+	internal static bool smethod_323(Class56 class56_0, Class56 class56_1)
 	{
 		if (class56_0 == null && class56_1 == null)
 		{
@@ -7379,14 +7278,14 @@ internal sealed class Class171
 	}
 
 	[DllImport("kernel32.dll")]
-	static extern bool Thread32Next(IntPtr intptr_0, ref Class124.Struct43 struct43_0);
+	internal static extern bool Thread32Next(IntPtr intptr_0, ref Class124.Struct43 struct43_0);
 
-	static Class59 smethod_324(Class58 class58_0, long long_0 = 0L)
+	internal static Class59 smethod_324(Class58 class58_0, long long_0 = 0L)
 	{
 		return smethod_160(8u, (IntPtr)long_0, class58_0);
 	}
 
-	static void smethod_325(GForm2 gform2_0)
+	internal static void smethod_325(GForm2 gform2_0)
 	{
 		Class14 class14_ = Class12.class12_0.class14_0;
 		class14_.Enum4_0 = (Enum4)smethod_669((ListControl)gform2_0.comboBox_0);
@@ -7403,7 +7302,7 @@ internal sealed class Class171
 		Class12.smethod_1();
 	}
 
-	static string smethod_326(Class77 class77_0)
+	internal static string smethod_326(Class77 class77_0)
 	{
 		int windowTextLength = GetWindowTextLength(class77_0.method_0());
 		if (windowTextLength == 0)
@@ -7418,21 +7317,21 @@ internal sealed class Class171
 		return smethod_538((object)stringBuilder);
 	}
 
-	static void smethod_327(Enum12 enum12_0, Class53 class53_0u, Class58 class58_0)
+	internal static void smethod_327(Enum12 enum12_0, Class53 class53_0, Class58 class58_0)
 	{
 		smethod_251(class58_0, enum12_0, class53_0, Enum7.const_232);
 	}
 
 	[DllImport("Kernel32.dll", SetLastError = true)]
-	static extern void ReleaseActCtx(IntPtr intptr_0);
+	internal static extern void ReleaseActCtx(IntPtr intptr_0);
 
-	static void smethod_328(Class165 class165_0)
+	internal static void smethod_328(Class165 class165_0)
 	{
 		smethod_440(class165_0.stream_0, 60L);
 		smethod_516(class165_0.binaryWriter_0, class165_0.class154_0.method_4().method_0());
 	}
 
-	static void smethod_329(Form5 form5_0)
+	internal static void smethod_329(Form5 form5_0)
 	{
 		ComponentResourceManager componentResourceManager = smethod_564(smethod_449(typeof(Form5).TypeHandle));
 		form5_0.dataGridView_0 = smethod_486();
@@ -7456,7 +7355,7 @@ internal sealed class Class171
 		smethod_683(form5_0.dataGridView_0, DataGridViewEditMode.EditProgrammatically);
 		form5_0.dataGridView_0.Location = new Point(11, 13);
 		form5_0.dataGridView_0.MultiSelect = false;
-		form5_0.dataGridView_0.Name = Class178.smethod_0(23504);
+		form5_0.dataGridView_0.Name = "processWindowDataGridView";
 		form5_0.dataGridView_0.ReadOnly = true;
 		form5_0.dataGridView_0.RowHeadersVisible = false;
 		form5_0.dataGridView_0.RowHeadersWidthSizeMode = DataGridViewRowHeadersWidthSizeMode.DisableResizing;
@@ -7466,40 +7365,40 @@ internal sealed class Class171
 		form5_0.dataGridView_0.TabIndex = 0;
 		form5_0.dataGridView_0.CellContentDoubleClick += new DataGridViewCellEventHandler(form5_0.method_5);
 		form5_0.dataGridViewImageColumn_0.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-		form5_0.dataGridViewImageColumn_0.HeaderText = Class178.smethod_0(394);
-		form5_0.dataGridViewImageColumn_0.Name = Class178.smethod_0(23541);
+		form5_0.dataGridViewImageColumn_0.HeaderText = "";
+		form5_0.dataGridViewImageColumn_0.Name = "ProcessWindowIcon";
 		form5_0.dataGridViewImageColumn_0.ReadOnly = true;
 		form5_0.dataGridViewImageColumn_0.Width = 32;
 		form5_0.dataGridViewTextBoxColumn_0.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-		form5_0.dataGridViewTextBoxColumn_0.HeaderText = Class178.smethod_0(394);
-		form5_0.dataGridViewTextBoxColumn_0.Name = Class178.smethod_0(23566);
+		form5_0.dataGridViewTextBoxColumn_0.HeaderText = "";
+		form5_0.dataGridViewTextBoxColumn_0.Name = "ProcessWindowName";
 		form5_0.dataGridViewTextBoxColumn_0.ReadOnly = true;
 		form5_0.button_0.Location = new Point(10, 223);
-		form5_0.button_0.Name = Class178.smethod_0(23591);
+		form5_0.button_0.Name = "processListButton";
 		form5_0.button_0.Size = new Size(122, 23);
 		form5_0.button_0.TabIndex = 1;
-		form5_0.button_0.Text = Class178.smethod_0(23616);
+		form5_0.button_0.Text = "Process List";
 		form5_0.button_0.UseVisualStyleBackColor = true;
 		form5_0.button_0.Click += new EventHandler(form5_0.method_4);
 		form5_0.button_1.Location = new Point(138, 223);
-		form5_0.button_1.Name = Class178.smethod_0(23633);
+		form5_0.button_1.Name = "windowListButton";
 		form5_0.button_1.Size = new Size(122, 23);
 		form5_0.button_1.TabIndex = 2;
-		form5_0.button_1.Text = Class178.smethod_0(23658);
+		form5_0.button_1.Text = "Window List";
 		form5_0.button_1.UseVisualStyleBackColor = true;
 		form5_0.button_1.Click += new EventHandler(form5_0.method_6);
 		form5_0.button_2.Location = new Point(10, 252);
-		form5_0.button_2.Name = Class178.smethod_0(23675);
+		form5_0.button_2.Name = "selectButton";
 		form5_0.button_2.Size = new Size(122, 23);
 		form5_0.button_2.TabIndex = 3;
-		form5_0.button_2.Text = Class178.smethod_0(23692);
+		form5_0.button_2.Text = "Select";
 		form5_0.button_2.UseVisualStyleBackColor = true;
 		form5_0.button_2.Click += new EventHandler(form5_0.method_3);
 		form5_0.button_3.Location = new Point(138, 252);
-		form5_0.button_3.Name = Class178.smethod_0(23701);
+		form5_0.button_3.Name = "closeButton";
 		form5_0.button_3.Size = new Size(122, 23);
 		form5_0.button_3.TabIndex = 4;
-		form5_0.button_3.Text = Class178.smethod_0(23718);
+		form5_0.button_3.Text = "Close";
 		form5_0.button_3.UseVisualStyleBackColor = true;
 		form5_0.button_3.Click += new EventHandler(form5_0.method_2);
 		form5_0.AutoScaleDimensions = new SizeF(96f, 96f);
@@ -7510,24 +7409,24 @@ internal sealed class Class171
 		form5_0.Controls.Add(form5_0.button_1);
 		form5_0.Controls.Add(form5_0.button_0);
 		form5_0.Controls.Add(form5_0.dataGridView_0);
-		form5_0.Font = new Font(Class178.smethod_0(11956), 8.25f);
+		form5_0.Font = new Font("Segoe UI", 8.25f);
 		form5_0.FormBorderStyle = FormBorderStyle.FixedToolWindow;
-		form5_0.Icon = (Icon)componentResourceManager.GetObject(Class178.smethod_0(13062));
+		form5_0.Icon = (Icon)componentResourceManager.GetObject("$this.Icon");
 		form5_0.MaximizeBox = false;
 		form5_0.MinimizeBox = false;
-		form5_0.Name = Class178.smethod_0(23727);
-		form5_0.Text = Class178.smethod_0(23616);
+		form5_0.Name = "ProcessSelectForm";
+		form5_0.Text = "Process List";
 		((ISupportInitialize)form5_0.dataGridView_0).EndInit();
 		form5_0.ResumeLayout(performLayout: false);
 	}
 
-	unsafe static IntPtr smethod_330(IntPtr intptr_0, Class86 class86_0, GClass1 gclass1_0)
+	internal unsafe static IntPtr smethod_330(IntPtr intptr_0, Class86 class86_0, GClass1 gclass1_0)
 	{
 		byte[] array = class86_0.method_10<byte>(intptr_0, 512);
-		int num = smethod_373(array, Class178.smethod_0(23752), 0);
+		int num = smethod_373(array, "A\u00B1\u0001", 0);
 		if (num == -1)
 		{
-			num = smethod_412(array, Class178.smethod_0(23761), Class178.smethod_0(23770), 0);
+			num = smethod_412(array, "L\u008DD\u0000\u0001", "xxx?x", 0);
 		}
 		if (num != -1)
 		{
@@ -7541,7 +7440,7 @@ internal sealed class Class171
 				int num2;
 				while (struct30_.pByte_0 < ptr2 && (num2 = smethod_220(ref struct30_)) > 0)
 				{
-					if (!smethod_604(struct30_.struct26_0.method_0(), Class178.smethod_0(13835)))
+					if (!smethod_604(struct30_.struct26_0.method_0(), "call "))
 					{
 						struct30_.pByte_0 += num2;
 						continue;
@@ -7557,24 +7456,24 @@ internal sealed class Class171
 				if ((ulong)(long)intPtr >= (ulong)(long)gclass1_0.method_0() && (ulong)(long)intPtr < (ulong)((long)intPtr + gclass1_0.method_4()))
 				{
 					array = class86_0.method_10<byte>(intPtr, 48);
-					num = smethod_412(array, Class178.smethod_0(23836), Class178.smethod_0(23869), 0);
+					num = smethod_412(array, "WATAUAVAWH\u0081\u00EC\u0000\u0000\u0000\u0000H\u008B\u0005", "xxxxxxxxxxxx????xxx", 0);
 					if (!Class127.bool_7 && num == -1)
 					{
-						throw smethod_503(Class178.smethod_0(14044));
+						throw smethod_503("Unable to verify the guessed function is LdrpLoadDll.");
 					}
 					return intPtr;
 				}
-				throw smethod_503(Class178.smethod_0(13929));
+				throw smethod_503("The function thought to be LdrpLoadDll is outside ntdll.dll.");
 			}
-			throw smethod_503(Class178.smethod_0(13844));
+			throw smethod_503("Unable to find call to LdrpLoadDll function inside LdrLoadDll.");
 		}
-		throw smethod_479(Class178.smethod_0(23779));
+		throw smethod_479("Unable to find signature for LdrpLoadDll.");
 	}
 
 	[DllImport("user32.dll", CharSet = CharSet.Auto, SetLastError = true)]
-	static extern int GetWindowTextLength(IntPtr intptr_0);
+	internal static extern int GetWindowTextLength(IntPtr intptr_0);
 
-	static void smethod_331(Class47 class47_0)
+	internal static void smethod_331(Class47 class47_0)
 	{
 		if (class47_0.bool_0)
 		{
@@ -7587,44 +7486,44 @@ internal sealed class Class171
 	}
 
 	[DllImport("ntdll.dll", SetLastError = true)]
-	static extern uint NtQuerySystemInformation(Class124.Enum24 enum24_0, IntPtr intptr_0, int int_0, out int int_1);
+	internal static extern uint NtQuerySystemInformation(Class124.Enum24 enum24_0, IntPtr intptr_0, int int_0, out int int_1);
 
-	static bool smethod_332(GForm0 gform0_0, string string_0, string string_1, string string_2, bool bool_0, string string_3)
+	internal static bool smethod_332(GForm0 gform0_0, string string_0, string string_1, string string_2, bool bool_0, string string_3)
 	{
 		if (bool_0)
 		{
 			if (smethod_469((IWin32Window)gform0_0, smethod_596(new string[11]
 			{
-				Class178.smethod_0(13250),
-				string_0, smethod_0(13291),
-				string_1, smethod_0(23898),
-				string_2, smethod_0(24068),
-				string_3, smethod_0(24129),
-				string_3, smethod_0(24174)
-			}), Class178.smethod_0(599), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) != DialogResult.Yes)
+				"The DLL you have selected, \"",
+				string_0, "\" requires \"",
+				string_1, "\" in order to work properly but it appears you have an incorrect version installed. In order to fix this, you need to delete \"",
+				string_2, "\" (check carefully) and then re-install the ",
+				string_3, ". Would you like to install the ",
+				string_3, " now?"
+			}), "Extreme Injector v3", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) != DialogResult.Yes)
 			{
 				return false;
 			}
 		}
 		else if (smethod_469((IWin32Window)gform0_0, smethod_596(new string[7]
 		{
-			Class178.smethod_0(13250),
-			string_0, smethod_0(13291),
-			string_1, smethod_0(24183),
-			string_3, smethod_0(24341)
-		}), Class178.smethod_0(599), MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) != DialogResult.Yes)
+			"The DLL you have selected, \"",
+			string_0, "\" requires \"",
+			string_1, "\" in order to work properly but it appears you have not installed the required files. Would you like to install the ",
+			string_3, "?"
+		}), "Extreme Injector v3", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) != DialogResult.Yes)
 		{
 			return false;
 		}
 		return true;
 	}
 
-	static uint smethod_333(Class62 class62_0)
+	internal static uint smethod_333(Class62 class62_0)
 	{
 		return smethod_187((Class56)class62_0).uint_1;
 	}
 
-	static void smethod_334(Class20 class20_0, WebResponse webResponse_0)
+	internal static void smethod_334(Class20 class20_0, WebResponse webResponse_0)
 	{
 		if (webResponse_0 is HttpWebResponse httpWebResponse_)
 		{
@@ -7633,7 +7532,7 @@ internal sealed class Class171
 		}
 	}
 
-	static bool smethod_335(string string_0, int int_0, byte[] byte_0)
+	internal static bool smethod_335(string string_0, int int_0, byte[] byte_0)
 	{
 		if (int_0 + smethod_476(string_0) > byte_0.Length)
 		{
@@ -7649,12 +7548,12 @@ internal sealed class Class171
 		return true;
 	}
 
-	static void smethod_336()
+	internal static void smethod_336()
 	{
-		smethod_34(Class178.smethod_0(24346));
+		smethod_34("SeDebugPrivilege");
 	}
 
-	static bool smethod_337(Form0 form0_0, string string_0, Enum5 enum5_0, bool bool_0)
+	internal static bool smethod_337(Form0 form0_0, string string_0, Enum5 enum5_0, bool bool_0)
 	{
 		switch (enum5_0)
 		{
@@ -7739,13 +7638,8 @@ internal sealed class Class171
 		}
 		fixed (byte* ptr2 = byte_0)
 		{
-			fixed (string text = string_0)
+			fixed (char* ptr = string_0)
 			{
-				char* ptr = (char*)(IntPtr)text;
-				if (ptr != null)
-				{
-					ptr = (char*)((byte*)ptr + smethod_475());
-				}
 				byte* ptr3 = ptr2 + int_0;
 				byte* ptr4 = ptr2 + byte_0.Length;
 				byte* ptr5 = (byte*)ptr;
@@ -7770,37 +7664,36 @@ internal sealed class Class171
 					}
 				}
 			}
-			text = null;
 		}
 		return -1;
 	}
 
-	static Class57 smethod_339(short short_0)
+	internal static Class57 smethod_339(short short_0)
 	{
 		return new Class57((IntPtr)short_0);
 	}
 
-	static string smethod_340(string string_0, Exception exception_0, bool bool_0 = true)
+	internal static string smethod_340(string string_0, Exception exception_0, bool bool_0 = true)
 	{
 		Type type_ = smethod_688(exception_0);
 		string string_ = string_0;
 		if (bool_0)
 		{
-			string_ = smethod_509(string_, Class178.smethod_0(24371));
+			string_ = smethod_509(string_, "\n\n");
 		}
-		string_ = smethod_690(string_, smethod_689(type_), Class178.smethod_0(24376), smethod_618(exception_0));
-		if (!smethod_576(string_, Class178.smethod_0(952)))
+		string_ = smethod_690(string_, smethod_689(type_), ": ", smethod_618(exception_0));
+		if (!smethod_576(string_, "."))
 		{
-			string_ = smethod_509(string_, Class178.smethod_0(952));
+			string_ = smethod_509(string_, ".");
 		}
 		if (smethod_691(exception_0) != null)
 		{
-			return smethod_340(smethod_509(string_, Class178.smethod_0(24371)), smethod_691(exception_0), bool_0: false);
+			return smethod_340(smethod_509(string_, "\n\n"), smethod_691(exception_0), bool_0: false);
 		}
 		return string_;
 	}
 
-	static void smethod_341(IntPtr intptr_0)
+	internal static void smethod_341(IntPtr intptr_0)
 	{
 		Class169.Struct63[] array = Class169.smethod_0<Class169.Struct64, Class169.Struct63>(intptr_0);
 		for (int i = 0; i < array.Length; i++)
@@ -7822,15 +7715,15 @@ internal sealed class Class171
 		}
 	}
 
-	static void smethod_342(Class53 class53_0)
+	internal static void smethod_342(Class53 class53_0)
 	{
 		smethod_31(class53_0, Enum7.const_502);
 	}
 
 	[DllImport("ntdll.dll")]
-	static extern uint RtlGetVersion(ref Class124.Struct37 struct37_0);
+	internal static extern uint RtlGetVersion(ref Class124.Struct37 struct37_0);
 
-	static bool smethod_343(Class179.Class180 class180_0)
+	internal static bool smethod_343(Class179.Class180 class180_0)
 	{
 		int num = smethod_14(class180_0.class182_0);
 		while (num >= 258)
@@ -7910,12 +7803,12 @@ internal sealed class Class171
 	}
 
 	[DllImport("ntdll.dll")]
-	static extern uint NtCreateThreadEx(out IntPtr intptr_0, uint uint_0, IntPtr intptr_1, IntPtr intptr_2, IntPtr intptr_3, IntPtr intptr_4, uint uint_1, uint uint_2, uint uint_3, uint uint_4, IntPtr intptr_5);
+	internal static extern uint NtCreateThreadEx(out IntPtr intptr_0, uint uint_0, IntPtr intptr_1, IntPtr intptr_2, IntPtr intptr_3, IntPtr intptr_4, uint uint_1, uint uint_2, uint uint_3, uint uint_4, IntPtr intptr_5);
 
 	[DllImport("shlwapi.dll", CharSet = CharSet.Unicode)]
-	static extern long StrFormatByteSize(long long_0, StringBuilder stringBuilder_0, int int_0);
+	internal static extern long StrFormatByteSize(long long_0, StringBuilder stringBuilder_0, int int_0);
 
-	static void smethod_344(bool bool_0, Class16 class16_0, bool bool_1, GForm0 gform0_0, string string_0 = null)
+	internal static void smethod_344(bool bool_0, Class16 class16_0, bool bool_1, GForm0 gform0_0, string string_0 = null)
 	{
 		if (!smethod_585(string_0))
 		{
@@ -7960,12 +7853,12 @@ internal sealed class Class171
 						bool_0,
 						smethod_542(string_0)
 					});
-					GForm0.Class21 class2 = new Class21(class16_0);
+					GForm0.Class21 class2 = new GForm0.Class21(class16_0);
 					smethod_291(class2, string_0);
 					GForm0.Class21 class3 = class2;
 					smethod_500((DataGridViewBand)smethod_499(smethod_494(gform0_0.dataGridView_0), int_), (object)class3);
 					smethod_696(smethod_561(smethod_560(smethod_499(smethod_494(gform0_0.dataGridView_0), int_)), 1), string_0);
-					smethod_696(smethod_561(smethod_560(smethod_499(smethod_494(gform0_0.dataGridView_0), int_)), 2), Class178.smethod_0(24381));
+					smethod_696(smethod_561(smethod_560(smethod_499(smethod_494(gform0_0.dataGridView_0), int_)), 2), "Advanced Options");
 					if (class16_0 == null)
 					{
 						Class12.class12_0.list_0.Add(class3.method_0());
@@ -7986,18 +7879,18 @@ internal sealed class Class171
 		{
 			if (bool_1)
 			{
-				smethod_469((IWin32Window)gform0_0, smethod_451(Class178.smethod_0(24406), smethod_542(string_0), Class178.smethod_0(24435)), Class178.smethod_0(599), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+				smethod_469((IWin32Window)gform0_0, smethod_451("The file specified (", smethod_542(string_0), ") is not a valid DLL."), "Extreme Injector v3", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 			}
 		}
 	}
 
-	static void smethod_345(bool bool_0, GForm0 gform0_0)
+	internal static void smethod_345(bool bool_0, GForm0 gform0_0)
 	{
 		if (!Class12.class12_0.class14_0.bool_1 && !Class12.class12_0.class14_0.bool_0)
 		{
 			if (bool_0)
 			{
-				smethod_698(Class178.smethod_0(24464), Class178.smethod_0(599), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+				smethod_698("Injection has completed successfully!", "Extreme Injector v3", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
 			}
 			GClass2 gclass2_ = gform0_0.gclass2_0;
 			smethod_375(gform0_0, (GClass2)null);
@@ -8012,9 +7905,9 @@ internal sealed class Class171
 		}
 	}
 
-	static void smethod_346(Class154 class154_0, string string_0, GForm0 gform0_0)
+	internal static void smethod_346(Class154 class154_0, string string_0, GForm0 gform0_0)
 	{
-		if (!smethod_629(string_0, Class178.smethod_0(24517), StringComparison.OrdinalIgnoreCase))
+		if (!smethod_629(string_0, "d3dx9_", StringComparison.OrdinalIgnoreCase))
 		{
 			return;
 		}
@@ -8046,15 +7939,15 @@ internal sealed class Class171
 				return;
 			}
 		}
-		if (smethod_332(gform0_0, class154_0.method_2(), string_0, text, bool_0: false, Class178.smethod_0(24526)))
+		if (smethod_332(gform0_0, class154_0.method_2(), string_0, text, bool_0: false, "DirectX 9 Runtime"))
 		{
 			Form3 form = new Form3();
-			smethod_29(form, Class178.smethod_0(24551), (string)null, Class178.smethod_0(24624));
+			smethod_29(form, "https://www.microsoft.com/download/details.aspx?id=35", (string)null, "dxwebsetup.exe");
 			smethod_521((Form)form);
 		}
 	}
 
-	static void smethod_347(Class56 class56_0, Enum7 enum7_0, Class53 class53_0)
+	internal static void smethod_347(Class56 class56_0, Enum7 enum7_0, Class53 class53_0)
 	{
 		if (Class49.bool_0)
 		{
@@ -8066,7 +7959,7 @@ internal sealed class Class171
 		}
 	}
 
-	static string smethod_348(Class154 class154_0, string string_0)
+	internal static string smethod_348(Class154 class154_0, string string_0)
 	{
 		Enum43 @enum = Enum43.flag_2;
 		if (Class127.bool_0 && smethod_19(class154_0))
@@ -8076,7 +7969,7 @@ internal sealed class Class171
 		return smethod_432(string_0, class154_0.method_0(), smethod_523(class154_0.method_0()), @enum, 0, Class124.intptr_0);
 	}
 
-	static void smethod_349(string[] string_0)
+	internal static void smethod_349(string[] string_0)
 	{
 		Class18.bool_0 = true;
 		char[] array = smethod_664(string_0[0]);
@@ -8094,7 +7987,7 @@ internal sealed class Class171
 		}
 	}
 
-	static Class151 smethod_350(Class154 class154_0, Class5 class5_0)
+	internal static Class151 smethod_350(Class154 class154_0, Class5 class5_0)
 	{
 		Class157 @class = class154_0.method_6().method_3().imethod_49()[0];
 		if (@class.method_0() != 0 && @class.method_2() != 0)
@@ -8114,21 +8007,21 @@ internal sealed class Class171
 		return null;
 	}
 
-	static Class154 smethod_351(byte[] byte_0, Enum39 enum39_0 = Enum39.const_0)
+	internal static Class154 smethod_351(byte[] byte_0, Enum39 enum39_0 = Enum39.const_0)
 	{
 		MemoryStream stream_ = smethod_465();
 		smethod_701((Stream)stream_, byte_0, 0, byte_0.Length);
 		smethod_440((Stream)stream_, 0L);
-		return smethod_4(stream_, bool_0: true, enum39_0);
+		return Class6.smethod_4(stream_, bool_0: true, enum39_0);
 	}
 
-	static void smethod_352(GClass3 gclass3_0)
+	internal static void smethod_352(GClass3 gclass3_0)
 	{
-		GClass1 obj = smethod_42(gclass3_0.method_19())[Class178.smethod_0(8549)] ?? throw smethod_524(Class178.smethod_0(12731));
-		GClass5 gClass = smethod_211(obj).method_8().FirstOrDefault((GClass5 gclass5_0) => GClass3.Class81.smethod_0(gclass5_0.method_0(), Class178.smethod_0(31201)));
+		GClass1 obj = smethod_42(gclass3_0.method_19())["ntdll.dll"] ?? throw smethod_524("Unable to find ntdll.dll in the specified process.");
+		GClass5 gClass = smethod_211(obj).method_8().FirstOrDefault(new Func<GClass5, bool>(GClass3.Class81.CacheSlot_GClass3_9.method_0));
 		if (gClass == null)
 		{
-			throw smethod_479(Class178.smethod_0(24645));
+			throw smethod_479("Unable to find .text section in ntdll.dll.");
 		}
 		IntPtr intPtr = obj.method_0().smethod_9(gClass.method_4());
 		byte[] byte_ = gclass3_0.method_10<byte>(intPtr, (int)gClass.method_2());
@@ -8142,10 +8035,10 @@ internal sealed class Class171
 			{
 				if (Class127.bool_6)
 				{
-					int num = smethod_373(byte_, Class178.smethod_0(24804), 0);
+					int num = smethod_373(byte_, "SVW\u008B\u00DA\u008B\u00F9P", 0);
 					if (num == -1)
 					{
-						num = smethod_373(byte_, Class178.smethod_0(24821), 0);
+						num = smethod_373(byte_, "\u008DE\u00F4\u0089U\u00F8P\u008DU\u00FC", 0);
 						if (num != -1)
 						{
 							gclass3_0.method_25(intPtr.smethod_8(num - 11));
@@ -8164,7 +8057,7 @@ internal sealed class Class171
 							gclass3_0.method_27((IntPtr)smethod_605(byte_, num + 34));
 						}
 					}
-					num = smethod_373(byte_, Class178.smethod_0(24846), 0);
+					num = smethod_373(byte_, "\u0083}\u0008\u0000\u008B5", 0);
 					if (num != -1)
 					{
 						gclass3_0.method_29(intPtr.smethod_8(num - 18));
@@ -8172,7 +8065,7 @@ internal sealed class Class171
 				}
 				else if (Class127.bool_5)
 				{
-					int num2 = smethod_373(byte_, Class178.smethod_0(24859), 0);
+					int num2 = smethod_373(byte_, "\u008B\u00FFU\u008B\u00ECQQSW\u008B}\u0008\u008DE\u00F8", 0);
 					if (num2 != -1)
 					{
 						gclass3_0.method_25(intPtr.smethod_8(num2));
@@ -8183,12 +8076,12 @@ internal sealed class Class171
 				{
 					if (Class127.bool_3 && Class127.bool_0)
 					{
-						int num3 = smethod_373(byte_, Class178.smethod_0(24947), 0);
+						int num3 = smethod_373(byte_, "\u008B\u00FFU\u008B\u00ECVj\u0001", 0);
 						if (num3 != -1)
 						{
 							gclass3_0.method_25(intPtr.smethod_8(num3));
 						}
-						num3 = smethod_412(byte_, Class178.smethod_0(24909), Class178.smethod_0(24930), 0);
+						num3 = smethod_412(byte_, "\u00FFv \u00FFv\u0018h\u0000\u0000\u0000\u0000\u00E8", "xxxxxxx????x", 0);
 						if (num3 != -1)
 						{
 							gclass3_0.method_27((IntPtr)smethod_605(byte_, num3 + 7));
@@ -8197,12 +8090,12 @@ internal sealed class Class171
 				}
 				else
 				{
-					int num4 = smethod_373(byte_, Class178.smethod_0(24892), 0);
+					int num4 = smethod_373(byte_, "\u008B\u00FFU\u008B\u00ECVh", 0);
 					if (num4 != -1)
 					{
 						gclass3_0.method_25(intPtr.smethod_8(num4));
 					}
-					num4 = smethod_412(byte_, Class178.smethod_0(24909), Class178.smethod_0(24930), 0);
+					num4 = smethod_412(byte_, "\u00FFv \u00FFv\u0018h\u0000\u0000\u0000\u0000\u00E8", "xxxxxxx????x", 0);
 					if (num4 != -1)
 					{
 						gclass3_0.method_27((IntPtr)smethod_605(byte_, num4 + 7));
@@ -8210,22 +8103,22 @@ internal sealed class Class171
 				}
 				return;
 			}
-			int num5 = smethod_373(byte_, Class178.smethod_0(24745), 0);
+			int num5 = smethod_373(byte_, "\u008DE\u00F0\u0089U\u00F8P\u008DU\u00F4", 0);
 			if (num5 != -1)
 			{
 				gclass3_0.method_25(intPtr.smethod_8(num5 - 11));
 				gclass3_0.method_27((IntPtr)smethod_605(byte_, num5 + 76));
 			}
-			else if ((num5 = smethod_373(byte_, Class178.smethod_0(24770), 0)) != -1)
+			else if ((num5 = smethod_373(byte_, "3\u00F6F;\u00C6t8", 0)) != -1)
 			{
-				int num6 = smethod_373(byte_, Class178.smethod_0(24783), 0);
+				int num6 = smethod_373(byte_, "\u008B\u00CE3u\u00FC\u0083\u00E1\u001F", 0);
 				if (num6 != -1)
 				{
 					gclass3_0.method_25(intPtr.smethod_8(num6 - 33));
 					gclass3_0.method_27((IntPtr)smethod_605(byte_, num5 - 27));
 				}
 			}
-			num5 = smethod_373(byte_, Class178.smethod_0(24732), 0);
+			num5 = smethod_373(byte_, "u$\u0085\u00F6u\u0008", 0);
 			if (num5 != -1)
 			{
 				gclass3_0.method_29(intPtr.smethod_8(num5 - 28));
@@ -8233,17 +8126,17 @@ internal sealed class Class171
 		}
 		else
 		{
-			int num7 = smethod_373(byte_, Class178.smethod_0(24702), 0);
+			int num7 = smethod_373(byte_, "SVW\u008DE\u00F8\u008B\u00FA", 0);
 			if (num7 != -1)
 			{
 				gclass3_0.method_25(intPtr.smethod_8(num7 - 8));
 			}
-			num7 = smethod_373(byte_, Class178.smethod_0(24719), 0);
+			num7 = smethod_373(byte_, "3\u00F6F;\u00C6", 0);
 			if (num7 != -1)
 			{
 				gclass3_0.method_27((IntPtr)smethod_605(byte_, num7 - 27));
 			}
-			num7 = smethod_373(byte_, Class178.smethod_0(24732), 0);
+			num7 = smethod_373(byte_, "u$\u0085\u00F6u\u0008", 0);
 			if (num7 != -1)
 			{
 				gclass3_0.method_29(intPtr.smethod_8(num7 - 28));
@@ -8253,9 +8146,9 @@ internal sealed class Class171
 
 	[DllImport("psapi.dll")]
 	[return: MarshalAs(UnmanagedType.Bool)]
-	static extern bool GetModuleInformation(IntPtr intptr_0, IntPtr intptr_1, out Class124.Struct45 struct45_0, int int_0);
+	internal static extern bool GetModuleInformation(IntPtr intptr_0, IntPtr intptr_1, out Class124.Struct45 struct45_0, int int_0);
 
-	static void smethod_353(Class56 class56_0, object[] object_0, CallingConvention callingConvention_0, Class47 class47_0)
+	internal static void smethod_353(Class56 class56_0, object[] object_0, CallingConvention callingConvention_0, Class47 class47_0)
 	{
 		bool[] array = new bool[object_0.Length];
 		if (callingConvention_0 == CallingConvention.ThisCall || callingConvention_0 == CallingConvention.FastCall)
@@ -8296,7 +8189,7 @@ internal sealed class Class171
 		}
 		if (smethod_323((Class56)@class, (Class56)null) && smethod_133((Class62)null, (Class62)class2))
 		{
-			throw smethod_479(Class178.smethod_0(24964));
+			throw smethod_479("Unknown function pointer type");
 		}
 		if (callingConvention_0 == CallingConvention.Cdecl)
 		{
@@ -8309,7 +8202,7 @@ internal sealed class Class171
 		}
 	}
 
-	static void smethod_354()
+	internal static void smethod_354()
 	{
 		try
 		{
@@ -8323,12 +8216,12 @@ internal sealed class Class171
 		}
 	}
 
-	static void smethod_355(Class53 class53_0, Class57 class57_0)
+	internal static void smethod_355(Class53 class53_0, Class57 class57_0)
 	{
 		smethod_347((Class56)class57_0, Enum7.const_502, class53_0);
 	}
 
-	unsafe static void smethod_356(long long_0, IntPtr intptr_0, byte byte_0)
+	internal unsafe static void smethod_356(long long_0, IntPtr intptr_0, byte byte_0)
 	{
 		byte* ptr = (byte*)(void*)intptr_0;
 		byte* ptr2 = ptr + long_0;
@@ -8358,7 +8251,7 @@ internal sealed class Class171
 		*ptr = byte_0;
 	}
 
-	static int smethod_357(Type type_0)
+	internal static int smethod_357(Type type_0)
 	{
 		if (smethod_631(type_0, smethod_449(typeof(Class96).TypeHandle)))
 		{
@@ -8373,26 +8266,26 @@ internal sealed class Class171
 				smethod_570(smethod_569(type_0));
 				if (Class96.dictionary_0.Count == count && Class96.dictionary_1.Count == count2)
 				{
-					throw smethod_479(smethod_571((object)Class178.smethod_0(13137), (object)type_0, (object)Class178.smethod_0(3656)));
+					throw smethod_479(smethod_571((object)"Unregistered PlatformStruct detected. (", (object)type_0, (object)")"));
 				}
 				return smethod_357(type_0);
 			}
 			return Class96.dictionary_0[type_0].Last();
 		}
-		throw smethod_479(Class178.smethod_0(25005));
+		throw smethod_479("The type must be a PlatformStruct.");
 	}
 
-	static void smethod_358(Class53 class53_0, Class63 class63_0, Class57 class57_0)
+	internal static void smethod_358(Class53 class53_0, Class63 class63_0, Class57 class57_0)
 	{
 		smethod_136(class53_0, Enum7.const_1, (Class56)class63_0, (Class56)class57_0);
 	}
 
-	static Class59 smethod_359(Class58 class58_0, long long_0 = 0L)
+	internal static Class59 smethod_359(Class58 class58_0, long long_0 = 0L)
 	{
 		return smethod_160(2u, (IntPtr)long_0, class58_0);
 	}
 
-	static void smethod_360(Class47 class47_0, Class56 class56_0, object[] object_0)
+	internal static void smethod_360(Class47 class47_0, Class56 class56_0, object[] object_0)
 	{
 		int num = ((object_0.Length > 4) ? (object_0.Length * 8) : 40);
 		Class57 @class = class56_0 as Class57;
@@ -8432,29 +8325,29 @@ internal sealed class Class171
 		}
 		if (smethod_323((Class56)@class, (Class56)null) && smethod_133((Class62)null, (Class62)class2))
 		{
-			throw smethod_479(Class178.smethod_0(24964));
+			throw smethod_479("Unknown function pointer type");
 		}
 		smethod_358(class47_0.class53_0, Class49.class63_57, smethod_166(num + 8));
 	}
 
-	static uint smethod_361(Class112 class112_0)
+	internal static uint smethod_361(Class112 class112_0)
 	{
 		return class112_0.method_21<uint>(0);
 	}
 
 	[DllImport("kernel32.dll", ExactSpelling = true, SetLastError = true)]
-	static extern IntPtr VirtualAllocEx(IntPtr intptr_0, IntPtr intptr_1, UIntPtr uintptr_0, Class124.Enum33 enum33_0, Class124.Enum34 enum34_0);
+	internal static extern IntPtr VirtualAllocEx(IntPtr intptr_0, IntPtr intptr_1, UIntPtr uintptr_0, Class124.Enum33 enum33_0, Class124.Enum34 enum34_0);
 
-	static void smethod_362(string string_0, GClass4 gclass4_0)
+	internal static void smethod_362(string string_0, GClass4 gclass4_0)
 	{
 		smethod_294(string_0, gclass4_0.class154_0);
 	}
 
-	static void smethod_363(Class89.Class172 class172_0)
+	internal static void smethod_363(Class89.Class172 class172_0)
 	{
 		if (class172_0.method_0() != null)
 		{
-			class172_0.method_0().System.IDisposable.Dispose();
+			((IDisposable)class172_0.method_0()).Dispose();
 			class172_0.method_1(null);
 		}
 		if (class172_0.method_10() != Class124.intptr_0)
@@ -8464,7 +8357,7 @@ internal sealed class Class171
 		}
 	}
 
-	static Class118 smethod_364(GClass2 gclass2_0)
+	internal static Class118 smethod_364(GClass2 gclass2_0)
 	{
 		if (!Class127.bool_0 && smethod_419(gclass2_0))
 		{
@@ -8478,22 +8371,22 @@ internal sealed class Class171
 		return null;
 	}
 
-	static ushort smethod_365(Class166 class166_0)
+	internal static ushort smethod_365(Class166 class166_0)
 	{
 		return smethod_464((BinaryReader)class166_0.class5_0);
 	}
 
-	static void smethod_366(Class53 class53_0, Class59 class59_0)
+	internal static void smethod_366(Class53 class53_0, Class59 class59_0)
 	{
 		smethod_347((Class56)class59_0, Enum7.const_463, class53_0);
 	}
 
-	static void smethod_367(Class63 class63_0, Class53 class53_0)
+	internal static void smethod_367(Class63 class63_0, Class53 class53_0)
 	{
 		smethod_347((Class56)class63_0, Enum7.const_26, class53_0);
 	}
 
-	static bool smethod_368(ref Class124.Struct54 struct54_0, IntPtr intptr_0)
+	internal static bool smethod_368(ref Class124.Struct54 struct54_0, IntPtr intptr_0)
 	{
 		IntPtr intPtr = smethod_13(ref struct54_0);
 		bool result = SetThreadContext(intptr_0, intPtr);
@@ -8502,7 +8395,7 @@ internal sealed class Class171
 		return result;
 	}
 
-	static Class57 smethod_369(uint uint_0)
+	internal static Class57 smethod_369(uint uint_0)
 	{
 		return new Class57((IntPtr)(int)uint_0, bool_0: true);
 	}
@@ -8529,7 +8422,7 @@ internal sealed class Class171
 		return false;
 	}
 
-	static void smethod_371(GClass4 gclass4_0)
+	internal static void smethod_371(GClass4 gclass4_0)
 	{
 		List<GClass5> list = gclass4_0.class154_0.method_8();
 		for (int i = 0; i < list.Count; i++)
@@ -8545,14 +8438,14 @@ internal sealed class Class171
 		}
 	}
 
-	static void smethod_372(GClass4 gclass4_0, long long_0, long long_1)
+	internal static void smethod_372(GClass4 gclass4_0, long long_0, long long_1)
 	{
 		byte[] byte_ = new byte[long_1];
 		smethod_440(gclass4_0.class154_0.method_28(), long_0);
 		smethod_520(gclass4_0.binaryWriter_0, byte_);
 	}
 
-	static int smethod_373(byte[] byte_0, string string_0, int int_0 = 0)
+	internal static int smethod_373(byte[] byte_0, string string_0, int int_0 = 0)
 	{
 		if (int_0 + smethod_476(string_0) > byte_0.Length)
 		{
@@ -8571,7 +8464,7 @@ internal sealed class Class171
 		return smethod_338(byte_0, string_0, int_0);
 	}
 
-	static bool smethod_374(GClass2 gclass2_0)
+	internal static bool smethod_374(GClass2 gclass2_0)
 	{
 		if (smethod_419(gclass2_0))
 		{
@@ -8580,7 +8473,7 @@ internal sealed class Class171
 		return false;
 	}
 
-	static void smethod_375(GForm0 gform0_0, GClass2 gclass2_0)
+	internal static void smethod_375(GForm0 gform0_0, GClass2 gclass2_0)
 	{
 		if (smethod_706((Control)gform0_0.pictureBox_0) != null)
 		{
@@ -8605,7 +8498,7 @@ internal sealed class Class171
 					smethod_446((IDisposable)icon);
 				}
 			}
-			string text = Class178.smethod_0(25054);
+			string text = "No description";
 			try
 			{
 				FileVersionInfo fileVersionInfo_ = smethod_625(gclass2_0.method_4());
@@ -8615,13 +8508,13 @@ internal sealed class Class171
 				}
 				if (smethod_476(text) > 50)
 				{
-					text = smethod_509(smethod_577(text, 0, 50), Class178.smethod_0(1864));
+					text = smethod_509(smethod_577(text, 0, 50), "...");
 				}
 			}
 			catch
 			{
 			}
-			smethod_539((Control)gform0_0.label_1, smethod_497(Class178.smethod_0(25075), (object)text, (object)gclass2_0.method_0()));
+			smethod_539((Control)gform0_0.label_1, smethod_497("{0}\nProcess ID: 0x{1:X} ({1})", (object)text, (object)gclass2_0.method_0()));
 			Class12.class12_0.string_0 = smethod_714((Control)gform0_0.textBox_0);
 			Class12.smethod_1();
 			if (!Class12.class12_0.class14_0.bool_0)
@@ -8636,16 +8529,16 @@ internal sealed class Class171
 		}
 	}
 
-	static void smethod_376(Class56.Struct12 struct12_0, Class56 class56_0)
+	internal static void smethod_376(Class56.Struct12 struct12_0, Class56 class56_0)
 	{
 		class56_0.method_1(Class56.smethod_0<Class56.Struct12, Class56.Struct6>(struct12_0));
 	}
 
 	[DllImport("Kernel32.dll", SetLastError = true)]
 	[return: MarshalAs(UnmanagedType.Bool)]
-	static extern bool ActivateActCtx(IntPtr intptr_0, out IntPtr intptr_1);
+	internal static extern bool ActivateActCtx(IntPtr intptr_0, out IntPtr intptr_1);
 
-	static void smethod_377(GClass4 gclass4_0)
+	internal static void smethod_377(GClass4 gclass4_0)
 	{
 		smethod_429(gclass4_0, 2L, 58L);
 		gclass4_0.class154_0.method_6().method_1().method_7(gclass4_0.random_0.smethod_0());
@@ -8682,7 +8575,7 @@ internal sealed class Class171
 			}
 		}
 		uint[] array = new uint[5];
-		smethod_614((Array)array, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+		smethod_614((Array)array, Class173.struct75_0);
 		uint[] array2 = array;
 		for (int i = 0; i < smethod_453(gclass4_0.random_0, 1, array2.Length); i++)
 		{
@@ -8699,7 +8592,7 @@ internal sealed class Class171
 		}
 	}
 
-	static void smethod_378(GForm0 gform0_0)
+	internal static void smethod_378(GForm0 gform0_0)
 	{
 		gform0_0.icontainer_0 = smethod_715();
 		DataGridViewCellStyle dataGridViewCellStyle = smethod_716();
@@ -8730,35 +8623,35 @@ internal sealed class Class171
 		smethod_566((Control)gform0_0.label_0, bool_0: true);
 		smethod_634((Control)gform0_0.label_0, Color.Transparent);
 		gform0_0.label_0.Location = new Point(50, 10);
-		gform0_0.label_0.Name = Class178.smethod_0(25116);
+		gform0_0.label_0.Name = "processNameLabel";
 		gform0_0.label_0.Size = new Size(80, 13);
 		gform0_0.label_0.TabIndex = 0;
-		gform0_0.label_0.Text = Class178.smethod_0(25141);
+		gform0_0.label_0.Text = "Process Name:";
 		gform0_0.textBox_0.Location = new Point(53, 26);
-		gform0_0.textBox_0.Name = Class178.smethod_0(25162);
+		gform0_0.textBox_0.Name = "processNameTextBox";
 		gform0_0.textBox_0.Size = new Size(223, 22);
 		gform0_0.textBox_0.TabIndex = 1;
 		gform0_0.textBox_0.TextChanged += new EventHandler(gform0_0.method_1);
 		gform0_0.button_0.BackColor = Color.Transparent;
 		gform0_0.button_0.Location = new Point(281, 25);
-		gform0_0.button_0.Name = Class178.smethod_0(25187);
+		gform0_0.button_0.Name = "selectProcessButton";
 		gform0_0.button_0.Size = new Size(71, 24);
 		gform0_0.button_0.TabIndex = 2;
-		gform0_0.button_0.Text = Class178.smethod_0(23692);
+		gform0_0.button_0.Text = "Select";
 		gform0_0.button_0.UseVisualStyleBackColor = false;
 		gform0_0.button_0.Click += new EventHandler(gform0_0.method_0);
 		gform0_0.pictureBox_0.BackColor = Color.Transparent;
 		gform0_0.pictureBox_0.BackgroundImageLayout = ImageLayout.Zoom;
 		gform0_0.pictureBox_0.Location = new Point(11, 16);
-		gform0_0.pictureBox_0.Name = Class178.smethod_0(25216);
+		gform0_0.pictureBox_0.Name = "processIconPictureBox";
 		gform0_0.pictureBox_0.Size = new Size(32, 32);
 		gform0_0.pictureBox_0.TabIndex = 3;
 		gform0_0.pictureBox_0.TabStop = false;
 		gform0_0.pictureBox_0.Click += new EventHandler(gform0_0.method_9);
 		gform0_0.label_1.BackColor = Color.Transparent;
-		gform0_0.label_1.Font = new Font(Class178.smethod_0(11956), 8.25f, FontStyle.Italic, GraphicsUnit.Point, 0);
+		gform0_0.label_1.Font = new Font("Segoe UI", 8.25f, FontStyle.Italic, GraphicsUnit.Point, 0);
 		gform0_0.label_1.Location = new Point(50, 51);
-		gform0_0.label_1.Name = Class178.smethod_0(25245);
+		gform0_0.label_1.Name = "processDescriptionLabel";
 		gform0_0.label_1.Size = new Size(300, 30);
 		gform0_0.label_1.TabIndex = 4;
 		gform0_0.timer_0.Interval = 250;
@@ -8771,7 +8664,7 @@ internal sealed class Class171
 		gform0_0.panel_0.Controls.Add(gform0_0.button_3);
 		gform0_0.panel_0.Controls.Add(gform0_0.button_4);
 		gform0_0.panel_0.Location = new Point(11, 90);
-		gform0_0.panel_0.Name = Class178.smethod_0(25278);
+		gform0_0.panel_0.Name = "mainPanel";
 		gform0_0.panel_0.Size = new Size(340, 125);
 		gform0_0.panel_0.TabIndex = 5;
 		gform0_0.dataGridView_0.AllowUserToAddRows = false;
@@ -8785,84 +8678,84 @@ internal sealed class Class171
 		gform0_0.dataGridView_0.EditMode = DataGridViewEditMode.EditProgrammatically;
 		gform0_0.dataGridView_0.Location = new Point(119, 9);
 		gform0_0.dataGridView_0.MultiSelect = false;
-		gform0_0.dataGridView_0.Name = Class178.smethod_0(25291);
+		gform0_0.dataGridView_0.Name = "injectDataGridView";
 		gform0_0.dataGridView_0.RowHeadersVisible = false;
 		gform0_0.dataGridView_0.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
 		gform0_0.dataGridView_0.Size = new Size(211, 106);
 		gform0_0.dataGridView_0.TabIndex = 4;
 		gform0_0.dataGridView_0.CellMouseUp += new DataGridViewCellMouseEventHandler(gform0_0.method_8);
 		gform0_0.dataGridViewCheckBoxColumn_0.AutoSizeMode = DataGridViewAutoSizeColumnMode.None;
-		gform0_0.dataGridViewCheckBoxColumn_0.HeaderText = Class178.smethod_0(394);
-		gform0_0.dataGridViewCheckBoxColumn_0.Name = Class178.smethod_0(25316);
+		gform0_0.dataGridViewCheckBoxColumn_0.HeaderText = "";
+		gform0_0.dataGridViewCheckBoxColumn_0.Name = "enableColumn";
 		gform0_0.dataGridViewCheckBoxColumn_0.Resizable = DataGridViewTriState.False;
 		gform0_0.dataGridViewCheckBoxColumn_0.Width = 25;
 		gform0_0.dataGridViewTextBoxColumn_0.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-		gform0_0.dataGridViewTextBoxColumn_0.HeaderText = Class178.smethod_0(25333);
-		gform0_0.dataGridViewTextBoxColumn_0.Name = Class178.smethod_0(25346);
+		gform0_0.dataGridViewTextBoxColumn_0.HeaderText = "DLL Name";
+		gform0_0.dataGridViewTextBoxColumn_0.Name = "dllNameColumn";
 		gform0_0.dataGridViewTextBoxColumn_0.ReadOnly = true;
 		gform0_0.dataGridViewTextBoxColumn_0.Resizable = DataGridViewTriState.True;
 		dataGridViewCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter;
-		dataGridViewCellStyle.NullValue = Class178.smethod_0(1864);
+		dataGridViewCellStyle.NullValue = "...";
 		gform0_0.dataGridViewButtonColumn_0.DefaultCellStyle = dataGridViewCellStyle;
-		gform0_0.dataGridViewButtonColumn_0.HeaderText = Class178.smethod_0(394);
-		gform0_0.dataGridViewButtonColumn_0.Name = Class178.smethod_0(25367);
-		gform0_0.dataGridViewButtonColumn_0.Text = Class178.smethod_0(394);
+		gform0_0.dataGridViewButtonColumn_0.HeaderText = "";
+		gform0_0.dataGridViewButtonColumn_0.Name = "ExportOptions";
+		gform0_0.dataGridViewButtonColumn_0.Text = "";
 		gform0_0.dataGridViewButtonColumn_0.Width = 20;
 		gform0_0.button_1.Location = new Point(11, 93);
-		gform0_0.button_1.Name = Class178.smethod_0(25388);
+		gform0_0.button_1.Name = "clearButton";
 		gform0_0.button_1.Size = new Size(98, 22);
 		gform0_0.button_1.TabIndex = 3;
-		gform0_0.button_1.Text = Class178.smethod_0(25405);
+		gform0_0.button_1.Text = "Clear";
 		gform0_0.button_1.UseVisualStyleBackColor = true;
 		gform0_0.button_1.Click += new EventHandler(gform0_0.method_4);
 		gform0_0.button_2.Location = new Point(11, 65);
-		gform0_0.button_2.Name = Class178.smethod_0(25414);
+		gform0_0.button_2.Name = "removeButton";
 		gform0_0.button_2.Size = new Size(98, 22);
 		gform0_0.button_2.TabIndex = 2;
-		gform0_0.button_2.Text = Class178.smethod_0(25431);
+		gform0_0.button_2.Text = "Remove";
 		gform0_0.button_2.UseVisualStyleBackColor = true;
 		gform0_0.button_2.Click += new EventHandler(gform0_0.method_5);
 		gform0_0.button_3.Location = new Point(11, 37);
-		gform0_0.button_3.Name = Class178.smethod_0(25440);
+		gform0_0.button_3.Name = "toggleButton";
 		gform0_0.button_3.Size = new Size(98, 22);
 		gform0_0.button_3.TabIndex = 1;
-		gform0_0.button_3.Text = Class178.smethod_0(25457);
+		gform0_0.button_3.Text = "Enable/Disable";
 		gform0_0.button_3.UseVisualStyleBackColor = true;
 		gform0_0.button_3.Click += new EventHandler(gform0_0.method_6);
 		gform0_0.button_4.Location = new Point(11, 9);
-		gform0_0.button_4.Name = Class178.smethod_0(25478);
+		gform0_0.button_4.Name = "addDLLButton";
 		gform0_0.button_4.Size = new Size(98, 22);
 		gform0_0.button_4.TabIndex = 0;
-		gform0_0.button_4.Text = Class178.smethod_0(25495);
+		gform0_0.button_4.Text = "Add DLL";
 		gform0_0.button_4.UseVisualStyleBackColor = true;
 		gform0_0.button_4.Click += new EventHandler(gform0_0.method_7);
 		gform0_0.label_2.AutoSize = true;
 		gform0_0.label_2.BackColor = Color.Transparent;
 		gform0_0.label_2.Location = new Point(20, 82);
-		gform0_0.label_2.Name = Class178.smethod_0(25508);
+		gform0_0.label_2.Name = "injectListLabel";
 		gform0_0.label_2.Size = new Size(55, 13);
 		gform0_0.label_2.TabIndex = 6;
-		gform0_0.label_2.Text = Class178.smethod_0(25529);
+		gform0_0.label_2.Text = "Inject List";
 		gform0_0.button_5.Enabled = false;
 		gform0_0.button_5.Location = new Point(252, 221);
-		gform0_0.button_5.Name = Class178.smethod_0(25546);
+		gform0_0.button_5.Name = "injectButton";
 		gform0_0.button_5.Size = new Size(98, 22);
 		gform0_0.button_5.TabIndex = 7;
-		gform0_0.button_5.Text = Class178.smethod_0(25563);
+		gform0_0.button_5.Text = "Inject";
 		gform0_0.button_5.UseVisualStyleBackColor = true;
 		gform0_0.button_5.Click += new EventHandler(gform0_0.method_13);
 		gform0_0.button_6.Location = new Point(11, 221);
-		gform0_0.button_6.Name = Class178.smethod_0(25572);
+		gform0_0.button_6.Name = "aboutButton";
 		gform0_0.button_6.Size = new Size(98, 22);
 		gform0_0.button_6.TabIndex = 8;
-		gform0_0.button_6.Text = Class178.smethod_0(25589);
+		gform0_0.button_6.Text = "About";
 		gform0_0.button_6.UseVisualStyleBackColor = true;
 		gform0_0.button_6.Click += new EventHandler(gform0_0.method_11);
 		gform0_0.button_7.Location = new Point(131, 221);
-		gform0_0.button_7.Name = Class178.smethod_0(25598);
+		gform0_0.button_7.Name = "settingsButton";
 		gform0_0.button_7.Size = new Size(98, 22);
 		gform0_0.button_7.TabIndex = 9;
-		gform0_0.button_7.Text = Class178.smethod_0(19435);
+		gform0_0.button_7.Text = "Settings";
 		gform0_0.button_7.UseVisualStyleBackColor = true;
 		gform0_0.button_7.Click += new EventHandler(gform0_0.method_12);
 		gform0_0.AutoScaleDimensions = new SizeF(96f, 96f);
@@ -8878,12 +8771,12 @@ internal sealed class Class171
 		gform0_0.Controls.Add(gform0_0.button_0);
 		gform0_0.Controls.Add(gform0_0.textBox_0);
 		gform0_0.Controls.Add(gform0_0.label_0);
-		gform0_0.Font = new Font(Class178.smethod_0(11956), 8.25f);
+		gform0_0.Font = new Font("Segoe UI", 8.25f);
 		gform0_0.FormBorderStyle = FormBorderStyle.FixedSingle;
-		gform0_0.Icon = (Icon)componentResourceManager.GetObject(Class178.smethod_0(13062));
+		gform0_0.Icon = (Icon)componentResourceManager.GetObject("$this.Icon");
 		gform0_0.MaximizeBox = false;
-		gform0_0.Name = Class178.smethod_0(25619);
-		gform0_0.Text = Class178.smethod_0(25632);
+		gform0_0.Name = "MainForm";
+		gform0_0.Text = "Extreme Injector by master131";
 		gform0_0.Load += new EventHandler(gform0_0.method_14);
 		gform0_0.Paint += new PaintEventHandler(gform0_0.method_3);
 		gform0_0.MouseUp += new MouseEventHandler(gform0_0.method_15);
@@ -8895,12 +8788,12 @@ internal sealed class Class171
 		gform0_0.PerformLayout();
 	}
 
-	static Class57 smethod_379(ushort ushort_0)
+	internal static Class57 smethod_379(ushort ushort_0)
 	{
 		return new Class57((IntPtr)ushort_0);
 	}
 
-	static int smethod_380(Class93 class93_0, GClass1 gclass1_0)
+	internal static int smethod_380(Class93 class93_0, GClass1 gclass1_0)
 	{
 		if (gclass1_0.method_10())
 		{
@@ -8910,19 +8803,19 @@ internal sealed class Class171
 	}
 
 	[DllImport("kernel32.dll")]
-	static extern int GetThreadPriority(IntPtr intptr_0);
+	internal static extern int GetThreadPriority(IntPtr intptr_0);
 
-	static Class56.Struct10 smethod_381(Class56 class56_0)
+	internal static Class56.Struct10 smethod_381(Class56 class56_0)
 	{
 		return Class56.smethod_0<Class56.Struct6, Class56.Struct10>(class56_0.method_0());
 	}
 
-	static bool smethod_382(Class137 class137_0)
+	internal static bool smethod_382(Class137 class137_0)
 	{
 		return class137_0.method_0() != null;
 	}
 
-	static void smethod_383(Class82 class82_0)
+	internal static void smethod_383(Class82 class82_0)
 	{
 		if (class82_0.method_6() != null)
 		{
@@ -8935,7 +8828,7 @@ internal sealed class Class171
 		}
 	}
 
-	static Class166 smethod_384(Class154 class154_0, Class5 class5_0)
+	internal static Class166 smethod_384(Class154 class154_0, Class5 class5_0)
 	{
 		Class157 @class = class154_0.method_6().method_3().imethod_49()[2];
 		if (@class.method_0() != 0 && @class.method_2() != 0)
@@ -8954,7 +8847,7 @@ internal sealed class Class171
 		return null;
 	}
 
-	static void smethod_385(Class47 class47_0, object object_0, int int_0)
+	internal static void smethod_385(Class47 class47_0, object object_0, int int_0)
 	{
 		if (object_0 is Class47.Class48 @class)
 		{
@@ -8976,17 +8869,17 @@ internal sealed class Class171
 		Class59 class59_ = object_0 as Class59;
 		if (!smethod_273(class59_, (Class59)null))
 		{
-			throw smethod_479(Class178.smethod_0(13555));
+			throw smethod_479("Unknown object type.");
 		}
 		smethod_319(class59_, class47_0, int_0);
 	}
 
-	static bool smethod_386(Class62 class62_0, Class62 class62_1)
+	internal static bool smethod_386(Class62 class62_0, Class62 class62_1)
 	{
 		return !smethod_133(class62_0, class62_1);
 	}
 
-	static bool smethod_387(ref Class124.Struct54 struct54_0, IntPtr intptr_0)
+	internal static bool smethod_387(ref Class124.Struct54 struct54_0, IntPtr intptr_0)
 	{
 		IntPtr intPtr = smethod_13(ref struct54_0);
 		bool threadContext_ = GetThreadContext_1(intptr_0, intPtr);
@@ -8995,7 +8888,7 @@ internal sealed class Class171
 		return threadContext_;
 	}
 
-	static byte[] smethod_388(byte[] byte_0)
+	internal static byte[] smethod_388(byte[] byte_0)
 	{
 		Assembly assembly = smethod_720();
 		Assembly assembly2 = smethod_602();
@@ -9063,10 +8956,10 @@ internal sealed class Class171
 			if (num8 == 2)
 			{
 				byte[] array4 = new byte[8];
-				smethod_614((Array)array4, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+				smethod_614((Array)array4, Class186.long_0);
 				byte[] byte_3 = array4;
 				byte[] array5 = new byte[8];
-				smethod_614((Array)array5, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+				smethod_614((Array)array5, Class186.long_1);
 				byte[] byte_4 = array5;
 				ICryptoTransform cryptoTransform = smethod_196(bool_0: true, byte_4, byte_3);
 				try
@@ -9085,10 +8978,10 @@ internal sealed class Class171
 			if (num8 == 3)
 			{
 				byte[] array6 = new byte[16];
-				smethod_614((Array)array6, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+				smethod_614((Array)array6, Class186.struct79_0);
 				byte[] byte_6 = array6;
 				byte[] array7 = new byte[16];
-				smethod_614((Array)array7, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+				smethod_614((Array)array7, Class186.struct79_1);
 				byte[] byte_7 = array7;
 				ICryptoTransform cryptoTransform2 = smethod_427(bool_0: true, byte_6, byte_7);
 				try
@@ -9109,21 +9002,21 @@ internal sealed class Class171
 		return array;
 	}
 
-	static Class59 smethod_389(long long_0, Class63 class63_0)
+	internal static Class59 smethod_389(long long_0, Class63 class63_0)
 	{
 		return smethod_425((IntPtr)long_0, 4u, class63_0);
 	}
 
 	[DllImport("ntdll.dll")]
-	static extern int RtlNtStatusToDosError(uint uint_0);
+	internal static extern int RtlNtStatusToDosError(uint uint_0);
 
-	static void smethod_390(Class179.Class181 class181_0, int int_0)
+	internal static void smethod_390(Class179.Class181 class181_0, int int_0)
 	{
 		class181_0.uint_0 >>= int_0;
 		class181_0.int_2 -= int_0;
 	}
 
-	static IntPtr smethod_391(Class53 class53_0)
+	internal static IntPtr smethod_391(Class53 class53_0)
 	{
 		if (!Class49.bool_0)
 		{
@@ -9132,7 +9025,7 @@ internal sealed class Class171
 		return Class52.smethod_20()(ref class53_0.struct18_0);
 	}
 
-	static bool smethod_392(Class5 class5_0, uint uint_0, out Class163 class163_0)
+	internal static bool smethod_392(Class5 class5_0, uint uint_0, out Class163 class163_0)
 	{
 		class163_0 = null;
 		if (uint_0 >= 112)
@@ -9187,35 +9080,35 @@ internal sealed class Class171
 	}
 
 	[DllImport("kernel32.dll", EntryPoint = "GetThreadContext")]
-	static extern bool GetThreadContext_1(IntPtr intptr_0, IntPtr intptr_1);
+	internal static extern bool GetThreadContext_1(IntPtr intptr_0, IntPtr intptr_1);
 
-	static void smethod_393(IntPtr intptr_0, Class109 class109_0)
+	internal static void smethod_393(IntPtr intptr_0, Class109 class109_0)
 	{
 		class109_0.method_18(intptr_0);
 	}
 
-	static int smethod_394(Class179.Class181 class181_0)
+	internal static int smethod_394(Class179.Class181 class181_0)
 	{
 		return class181_0.int_1 - class181_0.int_0 + (class181_0.int_2 >> 3);
 	}
 
-	static Enum14 smethod_395(Class76 class76_0)
+	internal static Enum14 smethod_395(Class76 class76_0)
 	{
 		return (Enum14)class76_0.struct39_0.uint_3;
 	}
 
 	[DllImport("kernel32.dll", EntryPoint = "WriteProcessMemory", SetLastError = true)]
-	static extern unsafe bool WriteProcessMemory_1(IntPtr intptr_0, IntPtr intptr_1, byte* pByte_0, UIntPtr uintptr_0, UIntPtr* pUintPtr_0);
+	internal static extern unsafe bool WriteProcessMemory_1(IntPtr intptr_0, IntPtr intptr_1, byte* pByte_0, UIntPtr uintptr_0, UIntPtr* pUintPtr_0);
 
 	[DllImport("user32.dll", CharSet = CharSet.Auto, SetLastError = true)]
-	static extern IntPtr SendMessageTimeout(IntPtr intptr_0, uint uint_0, UIntPtr uintptr_0, IntPtr intptr_1, Class124.Enum20 enum20_0, uint uint_1, out IntPtr intptr_2);
+	internal static extern IntPtr SendMessageTimeout(IntPtr intptr_0, uint uint_0, UIntPtr uintptr_0, IntPtr intptr_1, Class124.Enum20 enum20_0, uint uint_1, out IntPtr intptr_2);
 
-	static Class56.Struct13 smethod_396(Class56 class56_0)
+	internal static Class56.Struct13 smethod_396(Class56 class56_0)
 	{
 		return Class56.smethod_0<Class56.Struct6, Class56.Struct13>(class56_0.method_0());
 	}
 
-	static string smethod_397(Class5 class5_0)
+	internal static string smethod_397(Class5 class5_0)
 	{
 		StringBuilder stringBuilder = smethod_599();
 		try
@@ -9246,14 +9139,14 @@ internal sealed class Class171
 		}
 	}
 
-	static void smethod_398(string string_0, GForm0 gform0_0, string string_1, string string_2, string string_3)
+	internal static void smethod_398(string string_0, GForm0 gform0_0, string string_1, string string_2, string string_3)
 	{
 		switch (smethod_469((IWin32Window)gform0_0, smethod_596(new string[5]
 		{
-			Class178.smethod_0(13250),
-			string_0, smethod_0(13291),
-			string_3, smethod_0(25673)
-		}), Class178.smethod_0(599), MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation))
+			"The DLL you have selected, \"",
+			string_0, "\" requires \"",
+			string_3, "\" in order to work properly, but it appears you do not have this file on the system or have installed it incorrectly. Extreme Injector can download this file automatically for you. Click 'Yes' to do it automatically, 'No' to do it manually or 'Cancel' to ignore."
+		}), "Extreme Injector v3", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Exclamation))
 		{
 		case DialogResult.Yes:
 			if (smethod_267())
@@ -9264,17 +9157,17 @@ internal sealed class Class171
 			}
 			else
 			{
-				smethod_469((IWin32Window)gform0_0, Class178.smethod_0(26027), Class178.smethod_0(599), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+				smethod_469((IWin32Window)gform0_0, "You must restart Extreme Injector as an administrator in order to do this otherwise it will not be able to save the files properly.", "Extreme Injector v3", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 			}
 			break;
 		case DialogResult.No:
-			smethod_469((IWin32Window)gform0_0, smethod_451(Class178.smethod_0(26205), string_1, Class178.smethod_0(26318)), Class178.smethod_0(599), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			smethod_469((IWin32Window)gform0_0, smethod_451("When the page appears, download and extract the DLL files inside the ZIP file to \"", string_1, "\" (look at the path carefully)."), "Extreme Injector v3", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
 			smethod_630(string_2);
 			break;
 		}
 	}
 
-	static void smethod_399(Form4 form4_0)
+	internal static void smethod_399(Form4 form4_0)
 	{
 		form4_0.icontainer_0 = smethod_715();
 		ComponentResourceManager componentResourceManager = smethod_564(smethod_449(typeof(Form4).TypeHandle));
@@ -9309,18 +9202,18 @@ internal sealed class Class171
 		smethod_727((Control)form4_0.button_1, AnchorStyles.Bottom | AnchorStyles.Right);
 		smethod_468((Control)form4_0.button_1, bool_0: false);
 		form4_0.button_1.Location = new Point(279, 215);
-		form4_0.button_1.Name = Class178.smethod_0(26363);
+		form4_0.button_1.Name = "unloadButton";
 		form4_0.button_1.Size = new Size(97, 22);
 		form4_0.button_1.TabIndex = 14;
-		form4_0.button_1.Text = Class178.smethod_0(26380);
+		form4_0.button_1.Text = "Unload Module";
 		form4_0.button_1.UseVisualStyleBackColor = true;
 		form4_0.button_1.Click += new EventHandler(form4_0.method_9);
 		form4_0.button_0.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
 		form4_0.button_0.Location = new Point(199, 442);
-		form4_0.button_0.Name = Class178.smethod_0(26401);
+		form4_0.button_0.Name = "killButton";
 		form4_0.button_0.Size = new Size(97, 22);
 		form4_0.button_0.TabIndex = 13;
-		form4_0.button_0.Text = Class178.smethod_0(26418);
+		form4_0.button_0.Text = "Kill Process";
 		form4_0.button_0.UseVisualStyleBackColor = true;
 		form4_0.button_0.Click += new EventHandler(form4_0.method_4);
 		form4_0.dataGridView_0.AllowUserToAddRows = false;
@@ -9332,7 +9225,7 @@ internal sealed class Class171
 		form4_0.dataGridView_0.Columns.AddRange(form4_0.dataGridViewTextBoxColumn_0, form4_0.dataGridViewTextBoxColumn_1, form4_0.dataGridViewTextBoxColumn_2);
 		form4_0.dataGridView_0.Location = new Point(0, 0);
 		form4_0.dataGridView_0.MultiSelect = false;
-		form4_0.dataGridView_0.Name = Class178.smethod_0(26435);
+		form4_0.dataGridView_0.Name = "modulesDataGridView";
 		form4_0.dataGridView_0.ReadOnly = true;
 		form4_0.dataGridView_0.RowHeadersVisible = false;
 		form4_0.dataGridView_0.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
@@ -9340,36 +9233,36 @@ internal sealed class Class171
 		form4_0.dataGridView_0.TabIndex = 11;
 		form4_0.dataGridView_0.SelectionChanged += new EventHandler(form4_0.method_6);
 		form4_0.dataGridView_0.SortCompare += new DataGridViewSortCompareEventHandler(form4_0.method_7);
-		form4_0.dataGridViewTextBoxColumn_0.HeaderText = Class178.smethod_0(26464);
-		form4_0.dataGridViewTextBoxColumn_0.Name = Class178.smethod_0(26481);
+		form4_0.dataGridViewTextBoxColumn_0.HeaderText = "Module Name";
+		form4_0.dataGridViewTextBoxColumn_0.Name = "moduleNameColumn";
 		form4_0.dataGridViewTextBoxColumn_0.ReadOnly = true;
 		form4_0.dataGridViewTextBoxColumn_0.Width = 150;
-		form4_0.dataGridViewTextBoxColumn_1.HeaderText = Class178.smethod_0(26506);
-		form4_0.dataGridViewTextBoxColumn_1.Name = Class178.smethod_0(26523);
+		form4_0.dataGridViewTextBoxColumn_1.HeaderText = "Module Base";
+		form4_0.dataGridViewTextBoxColumn_1.Name = "moduleBaseColumn";
 		form4_0.dataGridViewTextBoxColumn_1.ReadOnly = true;
 		form4_0.dataGridViewTextBoxColumn_1.Width = 120;
 		form4_0.dataGridViewTextBoxColumn_2.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-		form4_0.dataGridViewTextBoxColumn_2.HeaderText = Class178.smethod_0(26548);
-		form4_0.dataGridViewTextBoxColumn_2.Name = Class178.smethod_0(26565);
+		form4_0.dataGridViewTextBoxColumn_2.HeaderText = "Module Size";
+		form4_0.dataGridViewTextBoxColumn_2.Name = "moduleSizeColumn";
 		form4_0.dataGridViewTextBoxColumn_2.ReadOnly = true;
 		form4_0.groupBox_0.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
 		form4_0.groupBox_0.Controls.Add(form4_0.label_0);
 		form4_0.groupBox_0.Controls.Add(form4_0.pictureBox_0);
 		form4_0.groupBox_0.Location = new Point(12, 12);
-		form4_0.groupBox_0.Name = Class178.smethod_0(26590);
+		form4_0.groupBox_0.Name = "processGroupBox";
 		form4_0.groupBox_0.Size = new Size(387, 154);
 		form4_0.groupBox_0.TabIndex = 10;
 		form4_0.groupBox_0.TabStop = false;
-		form4_0.groupBox_0.Text = Class178.smethod_0(26611);
+		form4_0.groupBox_0.Text = "Process";
 		form4_0.label_0.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
 		form4_0.label_0.Location = new Point(47, 21);
-		form4_0.label_0.Name = Class178.smethod_0(26624);
+		form4_0.label_0.Name = "processDetailsLabel";
 		form4_0.label_0.Size = new Size(334, 123);
 		form4_0.label_0.TabIndex = 5;
-		form4_0.label_0.Text = Class178.smethod_0(26653);
+		form4_0.label_0.Text = "Process Name";
 		form4_0.pictureBox_0.BackColor = Color.Transparent;
 		form4_0.pictureBox_0.Location = new Point(9, 21);
-		form4_0.pictureBox_0.Name = Class178.smethod_0(26670);
+		form4_0.pictureBox_0.Name = "processPictureBox";
 		form4_0.pictureBox_0.Size = new Size(32, 32);
 		form4_0.pictureBox_0.TabIndex = 4;
 		form4_0.pictureBox_0.TabStop = false;
@@ -9377,36 +9270,36 @@ internal sealed class Class171
 		form4_0.timer_0.Tick += new EventHandler(form4_0.method_5);
 		form4_0.button_2.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
 		form4_0.button_2.Location = new Point(302, 442);
-		form4_0.button_2.Name = Class178.smethod_0(23701);
+		form4_0.button_2.Name = "closeButton";
 		form4_0.button_2.Size = new Size(97, 22);
 		form4_0.button_2.TabIndex = 12;
-		form4_0.button_2.Text = Class178.smethod_0(23718);
+		form4_0.button_2.Text = "Close";
 		form4_0.button_2.UseVisualStyleBackColor = true;
 		form4_0.button_2.Click += new EventHandler(form4_0.method_3);
 		form4_0.tabControl_0.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
 		form4_0.tabControl_0.Controls.Add(form4_0.tabPage_0);
 		form4_0.tabControl_0.Controls.Add(form4_0.tabPage_1);
 		form4_0.tabControl_0.Location = new Point(12, 172);
-		form4_0.tabControl_0.Name = Class178.smethod_0(26695);
+		form4_0.tabControl_0.Name = "mainTabControl";
 		form4_0.tabControl_0.SelectedIndex = 0;
 		form4_0.tabControl_0.Size = new Size(387, 266);
 		form4_0.tabControl_0.TabIndex = 15;
 		form4_0.tabPage_0.Controls.Add(form4_0.dataGridView_0);
 		form4_0.tabPage_0.Controls.Add(form4_0.button_1);
 		form4_0.tabPage_0.Location = new Point(4, 22);
-		form4_0.tabPage_0.Name = Class178.smethod_0(26716);
+		form4_0.tabPage_0.Name = "modulesTabPage";
 		form4_0.tabPage_0.Size = new Size(379, 240);
 		form4_0.tabPage_0.TabIndex = 0;
-		form4_0.tabPage_0.Text = Class178.smethod_0(26737);
+		form4_0.tabPage_0.Text = "Modules";
 		form4_0.tabPage_0.UseVisualStyleBackColor = true;
 		form4_0.tabPage_1.Controls.Add(form4_0.button_4);
 		form4_0.tabPage_1.Controls.Add(form4_0.button_3);
 		form4_0.tabPage_1.Controls.Add(form4_0.dataGridView_1);
 		form4_0.tabPage_1.Location = new Point(4, 22);
-		form4_0.tabPage_1.Name = Class178.smethod_0(26750);
+		form4_0.tabPage_1.Name = "threadsTabPage";
 		form4_0.tabPage_1.Size = new Size(379, 240);
 		form4_0.tabPage_1.TabIndex = 1;
-		form4_0.tabPage_1.Text = Class178.smethod_0(26771);
+		form4_0.tabPage_1.Text = "Threads";
 		form4_0.tabPage_1.UseVisualStyleBackColor = true;
 		form4_0.dataGridView_1.AllowUserToAddRows = false;
 		form4_0.dataGridView_1.AllowUserToDeleteRows = false;
@@ -9417,7 +9310,7 @@ internal sealed class Class171
 		form4_0.dataGridView_1.Columns.AddRange(form4_0.dataGridViewTextBoxColumn_3, form4_0.dataGridViewTextBoxColumn_4, form4_0.dataGridViewTextBoxColumn_5);
 		form4_0.dataGridView_1.Location = new Point(0, 0);
 		form4_0.dataGridView_1.MultiSelect = false;
-		form4_0.dataGridView_1.Name = Class178.smethod_0(26784);
+		form4_0.dataGridView_1.Name = "threadsDataGridView";
 		form4_0.dataGridView_1.ReadOnly = true;
 		form4_0.dataGridView_1.RowHeadersVisible = false;
 		form4_0.dataGridView_1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
@@ -9425,32 +9318,32 @@ internal sealed class Class171
 		form4_0.dataGridView_1.TabIndex = 12;
 		form4_0.dataGridView_1.SelectionChanged += new EventHandler(form4_0.method_10);
 		form4_0.dataGridView_1.SortCompare += new DataGridViewSortCompareEventHandler(form4_0.method_7);
-		form4_0.dataGridViewTextBoxColumn_3.HeaderText = Class178.smethod_0(26813);
-		form4_0.dataGridViewTextBoxColumn_3.Name = Class178.smethod_0(26826);
+		form4_0.dataGridViewTextBoxColumn_3.HeaderText = "Thread ID";
+		form4_0.dataGridViewTextBoxColumn_3.Name = "threadIDColumn";
 		form4_0.dataGridViewTextBoxColumn_3.ReadOnly = true;
 		form4_0.dataGridViewTextBoxColumn_4.AutoSizeMode = DataGridViewAutoSizeColumnMode.Fill;
-		form4_0.dataGridViewTextBoxColumn_4.HeaderText = Class178.smethod_0(26847);
-		form4_0.dataGridViewTextBoxColumn_4.Name = Class178.smethod_0(26868);
+		form4_0.dataGridViewTextBoxColumn_4.HeaderText = "Start Address";
+		form4_0.dataGridViewTextBoxColumn_4.Name = "threadStartAddressColumn";
 		form4_0.dataGridViewTextBoxColumn_4.ReadOnly = true;
-		form4_0.dataGridViewTextBoxColumn_5.HeaderText = Class178.smethod_0(26901);
-		form4_0.dataGridViewTextBoxColumn_5.Name = Class178.smethod_0(26914);
+		form4_0.dataGridViewTextBoxColumn_5.HeaderText = "Priority";
+		form4_0.dataGridViewTextBoxColumn_5.Name = "threadStateColumn";
 		form4_0.dataGridViewTextBoxColumn_5.ReadOnly = true;
 		form4_0.button_3.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
 		form4_0.button_3.Enabled = false;
 		form4_0.button_3.Location = new Point(279, 215);
-		form4_0.button_3.Name = Class178.smethod_0(26939);
+		form4_0.button_3.Name = "resumeSuspendButton";
 		form4_0.button_3.Size = new Size(97, 22);
 		form4_0.button_3.TabIndex = 15;
-		form4_0.button_3.Text = Class178.smethod_0(12632);
+		form4_0.button_3.Text = "Suspend";
 		form4_0.button_3.UseVisualStyleBackColor = true;
 		form4_0.button_3.Click += new EventHandler(form4_0.method_11);
 		form4_0.button_4.Anchor = AnchorStyles.Bottom | AnchorStyles.Right;
 		form4_0.button_4.Enabled = false;
 		form4_0.button_4.Location = new Point(176, 215);
-		form4_0.button_4.Name = Class178.smethod_0(26968);
+		form4_0.button_4.Name = "killThreadButton";
 		form4_0.button_4.Size = new Size(97, 22);
 		form4_0.button_4.TabIndex = 16;
-		form4_0.button_4.Text = Class178.smethod_0(26993);
+		form4_0.button_4.Text = "Kill";
 		form4_0.button_4.UseVisualStyleBackColor = true;
 		form4_0.button_4.Click += new EventHandler(form4_0.method_12);
 		form4_0.AutoScaleDimensions = new SizeF(96f, 96f);
@@ -9460,13 +9353,13 @@ internal sealed class Class171
 		form4_0.Controls.Add(form4_0.button_0);
 		form4_0.Controls.Add(form4_0.button_2);
 		form4_0.Controls.Add(form4_0.groupBox_0);
-		form4_0.Font = new Font(Class178.smethod_0(11956), 8.25f);
+		form4_0.Font = new Font("Segoe UI", 8.25f);
 		form4_0.FormBorderStyle = FormBorderStyle.SizableToolWindow;
-		form4_0.Icon = (Icon)componentResourceManager.GetObject(Class178.smethod_0(13062));
+		form4_0.Icon = (Icon)componentResourceManager.GetObject("$this.Icon");
 		form4_0.MaximizeBox = false;
 		form4_0.MinimizeBox = false;
-		form4_0.Name = Class178.smethod_0(27002);
-		form4_0.Text = Class178.smethod_0(27023);
+		form4_0.Name = "ProcessInfoForm";
+		form4_0.Text = "Process Information";
 		form4_0.Load += new EventHandler(form4_0.method_8);
 		((ISupportInitialize)form4_0.dataGridView_0).EndInit();
 		form4_0.groupBox_0.ResumeLayout(performLayout: false);
@@ -9478,7 +9371,7 @@ internal sealed class Class171
 		form4_0.ResumeLayout(performLayout: false);
 	}
 
-	static long smethod_400(Stream0 stream0_0, IntPtr intptr_0)
+	internal static long smethod_400(Stream0 stream0_0, IntPtr intptr_0)
 	{
 		long num = 0L;
 		IntPtr intptr_ = intptr_0;
@@ -9492,17 +9385,17 @@ internal sealed class Class171
 	}
 
 	[DllImport("kernel32.dll", EntryPoint = "GetCurrentProcess")]
-	static extern IntPtr GetCurrentProcess_1();
+	internal static extern IntPtr GetCurrentProcess_1();
 
-	static void smethod_401()
+	internal static void smethod_401()
 	{
 		if (smethod_191(out string string_))
 		{
-			smethod_698(smethod_451(Class178.smethod_0(27052), string_, Class178.smethod_0(27125)), Class178.smethod_0(599), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			smethod_698(smethod_451("A new version of Extreme Injector has been detected (v", string_, ").\n\nTo obtain the latest version either visit the place where you downloaded the injector or head over to Github:\n\nhttps://github.com/master131/ExtremeInjector"), "Extreme Injector v3", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
 		}
 	}
 
-	static bool smethod_402(Class119 class119_0)
+	internal static bool smethod_402(Class119 class119_0)
 	{
 		if (smethod_374(class119_0.gclass2_0))
 		{
@@ -9539,17 +9432,17 @@ internal sealed class Class171
 		return false;
 	}
 
-	static bool smethod_403(bool bool_0, ulong ulong_0, Class92 class92_0, IntPtr intptr_0)
+	internal static bool smethod_403(bool bool_0, ulong ulong_0, Class92 class92_0, IntPtr intptr_0)
 	{
-		GClass1 gClass = smethod_42(class92_0.method_19())[Class178.smethod_0(8549)];
+		GClass1 gClass = smethod_42(class92_0.method_19())["ntdll.dll"];
 		if (gClass == null)
 		{
-			throw smethod_524(Class178.smethod_0(12731));
+			throw smethod_524("Unable to find ntdll.dll in the specified process.");
 		}
 		Class53 @class = new Class53();
 		if (!class92_0.method_19().method_6())
 		{
-			IntPtr intPtr = smethod_221(gClass, Class178.smethod_0(27396), bool_0: false);
+			IntPtr intPtr = smethod_221(gClass, "RtlDecodeSystemPointer", bool_0: false);
 			for (int i = 0; i < class92_0.byte_0.Length - 4; i++)
 			{
 				switch (BitConverter.ToUInt32(class92_0.byte_0, i))
@@ -9571,11 +9464,11 @@ internal sealed class Class171
 			class92_0.intptr_2 = smethod_174((Class82)class92_0, (long)class92_0.byte_0.Length, Class124.Enum34.flag_2);
 			if (class92_0.intptr_2 == IntPtr.Zero)
 			{
-				throw new AccessViolationException(Class178.smethod_0(27429));
+				throw new AccessViolationException("Unable to allocate memory for the VEH.");
 			}
 			if (!class92_0.method_16(class92_0.intptr_2, class92_0.byte_0))
 			{
-				throw new AccessViolationException(Class178.smethod_0(27482));
+				throw new AccessViolationException("Unable to write memory for the VEH.");
 			}
 		}
 		else
@@ -9585,7 +9478,7 @@ internal sealed class Class171
 				class92_0.intptr_1 = smethod_174((Class82)class92_0, 4096L, Class124.Enum34.flag_6);
 				if (class92_0.intptr_1 == IntPtr.Zero)
 				{
-					throw smethod_507(Class178.smethod_0(27339));
+					throw smethod_507("Unable to allocate memory for VEH handler.");
 				}
 			}
 			Class92.Struct70 gparam_ = class92_0.method_11<Class92.Struct70>(class92_0.intptr_1);
@@ -9656,13 +9549,13 @@ internal sealed class Class171
 		}
 		Class47 class2 = new Class47(@class, class92_0.method_19());
 		smethod_15(class2);
-		smethod_54(class2, new Class57(smethod_221(gClass, Class178.smethod_0(27531), bool_0: false)), CallingConvention.StdCall, new object[2] { 0, class92_0.intptr_2 });
+		smethod_54(class2, new Class57(smethod_221(gClass, "RtlAddVectoredExceptionHandler", bool_0: false)), CallingConvention.StdCall, new object[2] { 0, class92_0.intptr_2 });
 		class2.method_4<IntPtr>();
 		smethod_222(class2, -1);
 		return (class92_0.intptr_3 = class92_0.method_21<IntPtr>(class2)) != IntPtr.Zero;
 	}
 
-	static void smethod_404(GClass2 gclass2_0)
+	internal static void smethod_404(GClass2 gclass2_0)
 	{
 		IntPtr intPtr = smethod_245(gclass2_0, Class124.Enum32.flag_1, bool_0: false, gclass2_0.method_0());
 		if (!(intPtr == IntPtr.Zero))
@@ -9671,41 +9564,33 @@ internal sealed class Class171
 			smethod_27(gclass2_0, intPtr);
 			if (!num)
 			{
-				throw smethod_728(Class178.smethod_0(27609));
+				throw smethod_728("TerminateProcess returned FALSE.");
 			}
 			return;
 		}
-		throw smethod_479(Class178.smethod_0(27572));
+		throw smethod_479("OpenProcess returned NULL.");
 	}
 
-	static IEnumerable<string> smethod_405(string string_0, IEnumerable<Class164> ienumerable_0, Class148 class148_0)
+	internal static IEnumerable<string> smethod_405(string string_0, IEnumerable<Class164> ienumerable_0, Class148 class148_0)
 	{
-		return new Class150(-2)
+		return new Class148.Class150(-2)
 		{
 			string_2 = string_0,
 			ienumerable_1 = ienumerable_0
 		};
 	}
 
-	static Class77[] smethod_406()
+	internal static Class77[] smethod_406()
 	{
 		Class77.Class78 obj = new Class77.Class78
 		{
 			list_0 = new List<Class77>()
 		};
-		EnumWindows((Class124.Delegate46)delegate(IntPtr intptr_0, IntPtr intptr_1)
-		{
-			Class77 @class = new Class77(intptr_0);
-			if (smethod_150(@class))
-			{
-				obj.list_0.Add(@class);
-			}
-			return true;
-		}, IntPtr.Zero);
+		EnumWindows(new Class124.Delegate46(obj.method_0), IntPtr.Zero);
 		return obj.list_0.ToArray();
 	}
 
-	static void smethod_407(Class138 class138_0)
+	internal static void smethod_407(Class138 class138_0)
 	{
 		if (class138_0.long_0 < 0L || !smethod_277(class138_0.class166_0, class138_0.long_0, 16) || !smethod_257(class138_0.class166_0, class138_0.long_0))
 		{
@@ -9783,7 +9668,7 @@ internal sealed class Class171
 		}
 	}
 
-	static void smethod_408(GClass4 gclass4_0)
+	internal static void smethod_408(GClass4 gclass4_0)
 	{
 		if (gclass4_0.class154_0.method_18() != null)
 		{
@@ -9800,7 +9685,7 @@ internal sealed class Class171
 		}
 	}
 
-	static Assembly smethod_409(object object_0, ResolveEventArgs resolveEventArgs_0)
+	internal static Assembly smethod_409(object object_0, ResolveEventArgs resolveEventArgs_0)
 	{
 		Class175.Struct78 @struct = new Class175.Struct78(smethod_729(resolveEventArgs_0));
 		string string_ = @struct.method_0(bool_0: false);
@@ -9906,7 +9791,7 @@ internal sealed class Class171
 		return null;
 	}
 
-	static Class59 smethod_410(Class63 class63_0, long long_0, Class47 class47_0)
+	internal static Class59 smethod_410(Class63 class63_0, long long_0, Class47 class47_0)
 	{
 		if (class47_0.bool_0)
 		{
@@ -9916,12 +9801,12 @@ internal sealed class Class171
 		return smethod_233(class63_0, long_0);
 	}
 
-	static void smethod_411(byte byte_0, Class53 class53_0)
+	internal static void smethod_411(byte byte_0, Class53 class53_0)
 	{
 		smethod_303(1L, (object)byte_0, class53_0);
 	}
 
-	static int smethod_412(byte[] byte_0, string string_0, string string_1, int int_0 = 0)
+	internal static int smethod_412(byte[] byte_0, string string_0, string string_1, int int_0 = 0)
 	{
 		if (int_0 < byte_0.Length && smethod_476(string_0) == smethod_476(string_1) && int_0 + smethod_476(string_0) <= byte_0.Length)
 		{
@@ -9934,7 +9819,7 @@ internal sealed class Class171
 		return -1;
 	}
 
-	static void smethod_413(List<GClass4.Class132> list_0, GClass4 gclass4_0)
+	internal static void smethod_413(List<GClass4.Class132> list_0, GClass4 gclass4_0)
 	{
 		Interface2 @interface = gclass4_0.class154_0.method_6().method_3();
 		if (@interface.imethod_13() != 0)
@@ -9984,9 +9869,9 @@ internal sealed class Class171
 	}
 
 	[DllImport("kernel32.dll", EntryPoint = "ReadProcessMemory", SetLastError = true)]
-	static extern unsafe bool ReadProcessMemory_1(IntPtr intptr_0, IntPtr intptr_1, byte* pByte_0, UIntPtr uintptr_0, UIntPtr* pUintPtr_0);
+	internal static extern unsafe bool ReadProcessMemory_1(IntPtr intptr_0, IntPtr intptr_1, byte* pByte_0, UIntPtr uintptr_0, UIntPtr* pUintPtr_0);
 
-	static void smethod_414(GForm2 gform2_0)
+	internal static void smethod_414(GForm2 gform2_0)
 	{
 		Enum3 @enum = Class12.class12_0.class14_0.injectorScrambleOptions_0.Detect();
 		switch (@enum)
@@ -10003,12 +9888,12 @@ internal sealed class Class171
 		}
 	}
 
-	static Class57 smethod_415(float float_0)
+	internal static Class57 smethod_415(float float_0)
 	{
 		return new Class57((IntPtr)smethod_605(smethod_737(float_0), 0));
 	}
 
-	static bool smethod_416(Class89 class89_0, Class89.Class172 class172_0)
+	internal static bool smethod_416(Class89 class89_0, Class89.Class172 class172_0)
 	{
 		bool bool_ = (class172_0.method_8() & Class89.Enum44.flag_5) != 0;
 		if (class89_0.method_19().method_6())
@@ -10017,12 +9902,12 @@ internal sealed class Class171
 				.imethod_49()[3];
 			if (@class.method_0() != 0 && @class.method_2() != 0)
 			{
-				GClass1 gClass = smethod_42(class89_0.method_19())[Class178.smethod_0(8549)];
+				GClass1 gClass = smethod_42(class89_0.method_19())["ntdll.dll"];
 				if (gClass == null)
 				{
-					return smethod_127(class89_0, (Exception)smethod_524(Class178.smethod_0(12731)));
+					return smethod_127(class89_0, (Exception)smethod_524("Unable to find ntdll.dll in the specified process."));
 				}
-				IntPtr intptr_ = smethod_221(gClass, Class178.smethod_0(27654), bool_0: false);
+				IntPtr intptr_ = smethod_221(gClass, "RtlAddFunctionTable", bool_0: false);
 				Class47 class2 = new Class47(new Class53(), class89_0.method_19());
 				smethod_15(class2);
 				smethod_54(class2, new Class57(intptr_), CallingConvention.StdCall, new object[3]
@@ -10037,12 +9922,12 @@ internal sealed class Class171
 				{
 					if (!class89_0.method_21<bool>(class2))
 					{
-						return smethod_127(class89_0, smethod_624(Class178.smethod_0(27683)));
+						return smethod_127(class89_0, smethod_624("RtlAddFunctionTable returned NULL."));
 					}
 				}
 				catch (Exception exception_)
 				{
-					return smethod_127(class89_0, (Exception)smethod_738(Class178.smethod_0(27732), exception_));
+					return smethod_127(class89_0, (Exception)smethod_738("Unable to add function table.", exception_));
 				}
 				try
 				{
@@ -10052,13 +9937,13 @@ internal sealed class Class171
 						.imethod_29();
 					if (!smethod_403(bool_, ulong_, class92_, intptr_2))
 					{
-						return smethod_127(class89_0, smethod_624(Class178.smethod_0(27773)));
+						return smethod_127(class89_0, smethod_624("AddVectoredExceptionHandler returned NULL."));
 					}
 					return true;
 				}
 				catch (Exception exception_2)
 				{
-					return smethod_127(class89_0, smethod_525(Class178.smethod_0(27830), exception_2));
+					return smethod_127(class89_0, smethod_525("Unable to create VEH for exception handling.", exception_2));
 				}
 			}
 			return true;
@@ -10078,7 +9963,7 @@ internal sealed class Class171
 				}
 				catch (Exception exception_3)
 				{
-					return smethod_127(class89_0, smethod_525(Class178.smethod_0(27830), exception_3));
+					return smethod_127(class89_0, smethod_525("Unable to create VEH for exception handling.", exception_3));
 				}
 			}
 			return true;
@@ -10086,61 +9971,61 @@ internal sealed class Class171
 		return class89_0.method_40();
 	}
 
-	static uint smethod_417(Class113 class113_0)
+	internal static uint smethod_417(Class113 class113_0)
 	{
 		return class113_0.method_21<uint>(3);
 	}
 
-	static string smethod_418()
+	internal static string smethod_418()
 	{
 		StringBuilder stringBuilder = smethod_599();
 		int num = smethod_453(Class9.random_0, 5, 30);
 		for (int i = 0; i < num; i++)
 		{
-			smethod_534(stringBuilder, (smethod_443(Class9.random_0, 2) == 1) ? char.ToUpper(smethod_641(Class178.smethod_0(17901), smethod_443(Class9.random_0, smethod_640(Class178.smethod_0(17901))))) : smethod_641(Class178.smethod_0(17901), smethod_443(Class9.random_0, smethod_640(Class178.smethod_0(17901)))));
+			smethod_534(stringBuilder, (smethod_443(Class9.random_0, 2) == 1) ? char.ToUpper(smethod_641("abcdefghijklmnopqrstuvwxyz0123456789", smethod_443(Class9.random_0, smethod_640("abcdefghijklmnopqrstuvwxyz0123456789")))) : smethod_641("abcdefghijklmnopqrstuvwxyz0123456789", smethod_443(Class9.random_0, smethod_640("abcdefghijklmnopqrstuvwxyz0123456789"))));
 		}
 		return smethod_538((object)stringBuilder);
 	}
 
 	[DllImport("ntdll.dll", EntryPoint = "NtQueryInformationThread", SetLastError = true)]
-	static extern uint NtQueryInformationThread_1(IntPtr intptr_0, Class124.Enum25 enum25_0, out IntPtr intptr_1, int int_0, out int int_1);
+	internal static extern uint NtQueryInformationThread_1(IntPtr intptr_0, Class124.Enum25 enum25_0, out IntPtr intptr_1, int int_0, out int int_1);
 
-	static bool smethod_419(GClass2 gclass2_0)
+	internal static bool smethod_419(GClass2 gclass2_0)
 	{
 		return !gclass2_0.method_6();
 	}
 
 	[DllImport("Kernel32.dll", SetLastError = true)]
 	[return: MarshalAs(UnmanagedType.Bool)]
-	static extern bool DeactivateActCtx(int int_0, IntPtr intptr_0);
+	internal static extern bool DeactivateActCtx(int int_0, IntPtr intptr_0);
 
-	static string smethod_420(GClass4 gclass4_0)
+	internal static string smethod_420(GClass4 gclass4_0)
 	{
 		StringBuilder stringBuilder_ = smethod_599();
-		smethod_534(smethod_534(stringBuilder_, smethod_641(Class178.smethod_0(27891), smethod_443(gclass4_0.random_0, smethod_640(Class178.smethod_0(27891))))), ':');
+		smethod_534(smethod_534(stringBuilder_, smethod_641("ABCDEFGHIJKLMNOPQRSTUVWXYZ", smethod_443(gclass4_0.random_0, smethod_640("ABCDEFGHIJKLMNOPQRSTUVWXYZ")))), ':');
 		for (int i = 0; i < smethod_453(gclass4_0.random_0, 4, 8); i++)
 		{
-			smethod_537(stringBuilder_, Class178.smethod_0(27928));
+			smethod_537(stringBuilder_, "\\");
 			for (int j = 0; j < smethod_453(gclass4_0.random_0, 4, 20); j++)
 			{
-				smethod_534(stringBuilder_, smethod_641(Class178.smethod_0(17901), smethod_443(gclass4_0.random_0, smethod_640(Class178.smethod_0(17901)))));
+				smethod_534(stringBuilder_, smethod_641("abcdefghijklmnopqrstuvwxyz0123456789", smethod_443(gclass4_0.random_0, smethod_640("abcdefghijklmnopqrstuvwxyz0123456789"))));
 			}
 		}
-		return smethod_538((object)smethod_537(stringBuilder_, Class178.smethod_0(27933)));
+		return smethod_538((object)smethod_537(stringBuilder_, ".pdb"));
 	}
 
 	[DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
-	static extern IntPtr CreateActCtx(ref Class124.Struct49 struct49_0);
+	internal static extern IntPtr CreateActCtx(ref Class124.Struct49 struct49_0);
 
-	static void smethod_421(Class53 class53_0, Class63 class63_0, Class59 class59_0)
+	internal static void smethod_421(Class53 class53_0, Class63 class63_0, Class59 class59_0)
 	{
 		smethod_136(class53_0, Enum7.const_266, (Class56)class63_0, (Class56)class59_0);
 	}
 
-	static void smethod_422(GForm0 gform0_0)
+	internal static void smethod_422(GForm0 gform0_0)
 	{
 		GClass2[] array;
-		if (smethod_739(smethod_714((Control)gform0_0.textBox_0), Class178.smethod_0(952)) && (array = smethod_147(smethod_714((Control)gform0_0.textBox_0), bool_0: true)).Length != 0)
+		if (smethod_739(smethod_714((Control)gform0_0.textBox_0), ".") && (array = smethod_147(smethod_714((Control)gform0_0.textBox_0), bool_0: true)).Length != 0)
 		{
 			smethod_375(gform0_0, array[0]);
 		}
@@ -10151,9 +10036,9 @@ internal sealed class Class171
 	}
 
 	[DllImport("ntdll.dll")]
-	static extern void RtlInitUnicodeString(out Class124.Struct42 struct42_0, [MarshalAs(UnmanagedType.LPWStr)] string string_0);
+	internal static extern void RtlInitUnicodeString(out Class124.Struct42 struct42_0, [MarshalAs(UnmanagedType.LPWStr)] string string_0);
 
-	static void smethod_423(Class47.Enum6 enum6_0, Class47 class47_0, Class59 class59_0)
+	internal static void smethod_423(Class47.Enum6 enum6_0, Class47 class47_0, Class59 class59_0)
 	{
 		Class63[] array = new Class63[2]
 		{
@@ -10170,36 +10055,36 @@ internal sealed class Class171
 		}
 	}
 
-	static void smethod_424(Class56.Struct10 struct10_0, Class56 class56_0)
+	internal static void smethod_424(Class56.Struct10 struct10_0, Class56 class56_0)
 	{
 		class56_0.method_1(Class56.smethod_0<Class56.Struct10, Class56.Struct6>(struct10_0));
 	}
 
 	[DllImport("kernel32.dll", SetLastError = true)]
 	[return: MarshalAs(UnmanagedType.Bool)]
-	static extern bool CloseHandle(IntPtr intptr_0);
+	internal static extern bool CloseHandle(IntPtr intptr_0);
 
-	static Class59 smethod_425(IntPtr intptr_0, uint uint_0, Class63 class63_0)
+	internal static Class59 smethod_425(IntPtr intptr_0, uint uint_0, Class63 class63_0)
 	{
 		Class59 @class = new Class59();
 		Class52.smethod_60()(@class, class63_0, intptr_0, uint_0);
 		return @class;
 	}
 
-	static bool smethod_426(string string_0, string string_1)
+	internal static bool smethod_426(string string_0, string string_1)
 	{
-		if (!smethod_629(string_0, smethod_509(Class178.smethod_0(27942), string_1), StringComparison.OrdinalIgnoreCase) && !smethod_629(string_0, smethod_509(Class178.smethod_0(27951), string_1), StringComparison.OrdinalIgnoreCase))
+		if (!smethod_629(string_0, smethod_509("msvcr", string_1), StringComparison.OrdinalIgnoreCase) && !smethod_629(string_0, smethod_509("msvcp", string_1), StringComparison.OrdinalIgnoreCase))
 		{
 			return false;
 		}
-		if (smethod_586(string_0, Class178.smethod_0(16146), StringComparison.OrdinalIgnoreCase))
+		if (smethod_586(string_0, "d.dll", StringComparison.OrdinalIgnoreCase))
 		{
 			return true;
 		}
-		return smethod_586(string_0, Class178.smethod_0(10075), StringComparison.OrdinalIgnoreCase);
+		return smethod_586(string_0, ".dll", StringComparison.OrdinalIgnoreCase);
 	}
 
-	static ICryptoTransform smethod_427(bool bool_0, byte[] byte_0, byte[] byte_1)
+	internal static ICryptoTransform smethod_427(bool bool_0, byte[] byte_0, byte[] byte_1)
 	{
 		SymmetricAlgorithm symmetricAlgorithm = smethod_740();
 		try
@@ -10215,7 +10100,7 @@ internal sealed class Class171
 		}
 	}
 
-	static bool smethod_428(Class179.Class180 class180_0)
+	internal static bool smethod_428(Class179.Class180 class180_0)
 	{
 		switch (class180_0.int_4)
 		{
@@ -10305,9 +10190,9 @@ internal sealed class Class171
 
 	[DllImport("kernel32.dll")]
 	[return: MarshalAs(UnmanagedType.Bool)]
-	static extern bool VerifyVersionInfo([In] ref Class124.Struct37 struct37_0, uint uint_0, ulong ulong_0);
+	internal static extern bool VerifyVersionInfo([In] ref Class124.Struct37 struct37_0, uint uint_0, ulong ulong_0);
 
-	static void smethod_429(GClass4 gclass4_0, long long_0, long long_1)
+	internal static void smethod_429(GClass4 gclass4_0, long long_0, long long_1)
 	{
 		byte[] byte_ = new byte[long_1];
 		smethod_646(gclass4_0.random_0, byte_);
@@ -10316,35 +10201,35 @@ internal sealed class Class171
 	}
 
 	[DllImport("kernel32.dll")]
-	static extern bool Wow64GetThreadContext(IntPtr intptr_0, ref Class124.Struct53 struct53_0);
+	internal static extern bool Wow64GetThreadContext(IntPtr intptr_0, ref Class124.Struct53 struct53_0);
 
-	static int smethod_430(Class179.Stream1 stream1_0)
+	internal static int smethod_430(Class179.Stream1 stream1_0)
 	{
 		return smethod_741((Stream)stream1_0) | (smethod_741((Stream)stream1_0) << 8);
 	}
 
 	[DllImport("ntdll.dll")]
-	static extern uint NtSetInformationThread(IntPtr intptr_0, Class124.Enum25 enum25_0, IntPtr intptr_1, int int_0);
+	internal static extern uint NtSetInformationThread(IntPtr intptr_0, Class124.Enum25 enum25_0, IntPtr intptr_1, int int_0);
 
-	static void smethod_431(Class53 class53_0, uint uint_0)
+	internal static void smethod_431(Class53 class53_0, uint uint_0)
 	{
 		smethod_303(4L, (object)uint_0, class53_0);
 	}
 
 	[DllImport("advapi32.dll", SetLastError = true)]
-	static extern bool GetTokenInformation(IntPtr intptr_0, Class121.Enum16 enum16_0, out uint uint_0, uint uint_1, out uint uint_2);
+	internal static extern bool GetTokenInformation(IntPtr intptr_0, Class121.Enum16 enum16_0, out uint uint_0, uint uint_1, out uint uint_2);
 
-	static string smethod_432(string string_0, string string_1, string string_2, Enum43 enum43_0, int int_0, IntPtr intptr_0)
+	internal static string smethod_432(string string_0, string string_1, string string_2, Enum43 enum43_0, int int_0, IntPtr intptr_0)
 	{
 		Class169.Class170 closure8_0 = new Class169.Class170();
 		string_0 = smethod_573(string_0);
 		string_1 = (smethod_543(string_1) ? string.Empty : smethod_573(string_1));
 		closure8_0.string_0 = smethod_542(string_0);
-		if (!Class127.bool_7 && smethod_580(closure8_0.string_0, Class178.smethod_0(27960)))
+		if (!Class127.bool_7 && smethod_580(closure8_0.string_0, "ext-ms-"))
 		{
 			closure8_0.string_0 = smethod_581(closure8_0.string_0, 4);
 		}
-		KeyValuePair<string, List<string>> keyValuePair = Class169.dictionary_0.FirstOrDefault((KeyValuePair<string, List<string>> keyValuePair_0) => Class169.Class170.smethod_0(closure8_0.string_0, keyValuePair_0.Key) != -1);
+		KeyValuePair<string, List<string>> keyValuePair = Class169.dictionary_0.FirstOrDefault(new Func<KeyValuePair<string, List<string>>, bool>(closure8_0.method_0));
 		if (smethod_476(string_1) > 0 && keyValuePair.Key != null && keyValuePair.Value != null && keyValuePair.Value.Count >= 1)
 		{
 			List<string> value = keyValuePair.Value;
@@ -10382,13 +10267,13 @@ internal sealed class Class171
 		RegistryKey registryKey = null;
 		try
 		{
-			registryKey = smethod_743(Registry.LocalMachine, Class178.smethod_0(27973));
+			registryKey = smethod_743(Registry.LocalMachine, "SYSTEM\\CurrentControlSet\\Control\\Session Manager\\KnownDLLs");
 			if (registryKey != null)
 			{
 				string[] array = smethod_744(registryKey);
 				foreach (string string_3 in array)
 				{
-					if (smethod_745(registryKey, string_3) is string text && smethod_587(text, closure8_0.string_0, StringComparison.OrdinalIgnoreCase) && smethod_745(registryKey, ((enum43_0 & Enum43.flag_4) != 0) ? Class178.smethod_0(28071) : Class178.smethod_0(28054)) is string string_4)
+					if (smethod_745(registryKey, string_3) is string text && smethod_587(text, closure8_0.string_0, StringComparison.OrdinalIgnoreCase) && smethod_745(registryKey, ((enum43_0 & Enum43.flag_4) != 0) ? "DllDirectory32" : "DllDirectory") is string string_4)
 					{
 						smethod_746(registryKey);
 						return smethod_584(string_4, text);
@@ -10439,7 +10324,7 @@ internal sealed class Class171
 		{
 			return text2;
 		}
-		string text3 = smethod_636(Class178.smethod_0(28092));
+		string text3 = smethod_636("PATH");
 		if (text3 != null)
 		{
 			string[] array = smethod_730(text3, new char[1] { ';' });
@@ -10458,23 +10343,23 @@ internal sealed class Class171
 		return null;
 	}
 
-	static int smethod_433(Class53 class53_0, IntPtr intptr_0, IntPtr intptr_1)
+	internal static int smethod_433(Class53 class53_0, IntPtr intptr_0, IntPtr intptr_1)
 	{
 		if (intptr_0 == IntPtr.Zero)
 		{
-			throw smethod_748(Class178.smethod_0(28101), Class178.smethod_0(28146));
+			throw smethod_748("The value cannot be IntPtr.Zero.", "dst");
 		}
 		return (Class49.bool_0 ? Class52.smethod_26()(ref class53_0.struct18_0, intptr_0, intptr_1) : Class52.smethod_24()(ref class53_0.struct18_0, intptr_0, intptr_1)).ToInt32();
 	}
 
-	static string smethod_434(long long_0)
+	internal static string smethod_434(long long_0)
 	{
 		StringBuilder stringBuilder = smethod_540(255);
 		StrFormatByteSize(long_0, stringBuilder, smethod_541(stringBuilder));
 		return smethod_538((object)stringBuilder);
 	}
 
-	static IntPtr smethod_435(IntPtr intptr_0, Class53 class53_0, Class84 class84_0)
+	internal static IntPtr smethod_435(IntPtr intptr_0, Class53 class53_0, Class84 class84_0)
 	{
 		IntPtr intPtr = smethod_391(class53_0);
 		if (intPtr == IntPtr.Zero)
@@ -10498,7 +10383,7 @@ internal sealed class Class171
 		return intptr_0;
 	}
 
-	static bool smethod_436(ref Class158 class158_0, [Out] Class5 class5_0)
+	internal static bool smethod_436(ref Class158 class158_0, [Out] Class5 class5_0)
 	{
 		class158_0 = null;
 		if (smethod_447(smethod_463((BinaryReader)class5_0)) < 128L)
@@ -10515,7 +10400,7 @@ internal sealed class Class171
 		return false;
 	}
 
-	static IntPtr smethod_437(IntPtr intptr_0, int int_0)
+	internal static IntPtr smethod_437(IntPtr intptr_0, int int_0)
 	{
 		if (Class127.bool_0)
 		{
@@ -10524,1567 +10409,1567 @@ internal sealed class Class171
 		return (IntPtr)GetClassLong(intptr_0, int_0);
 	}
 
-	static Class57 smethod_438(double double_0)
+	internal static Class57 smethod_438(double double_0)
 	{
 		return new Class57((IntPtr)smethod_750(smethod_749(double_0), 0));
 	}
 
-	static BinaryReader smethod_439(Stream stream_0)
+	internal static BinaryReader smethod_439(Stream stream_0)
 	{
 		return new BinaryReader(stream_0);
 	}
 
-	static void smethod_440(Stream stream_0, long long_0)
+	internal static void smethod_440(Stream stream_0, long long_0)
 	{
 		stream_0.Position = long_0;
 	}
 
-	static uint smethod_441(BinaryReader binaryReader_0)
+	internal static uint smethod_441(BinaryReader binaryReader_0)
 	{
 		return binaryReader_0.ReadUInt32();
 	}
 
-	static long smethod_442(Stream stream_0)
+	internal static long smethod_442(Stream stream_0)
 	{
 		return stream_0.Position;
 	}
 
-	static int smethod_443(Random random_0, int int_0)
+	internal static int smethod_443(Random random_0, int int_0)
 	{
 		return random_0.Next(int_0);
 	}
 
-	static void smethod_444(BinaryWriter binaryWriter_0, byte byte_0)
+	internal static void smethod_444(BinaryWriter binaryWriter_0, byte byte_0)
 	{
 		binaryWriter_0.Write(byte_0);
 	}
 
-	static byte smethod_445(BinaryReader binaryReader_0)
+	internal static byte smethod_445(BinaryReader binaryReader_0)
 	{
 		return binaryReader_0.ReadByte();
 	}
 
-	static void smethod_446(IDisposable idisposable_0)
+	internal static void smethod_446(IDisposable idisposable_0)
 	{
 		idisposable_0.Dispose();
 	}
 
-	static long smethod_447(Stream stream_0)
+	internal static long smethod_447(Stream stream_0)
 	{
 		return stream_0.Length;
 	}
 
-	static byte[] smethod_448(BinaryReader binaryReader_0, int int_0)
+	internal static byte[] smethod_448(BinaryReader binaryReader_0, int int_0)
 	{
 		return binaryReader_0.ReadBytes(int_0);
 	}
 
-	static Type smethod_449(RuntimeTypeHandle runtimeTypeHandle_0)
+	internal static Type smethod_449(RuntimeTypeHandle runtimeTypeHandle_0)
 	{
 		return Type.GetTypeFromHandle(runtimeTypeHandle_0);
 	}
 
-	static int smethod_450(Type type_0)
+	internal static int smethod_450(Type type_0)
 	{
 		return Marshal.SizeOf(type_0);
 	}
 
-	static string smethod_451(string string_0, string string_1, string string_2)
+	internal static string smethod_451(string string_0, string string_1, string string_2)
 	{
 		return string_0 + string_1 + string_2;
 	}
 
-	static TypeBuilder smethod_452(ModuleBuilder moduleBuilder_0, string string_0, TypeAttributes typeAttributes_0)
+	internal static TypeBuilder smethod_452(ModuleBuilder moduleBuilder_0, string string_0, TypeAttributes typeAttributes_0)
 	{
 		return moduleBuilder_0.DefineType(string_0, typeAttributes_0);
 	}
 
-	static int smethod_453(Random random_0, int int_0, int int_1)
+	internal static int smethod_453(Random random_0, int int_0, int int_1)
 	{
 		return random_0.Next(int_0, int_1);
 	}
 
-	static MethodBuilder smethod_454(TypeBuilder typeBuilder_0, string string_0, MethodAttributes methodAttributes_0, Type type_0, Type[] type_1)
+	internal static MethodBuilder smethod_454(TypeBuilder typeBuilder_0, string string_0, MethodAttributes methodAttributes_0, Type type_0, Type[] type_1)
 	{
 		return typeBuilder_0.DefineMethod(string_0, methodAttributes_0, type_0, type_1);
 	}
 
-	static ILGenerator smethod_455(MethodBuilder methodBuilder_0)
+	internal static ILGenerator smethod_455(MethodBuilder methodBuilder_0)
 	{
 		return methodBuilder_0.GetILGenerator();
 	}
 
-	static bool smethod_456(Type type_0, Type type_1)
+	internal static bool smethod_456(Type type_0, Type type_1)
 	{
 		return type_0 != type_1;
 	}
 
-	static LocalBuilder smethod_457(ILGenerator ilgenerator_0, Type type_0)
+	internal static LocalBuilder smethod_457(ILGenerator ilgenerator_0, Type type_0)
 	{
 		return ilgenerator_0.DeclareLocal(type_0);
 	}
 
-	static void smethod_458(ILGenerator ilgenerator_0, OpCode opCode_0, LocalBuilder localBuilder_0)
+	internal static void smethod_458(ILGenerator ilgenerator_0, OpCode opCode_0, LocalBuilder localBuilder_0)
 	{
 		ilgenerator_0.Emit(opCode_0, localBuilder_0);
 	}
 
-	static void smethod_459(ILGenerator ilgenerator_0, OpCode opCode_0, Type type_0)
+	internal static void smethod_459(ILGenerator ilgenerator_0, OpCode opCode_0, Type type_0)
 	{
 		ilgenerator_0.Emit(opCode_0, type_0);
 	}
 
-	static void smethod_460(ILGenerator ilgenerator_0, OpCode opCode_0)
+	internal static void smethod_460(ILGenerator ilgenerator_0, OpCode opCode_0)
 	{
 		ilgenerator_0.Emit(opCode_0);
 	}
 
-	static bool smethod_461(Type type_0, Type type_1)
+	internal static bool smethod_461(Type type_0, Type type_1)
 	{
 		return type_0 == type_1;
 	}
 
-	static FieldBuilder smethod_462(TypeBuilder typeBuilder_0, string string_0, Type type_0, FieldAttributes fieldAttributes_0)
+	internal static FieldBuilder smethod_462(TypeBuilder typeBuilder_0, string string_0, Type type_0, FieldAttributes fieldAttributes_0)
 	{
 		return typeBuilder_0.DefineField(string_0, type_0, fieldAttributes_0);
 	}
 
-	static Stream smethod_463(BinaryReader binaryReader_0)
+	internal static Stream smethod_463(BinaryReader binaryReader_0)
 	{
 		return binaryReader_0.BaseStream;
 	}
 
-	static ushort smethod_464(BinaryReader binaryReader_0)
+	internal static ushort smethod_464(BinaryReader binaryReader_0)
 	{
 		return binaryReader_0.ReadUInt16();
 	}
 
-	static MemoryStream smethod_465()
+	internal static MemoryStream smethod_465()
 	{
 		return new MemoryStream();
 	}
 
-	static byte[] smethod_466(MemoryStream memoryStream_0)
+	internal static byte[] smethod_466(MemoryStream memoryStream_0)
 	{
 		return memoryStream_0.ToArray();
 	}
 
-	static void smethod_467(System.Windows.Forms.Timer timer_0)
+	internal static void smethod_467(System.Windows.Forms.Timer timer_0)
 	{
 		timer_0.Stop();
 	}
 
-	static void smethod_468(Control control_0, bool bool_0)
+	internal static void smethod_468(Control control_0, bool bool_0)
 	{
 		control_0.Enabled = bool_0;
 	}
 
-	static DialogResult smethod_469(IWin32Window iwin32Window_0, string string_0, string string_1, MessageBoxButtons messageBoxButtons_0, MessageBoxIcon messageBoxIcon_0)
+	internal static DialogResult smethod_469(IWin32Window iwin32Window_0, string string_0, string string_1, MessageBoxButtons messageBoxButtons_0, MessageBoxIcon messageBoxIcon_0)
 	{
 		return MessageBox.Show(iwin32Window_0, string_0, string_1, messageBoxButtons_0, messageBoxIcon_0);
 	}
 
-	static bool smethod_470(WaitCallback waitCallback_0)
+	internal static bool smethod_470(WaitCallback waitCallback_0)
 	{
 		return ThreadPool.QueueUserWorkItem(waitCallback_0);
 	}
 
-	static int smethod_471(object object_0)
+	internal static int smethod_471(object object_0)
 	{
 		return Marshal.SizeOf(object_0);
 	}
 
-	static Icon smethod_472(IntPtr intptr_0)
+	internal static Icon smethod_472(IntPtr intptr_0)
 	{
 		return Icon.FromHandle(intptr_0);
 	}
 
-	static object smethod_473(Icon icon_0)
+	internal static object smethod_473(Icon icon_0)
 	{
 		return icon_0.Clone();
 	}
 
-	static IntPtr smethod_474(int int_0)
+	internal static IntPtr smethod_474(int int_0)
 	{
 		return Marshal.AllocHGlobal(int_0);
 	}
 
-	static int smethod_475()
+	internal static int smethod_475()
 	{
 		return RuntimeHelpers.OffsetToStringData;
 	}
 
-	static int smethod_476(string string_0)
+	internal static int smethod_476(string string_0)
 	{
 		return string_0.Length;
 	}
 
-	static bool smethod_477(Type type_0, Type type_1)
+	internal static bool smethod_477(Type type_0, Type type_1)
 	{
 		return type_0.IsAssignableFrom(type_1);
 	}
 
-	static Type smethod_478(Type type_0)
+	internal static Type smethod_478(Type type_0)
 	{
 		return Enum.GetUnderlyingType(type_0);
 	}
 
-	static InvalidOperationException smethod_479(string string_0)
+	internal static InvalidOperationException smethod_479(string string_0)
 	{
 		return new InvalidOperationException(string_0);
 	}
 
-	static void smethod_480(IntPtr intptr_0)
+	internal static void smethod_480(IntPtr intptr_0)
 	{
 		Marshal.FreeHGlobal(intptr_0);
 	}
 
-	static object smethod_481(IntPtr intptr_0, Type type_0)
+	internal static object smethod_481(IntPtr intptr_0, Type type_0)
 	{
 		return Marshal.PtrToStructure(intptr_0, type_0);
 	}
 
-	static GroupBox smethod_482()
+	internal static GroupBox smethod_482()
 	{
 		return new GroupBox();
 	}
 
-	static Button smethod_483()
+	internal static Button smethod_483()
 	{
 		return new Button();
 	}
 
-	static TextBox smethod_484()
+	internal static TextBox smethod_484()
 	{
 		return new TextBox();
 	}
 
-	static ComboBox smethod_485()
+	internal static ComboBox smethod_485()
 	{
 		return new ComboBox();
 	}
 
-	static DataGridView smethod_486()
+	internal static DataGridView smethod_486()
 	{
 		return new DataGridView();
 	}
 
-	static DataGridViewTextBoxColumn smethod_487()
+	internal static DataGridViewTextBoxColumn smethod_487()
 	{
 		return new DataGridViewTextBoxColumn();
 	}
 
-	static System.Windows.Forms.Label smethod_488()
+	internal static System.Windows.Forms.Label smethod_488()
 	{
 		return new System.Windows.Forms.Label();
 	}
 
-	static void smethod_489(Control control_0)
+	internal static void smethod_489(Control control_0)
 	{
 		control_0.SuspendLayout();
 	}
 
-	static void smethod_490(ISupportInitialize isupportInitialize_0)
+	internal static void smethod_490(ISupportInitialize isupportInitialize_0)
 	{
 		isupportInitialize_0.BeginInit();
 	}
 
-	static void smethod_491(Control control_0)
+	internal static void smethod_491(Control control_0)
 	{
 		control_0.SuspendLayout();
 	}
 
-	static Control.ControlCollection smethod_492(Control control_0)
+	internal static Control.ControlCollection smethod_492(Control control_0)
 	{
 		return control_0.Controls;
 	}
 
-	static void smethod_493(Control.ControlCollection controlCollection_0, Control control_0)
+	internal static void smethod_493(Control.ControlCollection controlCollection_0, Control control_0)
 	{
 		controlCollection_0.Add(control_0);
 	}
 
-	static DataGridViewRowCollection smethod_494(DataGridView dataGridView_0)
+	internal static DataGridViewRowCollection smethod_494(DataGridView dataGridView_0)
 	{
 		return dataGridView_0.Rows;
 	}
 
-	static void smethod_495(DataGridViewRowCollection dataGridViewRowCollection_0)
+	internal static void smethod_495(DataGridViewRowCollection dataGridViewRowCollection_0)
 	{
 		dataGridViewRowCollection_0.Clear();
 	}
 
-	static Bitmap smethod_496(int int_0, int int_1)
+	internal static Bitmap smethod_496(int int_0, int int_1)
 	{
 		return new Bitmap(int_0, int_1);
 	}
 
-	static string smethod_497(string string_0, object object_0, object object_1)
+	internal static string smethod_497(string string_0, object object_0, object object_1)
 	{
 		return string.Format(string_0, object_0, object_1);
 	}
 
-	static int smethod_498(DataGridViewRowCollection dataGridViewRowCollection_0, object[] object_0)
+	internal static int smethod_498(DataGridViewRowCollection dataGridViewRowCollection_0, object[] object_0)
 	{
 		return dataGridViewRowCollection_0.Add(object_0);
 	}
 
-	static DataGridViewRow smethod_499(DataGridViewRowCollection dataGridViewRowCollection_0, int int_0)
+	internal static DataGridViewRow smethod_499(DataGridViewRowCollection dataGridViewRowCollection_0, int int_0)
 	{
 		return dataGridViewRowCollection_0[int_0];
 	}
 
-	static void smethod_500(DataGridViewBand dataGridViewBand_0, object object_0)
+	internal static void smethod_500(DataGridViewBand dataGridViewBand_0, object object_0)
 	{
 		dataGridViewBand_0.Tag = object_0;
 	}
 
-	static int smethod_501(DataGridViewRowCollection dataGridViewRowCollection_0)
+	internal static int smethod_501(DataGridViewRowCollection dataGridViewRowCollection_0)
 	{
 		return dataGridViewRowCollection_0.Count;
 	}
 
-	static void smethod_502(DataGridViewBand dataGridViewBand_0, bool bool_0)
+	internal static void smethod_502(DataGridViewBand dataGridViewBand_0, bool bool_0)
 	{
 		dataGridViewBand_0.Selected = bool_0;
 	}
 
-	static MissingMethodException smethod_503(string string_0)
+	internal static MissingMethodException smethod_503(string string_0)
 	{
 		return new MissingMethodException(string_0);
 	}
 
-	static string smethod_504()
+	internal static string smethod_504()
 	{
 		return Path.GetTempFileName();
 	}
 
-	static void smethod_505(string string_0, byte[] byte_0)
+	internal static void smethod_505(string string_0, byte[] byte_0)
 	{
 		File.WriteAllBytes(string_0, byte_0);
 	}
 
-	static void smethod_506(string string_0)
+	internal static void smethod_506(string string_0)
 	{
 		File.Delete(string_0);
 	}
 
-	static AccessViolationException smethod_507(string string_0)
+	internal static AccessViolationException smethod_507(string string_0)
 	{
 		return new AccessViolationException(string_0);
 	}
 
-	static Encoding smethod_508()
+	internal static Encoding smethod_508()
 	{
 		return Encoding.Unicode;
 	}
 
-	static string smethod_509(string string_0, string string_1)
+	internal static string smethod_509(string string_0, string string_1)
 	{
 		return string_0 + string_1;
 	}
 
-	static byte[] smethod_510(Encoding encoding_0, string string_0)
+	internal static byte[] smethod_510(Encoding encoding_0, string string_0)
 	{
 		return encoding_0.GetBytes(string_0);
 	}
 
-	static bool smethod_511(IEnumerator ienumerator_0)
+	internal static bool smethod_511(IEnumerator ienumerator_0)
 	{
 		return ienumerator_0.MoveNext();
 	}
 
-	static FileStream smethod_512(string string_0, FileMode fileMode_0, FileAccess fileAccess_0, FileShare fileShare_0)
+	internal static FileStream smethod_512(string string_0, FileMode fileMode_0, FileAccess fileAccess_0, FileShare fileShare_0)
 	{
 		return new FileStream(string_0, fileMode_0, fileAccess_0, fileShare_0);
 	}
 
-	static MissingFieldException smethod_513(string string_0)
+	internal static MissingFieldException smethod_513(string string_0)
 	{
 		return new MissingFieldException(string_0);
 	}
 
-	static Encoding smethod_514()
+	internal static Encoding smethod_514()
 	{
 		return Encoding.ASCII;
 	}
 
-	static BinaryWriter smethod_515(Stream stream_0)
+	internal static BinaryWriter smethod_515(Stream stream_0)
 	{
 		return new BinaryWriter(stream_0);
 	}
 
-	static void smethod_516(BinaryWriter binaryWriter_0, uint uint_0)
+	internal static void smethod_516(BinaryWriter binaryWriter_0, uint uint_0)
 	{
 		binaryWriter_0.Write(uint_0);
 	}
 
-	static char smethod_517(string string_0, int int_0)
+	internal static char smethod_517(string string_0, int int_0)
 	{
 		return string_0[int_0];
 	}
 
-	static void smethod_518(BinaryWriter binaryWriter_0, int int_0)
+	internal static void smethod_518(BinaryWriter binaryWriter_0, int int_0)
 	{
 		binaryWriter_0.Write(int_0);
 	}
 
-	static int smethod_519(Random random_0)
+	internal static int smethod_519(Random random_0)
 	{
 		return random_0.Next();
 	}
 
-	static void smethod_520(BinaryWriter binaryWriter_0, byte[] byte_0)
+	internal static void smethod_520(BinaryWriter binaryWriter_0, byte[] byte_0)
 	{
 		binaryWriter_0.Write(byte_0);
 	}
 
-	static DialogResult smethod_521(Form form_0)
+	internal static DialogResult smethod_521(Form form_0)
 	{
 		return form_0.ShowDialog();
 	}
 
-	static void smethod_522(Array array_0, int int_0, Array array_1, int int_1, int int_2)
+	internal static void smethod_522(Array array_0, int int_0, Array array_1, int int_1, int int_2)
 	{
 		Array.Copy(array_0, int_0, array_1, int_1, int_2);
 	}
 
-	static string smethod_523(string string_0)
+	internal static string smethod_523(string string_0)
 	{
 		return Path.GetDirectoryName(string_0);
 	}
 
-	static FileNotFoundException smethod_524(string string_0)
+	internal static FileNotFoundException smethod_524(string string_0)
 	{
 		return new FileNotFoundException(string_0);
 	}
 
-	static Exception smethod_525(string string_0, Exception exception_0)
+	internal static Exception smethod_525(string string_0, Exception exception_0)
 	{
 		return new Exception(string_0, exception_0);
 	}
 
-	static void smethod_526(Stream stream_0, long long_0)
+	internal static void smethod_526(Stream stream_0, long long_0)
 	{
 		stream_0.SetLength(long_0);
 	}
 
-	static InvalidOperationException smethod_527()
+	internal static InvalidOperationException smethod_527()
 	{
 		return new InvalidOperationException();
 	}
 
-	static StringBuilder smethod_528(string string_0)
+	internal static StringBuilder smethod_528(string string_0)
 	{
 		return new StringBuilder(string_0);
 	}
 
-	static Assembly smethod_529(Type type_0)
+	internal static Assembly smethod_529(Type type_0)
 	{
 		return type_0.Assembly;
 	}
 
-	static AssemblyName smethod_530(Assembly assembly_0)
+	internal static AssemblyName smethod_530(Assembly assembly_0)
 	{
 		return assembly_0.GetName();
 	}
 
-	static Version smethod_531(AssemblyName assemblyName_0)
+	internal static Version smethod_531(AssemblyName assemblyName_0)
 	{
 		return assemblyName_0.Version;
 	}
 
-	static int smethod_532(Version version_0)
+	internal static int smethod_532(Version version_0)
 	{
 		return version_0.Major;
 	}
 
-	static StringBuilder smethod_533(StringBuilder stringBuilder_0, int int_0)
+	internal static StringBuilder smethod_533(StringBuilder stringBuilder_0, int int_0)
 	{
 		return stringBuilder_0.Append(int_0);
 	}
 
-	static StringBuilder smethod_534(StringBuilder stringBuilder_0, char char_0)
+	internal static StringBuilder smethod_534(StringBuilder stringBuilder_0, char char_0)
 	{
 		return stringBuilder_0.Append(char_0);
 	}
 
-	static int smethod_535(Version version_0)
+	internal static int smethod_535(Version version_0)
 	{
 		return version_0.Minor;
 	}
 
-	static int smethod_536(Version version_0)
+	internal static int smethod_536(Version version_0)
 	{
 		return version_0.Build;
 	}
 
-	static StringBuilder smethod_537(StringBuilder stringBuilder_0, string string_0)
+	internal static StringBuilder smethod_537(StringBuilder stringBuilder_0, string string_0)
 	{
 		return stringBuilder_0.Append(string_0);
 	}
 
-	static string smethod_538(object object_0)
+	internal static string smethod_538(object object_0)
 	{
 		return object_0.ToString();
 	}
 
-	static void smethod_539(Control control_0, string string_0)
+	internal static void smethod_539(Control control_0, string string_0)
 	{
 		control_0.Text = string_0;
 	}
 
-	static StringBuilder smethod_540(int int_0)
+	internal static StringBuilder smethod_540(int int_0)
 	{
 		return new StringBuilder(int_0);
 	}
 
-	static int smethod_541(StringBuilder stringBuilder_0)
+	internal static int smethod_541(StringBuilder stringBuilder_0)
 	{
 		return stringBuilder_0.Capacity;
 	}
 
-	static string smethod_542(string string_0)
+	internal static string smethod_542(string string_0)
 	{
 		return Path.GetFileName(string_0);
 	}
 
-	static bool smethod_543(string string_0)
+	internal static bool smethod_543(string string_0)
 	{
 		return string.IsNullOrEmpty(string_0);
 	}
 
-	static DataGridViewSelectedRowCollection smethod_544(DataGridView dataGridView_0)
+	internal static DataGridViewSelectedRowCollection smethod_544(DataGridView dataGridView_0)
 	{
 		return dataGridView_0.SelectedRows;
 	}
 
-	static DataGridViewRow smethod_545(DataGridViewSelectedRowCollection dataGridViewSelectedRowCollection_0, int int_0)
+	internal static DataGridViewRow smethod_545(DataGridViewSelectedRowCollection dataGridViewSelectedRowCollection_0, int int_0)
 	{
 		return dataGridViewSelectedRowCollection_0[int_0];
 	}
 
-	static object smethod_546(DataGridViewBand dataGridViewBand_0)
+	internal static object smethod_546(DataGridViewBand dataGridViewBand_0)
 	{
 		return dataGridViewBand_0.Tag;
 	}
 
-	static string smethod_547(Encoding encoding_0, byte[] byte_0)
+	internal static string smethod_547(Encoding encoding_0, byte[] byte_0)
 	{
 		return encoding_0.GetString(byte_0);
 	}
 
-	static object smethod_548(ResourceManager resourceManager_0, string string_0, CultureInfo cultureInfo_0)
+	internal static object smethod_548(ResourceManager resourceManager_0, string string_0, CultureInfo cultureInfo_0)
 	{
 		return resourceManager_0.GetObject(string_0, cultureInfo_0);
 	}
 
-	static Bitmap smethod_549(Icon icon_0)
+	internal static Bitmap smethod_549(Icon icon_0)
 	{
 		return icon_0.ToBitmap();
 	}
 
-	static Graphics smethod_550(Image image_0)
+	internal static Graphics smethod_550(Image image_0)
 	{
 		return Graphics.FromImage(image_0);
 	}
 
-	static void smethod_551(Graphics graphics_0, InterpolationMode interpolationMode_0)
+	internal static void smethod_551(Graphics graphics_0, InterpolationMode interpolationMode_0)
 	{
 		graphics_0.InterpolationMode = interpolationMode_0;
 	}
 
-	static int smethod_552(Image image_0)
+	internal static int smethod_552(Image image_0)
 	{
 		return image_0.Width;
 	}
 
-	static int smethod_553(Image image_0)
+	internal static int smethod_553(Image image_0)
 	{
 		return image_0.Height;
 	}
 
-	static void smethod_554(Graphics graphics_0, Image image_0, int int_0, int int_1, int int_2, int int_3)
+	internal static void smethod_554(Graphics graphics_0, Image image_0, int int_0, int int_1, int int_2, int int_3)
 	{
 		graphics_0.DrawImage(image_0, int_0, int_1, int_2, int_3);
 	}
 
-	static UnauthorizedAccessException smethod_555(string string_0)
+	internal static UnauthorizedAccessException smethod_555(string string_0)
 	{
 		return new UnauthorizedAccessException(string_0);
 	}
 
-	static void smethod_556(Control control_0, object object_0)
+	internal static void smethod_556(Control control_0, object object_0)
 	{
 		control_0.Tag = object_0;
 	}
 
-	static void smethod_557(CheckBox checkBox_0, EventHandler eventHandler_0)
+	internal static void smethod_557(CheckBox checkBox_0, EventHandler eventHandler_0)
 	{
 		checkBox_0.CheckedChanged += eventHandler_0;
 	}
 
-	static object smethod_558(FieldInfo fieldInfo_0, object object_0)
+	internal static object smethod_558(FieldInfo fieldInfo_0, object object_0)
 	{
 		return fieldInfo_0.GetValue(object_0);
 	}
 
-	static void smethod_559(CheckBox checkBox_0, bool bool_0)
+	internal static void smethod_559(CheckBox checkBox_0, bool bool_0)
 	{
 		checkBox_0.Checked = bool_0;
 	}
 
-	static DataGridViewCellCollection smethod_560(DataGridViewRow dataGridViewRow_0)
+	internal static DataGridViewCellCollection smethod_560(DataGridViewRow dataGridViewRow_0)
 	{
 		return dataGridViewRow_0.Cells;
 	}
 
-	static DataGridViewCell smethod_561(DataGridViewCellCollection dataGridViewCellCollection_0, int int_0)
+	internal static DataGridViewCell smethod_561(DataGridViewCellCollection dataGridViewCellCollection_0, int int_0)
 	{
 		return dataGridViewCellCollection_0[int_0];
 	}
 
-	static object smethod_562(DataGridViewCell dataGridViewCell_0)
+	internal static object smethod_562(DataGridViewCell dataGridViewCell_0)
 	{
 		return dataGridViewCell_0.Value;
 	}
 
-	static void smethod_563(DataGridViewCell dataGridViewCell_0, object object_0)
+	internal static void smethod_563(DataGridViewCell dataGridViewCell_0, object object_0)
 	{
 		dataGridViewCell_0.Value = object_0;
 	}
 
-	static ComponentResourceManager smethod_564(Type type_0)
+	internal static ComponentResourceManager smethod_564(Type type_0)
 	{
 		return new ComponentResourceManager(type_0);
 	}
 
-	static ProgressBar smethod_565()
+	internal static ProgressBar smethod_565()
 	{
 		return new ProgressBar();
 	}
 
-	static void smethod_566(Control control_0, bool bool_0)
+	internal static void smethod_566(Control control_0, bool bool_0)
 	{
 		control_0.AutoSize = bool_0;
 	}
 
-	static Font smethod_567(string string_0, float float_0)
+	internal static Font smethod_567(string string_0, float float_0)
 	{
 		return new Font(string_0, float_0);
 	}
 
-	static void smethod_568(Control control_0, Font font_0)
+	internal static void smethod_568(Control control_0, Font font_0)
 	{
 		control_0.Font = font_0;
 	}
 
-	static RuntimeTypeHandle smethod_569(Type type_0)
+	internal static RuntimeTypeHandle smethod_569(Type type_0)
 	{
 		return type_0.TypeHandle;
 	}
 
-	static void smethod_570(RuntimeTypeHandle runtimeTypeHandle_0)
+	internal static void smethod_570(RuntimeTypeHandle runtimeTypeHandle_0)
 	{
 		RuntimeHelpers.RunClassConstructor(runtimeTypeHandle_0);
 	}
 
-	static string smethod_571(object object_0, object object_1, object object_2)
+	internal static string smethod_571(object object_0, object object_1, object object_2)
 	{
 		return string.Concat(object_0, object_1, object_2);
 	}
 
-	static string smethod_572(IntPtr intptr_0, int int_0)
+	internal static string smethod_572(IntPtr intptr_0, int int_0)
 	{
 		return Marshal.PtrToStringUni(intptr_0, int_0);
 	}
 
-	static string smethod_573(string string_0)
+	internal static string smethod_573(string string_0)
 	{
 		return string_0.ToLowerInvariant();
 	}
 
-	static ResourceManager smethod_574(string string_0, Assembly assembly_0)
+	internal static ResourceManager smethod_574(string string_0, Assembly assembly_0)
 	{
 		return new ResourceManager(string_0, assembly_0);
 	}
 
-	static bool smethod_575(object object_0, object object_1)
+	internal static bool smethod_575(object object_0, object object_1)
 	{
 		return object_0.Equals(object_1);
 	}
 
-	static bool smethod_576(string string_0, string string_1)
+	internal static bool smethod_576(string string_0, string string_1)
 	{
 		return string_0.EndsWith(string_1);
 	}
 
-	static string smethod_577(string string_0, int int_0, int int_1)
+	internal static string smethod_577(string string_0, int int_0, int int_1)
 	{
 		return string_0.Substring(int_0, int_1);
 	}
 
-	static Int64Converter smethod_578()
+	internal static Int64Converter smethod_578()
 	{
 		return new Int64Converter();
 	}
 
-	static object smethod_579(TypeConverter typeConverter_0, string string_0)
+	internal static object smethod_579(TypeConverter typeConverter_0, string string_0)
 	{
 		return typeConverter_0.ConvertFromString(string_0);
 	}
 
-	static bool smethod_580(string string_0, string string_1)
+	internal static bool smethod_580(string string_0, string string_1)
 	{
 		return string_0.StartsWith(string_1);
 	}
 
-	static string smethod_581(string string_0, int int_0)
+	internal static string smethod_581(string string_0, int int_0)
 	{
 		return string_0.Substring(int_0);
 	}
 
-	static string smethod_582()
+	internal static string smethod_582()
 	{
 		return Path.GetTempPath();
 	}
 
-	static string smethod_583(string string_0, string string_1, string string_2)
+	internal static string smethod_583(string string_0, string string_1, string string_2)
 	{
 		return string_0.Replace(string_1, string_2);
 	}
 
-	static string smethod_584(string string_0, string string_1)
+	internal static string smethod_584(string string_0, string string_1)
 	{
 		return Path.Combine(string_0, string_1);
 	}
 
-	static bool smethod_585(string string_0)
+	internal static bool smethod_585(string string_0)
 	{
 		return File.Exists(string_0);
 	}
 
-	static bool smethod_586(string string_0, string string_1, StringComparison stringComparison_0)
+	internal static bool smethod_586(string string_0, string string_1, StringComparison stringComparison_0)
 	{
 		return string_0.EndsWith(string_1, stringComparison_0);
 	}
 
-	static bool smethod_587(string string_0, string string_1, StringComparison stringComparison_0)
+	internal static bool smethod_587(string string_0, string string_1, StringComparison stringComparison_0)
 	{
 		return string_0.Equals(string_1, stringComparison_0);
 	}
 
-	static ObjectDisposedException smethod_588(string string_0, string string_1)
+	internal static ObjectDisposedException smethod_588(string string_0, string string_1)
 	{
 		return new ObjectDisposedException(string_0, string_1);
 	}
 
-	static object smethod_589(Control control_0, Delegate delegate_0)
+	internal static object smethod_589(Control control_0, Delegate delegate_0)
 	{
 		return control_0.Invoke(delegate_0);
 	}
 
-	static void smethod_590(BinaryWriter binaryWriter_0, ushort ushort_0)
+	internal static void smethod_590(BinaryWriter binaryWriter_0, ushort ushort_0)
 	{
 		binaryWriter_0.Write(ushort_0);
 	}
 
-	static ulong smethod_591(BinaryReader binaryReader_0)
+	internal static ulong smethod_591(BinaryReader binaryReader_0)
 	{
 		return binaryReader_0.ReadUInt64();
 	}
 
-	static void smethod_592(BinaryWriter binaryWriter_0, ulong ulong_0)
+	internal static void smethod_592(BinaryWriter binaryWriter_0, ulong ulong_0)
 	{
 		binaryWriter_0.Write(ulong_0);
 	}
 
-	static int smethod_593(int int_0, int int_1)
+	internal static int smethod_593(int int_0, int int_1)
 	{
 		return Math.Min(int_0, int_1);
 	}
 
-	static void smethod_594(object object_0)
+	internal static void smethod_594(object object_0)
 	{
 		Monitor.Enter(object_0);
 	}
 
-	static void smethod_595(object object_0)
+	internal static void smethod_595(object object_0)
 	{
 		Monitor.Exit(object_0);
 	}
 
-	static string smethod_596(string[] string_0)
+	internal static string smethod_596(string[] string_0)
 	{
 		return string.Concat(string_0);
 	}
 
-	static void smethod_597(Array array_0)
+	internal static void smethod_597(Array array_0)
 	{
 		Array.Reverse(array_0);
 	}
 
-	static string smethod_598(string string_0, int int_0, string string_1)
+	internal static string smethod_598(string string_0, int int_0, string string_1)
 	{
 		return string_0.Insert(int_0, string_1);
 	}
 
-	static StringBuilder smethod_599()
+	internal static StringBuilder smethod_599()
 	{
 		return new StringBuilder();
 	}
 
-	static bool smethod_600()
+	internal static bool smethod_600()
 	{
 		return NetworkInterface.GetIsNetworkAvailable();
 	}
 
-	static string smethod_601(WebClient webClient_0, string string_0)
+	internal static string smethod_601(WebClient webClient_0, string string_0)
 	{
 		return webClient_0.DownloadString(string_0);
 	}
 
-	static Assembly smethod_602()
+	internal static Assembly smethod_602()
 	{
 		return Assembly.GetExecutingAssembly();
 	}
 
-	static bool smethod_603(string string_0, string string_1)
+	internal static bool smethod_603(string string_0, string string_1)
 	{
 		return string_0 != string_1;
 	}
 
-	static bool smethod_604(string string_0, string string_1)
+	internal static bool smethod_604(string string_0, string string_1)
 	{
 		return string_0 == string_1;
 	}
 
-	static int smethod_605(byte[] byte_0, int int_0)
+	internal static int smethod_605(byte[] byte_0, int int_0)
 	{
 		return BitConverter.ToInt32(byte_0, int_0);
 	}
 
-	static DESCryptoServiceProvider smethod_606()
+	internal static DESCryptoServiceProvider smethod_606()
 	{
 		return new DESCryptoServiceProvider();
 	}
 
-	static ICryptoTransform smethod_607(SymmetricAlgorithm symmetricAlgorithm_0, byte[] byte_0, byte[] byte_1)
+	internal static ICryptoTransform smethod_607(SymmetricAlgorithm symmetricAlgorithm_0, byte[] byte_0, byte[] byte_1)
 	{
 		return symmetricAlgorithm_0.CreateEncryptor(byte_0, byte_1);
 	}
 
-	static ICryptoTransform smethod_608(SymmetricAlgorithm symmetricAlgorithm_0, byte[] byte_0, byte[] byte_1)
+	internal static ICryptoTransform smethod_608(SymmetricAlgorithm symmetricAlgorithm_0, byte[] byte_0, byte[] byte_1)
 	{
 		return symmetricAlgorithm_0.CreateDecryptor(byte_0, byte_1);
 	}
 
-	static string smethod_609(string string_0, object object_0)
+	internal static string smethod_609(string string_0, object object_0)
 	{
 		return string.Format(string_0, object_0);
 	}
 
-	static IntPtr smethod_610(IntPtr intptr_0)
+	internal static IntPtr smethod_610(IntPtr intptr_0)
 	{
 		return Marshal.ReadIntPtr(intptr_0);
 	}
 
-	static IntPtr smethod_611(IntPtr intptr_0, int int_0)
+	internal static IntPtr smethod_611(IntPtr intptr_0, int int_0)
 	{
 		return Marshal.ReadIntPtr(intptr_0, int_0);
 	}
 
-	static void smethod_612(IntPtr intptr_0, byte[] byte_0, int int_0, int int_1)
+	internal static void smethod_612(IntPtr intptr_0, byte[] byte_0, int int_0, int int_1)
 	{
 		Marshal.Copy(intptr_0, byte_0, int_0, int_1);
 	}
 
-	static Delegate smethod_613(IntPtr intptr_0, Type type_0)
+	internal static Delegate smethod_613(IntPtr intptr_0, Type type_0)
 	{
 		return Marshal.GetDelegateForFunctionPointer(intptr_0, type_0);
 	}
 
-	static void smethod_614(Array array_0, RuntimeFieldHandle runtimeFieldHandle_0)
+	internal static void smethod_614(Array array_0, byte[] byte_0)
 	{
-		RuntimeHelpers.InitializeArray(array_0, runtimeFieldHandle_0);
+		Buffer.BlockCopy(byte_0, 0, array_0, 0, byte_0.Length);
 	}
 
-	static IAsyncResult smethod_615(Control control_0, Delegate delegate_0)
+	internal static IAsyncResult smethod_615(Control control_0, Delegate delegate_0)
 	{
 		return control_0.BeginInvoke(delegate_0);
 	}
 
-	static void smethod_616(int int_0)
+	internal static void smethod_616(int int_0)
 	{
 		Thread.Sleep(int_0);
 	}
 
-	static Win32Exception smethod_617(int int_0)
+	internal static Win32Exception smethod_617(int int_0)
 	{
 		return new Win32Exception(int_0);
 	}
 
-	static string smethod_618(Exception exception_0)
+	internal static string smethod_618(Exception exception_0)
 	{
 		return exception_0.Message;
 	}
 
-	static string smethod_619(string string_0)
+	internal static string smethod_619(string string_0)
 	{
 		return Path.GetFileNameWithoutExtension(string_0);
 	}
 
-	static string smethod_620(string string_0)
+	internal static string smethod_620(string string_0)
 	{
 		return Path.GetExtension(string_0);
 	}
 
-	static string smethod_621(object[] object_0)
+	internal static string smethod_621(object[] object_0)
 	{
 		return string.Concat(object_0);
 	}
 
-	static void smethod_622(string string_0, string string_1)
+	internal static void smethod_622(string string_0, string string_1)
 	{
 		File.Copy(string_0, string_1);
 	}
 
-	static object smethod_623(Type type_0, object[] object_0)
+	internal static object smethod_623(Type type_0, object[] object_0)
 	{
 		return Activator.CreateInstance(type_0, object_0);
 	}
 
-	static Exception smethod_624(string string_0)
+	internal static Exception smethod_624(string string_0)
 	{
 		return new Exception(string_0);
 	}
 
-	static FileVersionInfo smethod_625(string string_0)
+	internal static FileVersionInfo smethod_625(string string_0)
 	{
 		return FileVersionInfo.GetVersionInfo(string_0);
 	}
 
-	static string smethod_626(FileVersionInfo fileVersionInfo_0)
+	internal static string smethod_626(FileVersionInfo fileVersionInfo_0)
 	{
 		return fileVersionInfo_0.CompanyName;
 	}
 
-	static CheckBox smethod_627()
+	internal static CheckBox smethod_627()
 	{
 		return new CheckBox();
 	}
 
-	static bool smethod_628(CheckBox checkBox_0)
+	internal static bool smethod_628(CheckBox checkBox_0)
 	{
 		return checkBox_0.Checked;
 	}
 
-	static bool smethod_629(string string_0, string string_1, StringComparison stringComparison_0)
+	internal static bool smethod_629(string string_0, string string_1, StringComparison stringComparison_0)
 	{
 		return string_0.StartsWith(string_1, stringComparison_0);
 	}
 
-	static Process smethod_630(string string_0)
+	internal static Process smethod_630(string string_0)
 	{
 		return Process.Start(string_0);
 	}
 
-	static bool smethod_631(Type type_0, Type type_1)
+	internal static bool smethod_631(Type type_0, Type type_1)
 	{
 		return type_0.IsSubclassOf(type_1);
 	}
 
-	static ArgumentOutOfRangeException smethod_632()
+	internal static ArgumentOutOfRangeException smethod_632()
 	{
 		return new ArgumentOutOfRangeException();
 	}
 
-	static void smethod_633(ListControl listControl_0, int int_0)
+	internal static void smethod_633(ListControl listControl_0, int int_0)
 	{
 		listControl_0.SelectedIndex = int_0;
 	}
 
-	static void smethod_634(Control control_0, Color color_0)
+	internal static void smethod_634(Control control_0, Color color_0)
 	{
 		control_0.BackColor = color_0;
 	}
 
-	static void smethod_635(NumericUpDown numericUpDown_0, decimal decimal_0)
+	internal static void smethod_635(NumericUpDown numericUpDown_0, decimal decimal_0)
 	{
 		numericUpDown_0.Value = decimal_0;
 	}
 
-	static string smethod_636(string string_0)
+	internal static string smethod_636(string string_0)
 	{
 		return Environment.GetEnvironmentVariable(string_0);
 	}
 
-	static WindowsIdentity smethod_637()
+	internal static WindowsIdentity smethod_637()
 	{
 		return WindowsIdentity.GetCurrent();
 	}
 
-	static WindowsPrincipal smethod_638(WindowsIdentity windowsIdentity_0)
+	internal static WindowsPrincipal smethod_638(WindowsIdentity windowsIdentity_0)
 	{
 		return new WindowsPrincipal(windowsIdentity_0);
 	}
 
-	static bool smethod_639(WindowsPrincipal windowsPrincipal_0, WindowsBuiltInRole windowsBuiltInRole_0)
+	internal static bool smethod_639(WindowsPrincipal windowsPrincipal_0, WindowsBuiltInRole windowsBuiltInRole_0)
 	{
 		return windowsPrincipal_0.IsInRole(windowsBuiltInRole_0);
 	}
 
-	static int smethod_640(string string_0)
+	internal static int smethod_640(string string_0)
 	{
 		return string_0.Length;
 	}
 
-	static char smethod_641(string string_0, int int_0)
+	internal static char smethod_641(string string_0, int int_0)
 	{
 		return string_0[int_0];
 	}
 
-	static DynamicMethod smethod_642(string string_0, Type type_0, Type[] type_1, Type type_2)
+	internal static DynamicMethod smethod_642(string string_0, Type type_0, Type[] type_1, Type type_2)
 	{
 		return new DynamicMethod(string_0, type_0, type_1, type_2);
 	}
 
-	static ILGenerator smethod_643(DynamicMethod dynamicMethod_0)
+	internal static ILGenerator smethod_643(DynamicMethod dynamicMethod_0)
 	{
 		return dynamicMethod_0.GetILGenerator();
 	}
 
-	static void smethod_644(ILGenerator ilgenerator_0, OpCode opCode_0, byte byte_0)
+	internal static void smethod_644(ILGenerator ilgenerator_0, OpCode opCode_0, byte byte_0)
 	{
 		ilgenerator_0.Emit(opCode_0, byte_0);
 	}
 
-	static Delegate smethod_645(DynamicMethod dynamicMethod_0, Type type_0)
+	internal static Delegate smethod_645(DynamicMethod dynamicMethod_0, Type type_0)
 	{
 		return dynamicMethod_0.CreateDelegate(type_0);
 	}
 
-	static void smethod_646(Random random_0, byte[] byte_0)
+	internal static void smethod_646(Random random_0, byte[] byte_0)
 	{
 		random_0.NextBytes(byte_0);
 	}
 
-	static void smethod_647(Control control_0, Color color_0)
+	internal static void smethod_647(Control control_0, Color color_0)
 	{
 		control_0.ForeColor = color_0;
 	}
 
-	static short smethod_648(BinaryReader binaryReader_0)
+	internal static short smethod_648(BinaryReader binaryReader_0)
 	{
 		return binaryReader_0.ReadInt16();
 	}
 
-	static int smethod_649(BinaryReader binaryReader_0)
+	internal static int smethod_649(BinaryReader binaryReader_0)
 	{
 		return binaryReader_0.ReadInt32();
 	}
 
-	static SHA512 smethod_650()
+	internal static SHA512 smethod_650()
 	{
 		return SHA512.Create();
 	}
 
-	static int smethod_651(HashAlgorithm hashAlgorithm_0, byte[] byte_0, int int_0, int int_1, byte[] byte_1, int int_2)
+	internal static int smethod_651(HashAlgorithm hashAlgorithm_0, byte[] byte_0, int int_0, int int_1, byte[] byte_1, int int_2)
 	{
 		return hashAlgorithm_0.TransformBlock(byte_0, int_0, int_1, byte_1, int_2);
 	}
 
-	static byte[] smethod_652(HashAlgorithm hashAlgorithm_0, byte[] byte_0, int int_0, int int_1)
+	internal static byte[] smethod_652(HashAlgorithm hashAlgorithm_0, byte[] byte_0, int int_0, int int_1)
 	{
 		return hashAlgorithm_0.TransformFinalBlock(byte_0, int_0, int_1);
 	}
 
-	static byte[] smethod_653(HashAlgorithm hashAlgorithm_0)
+	internal static byte[] smethod_653(HashAlgorithm hashAlgorithm_0)
 	{
 		return hashAlgorithm_0.Hash;
 	}
 
-	static NumericUpDown smethod_654()
+	internal static NumericUpDown smethod_654()
 	{
 		return new NumericUpDown();
 	}
 
-	static Panel smethod_655()
+	internal static Panel smethod_655()
 	{
 		return new Panel();
 	}
 
-	static ColorDialog smethod_656()
+	internal static ColorDialog smethod_656()
 	{
 		return new ColorDialog();
 	}
 
-	static FileStream smethod_657(string string_0)
+	internal static FileStream smethod_657(string string_0)
 	{
 		return File.OpenWrite(string_0);
 	}
 
-	static PictureBox smethod_658()
+	internal static PictureBox smethod_658()
 	{
 		return new PictureBox();
 	}
 
-	static LinkLabel smethod_659()
+	internal static LinkLabel smethod_659()
 	{
 		return new LinkLabel();
 	}
 
-	static void smethod_660(Panel panel_0, BorderStyle borderStyle_0)
+	internal static void smethod_660(Panel panel_0, BorderStyle borderStyle_0)
 	{
 		panel_0.BorderStyle = borderStyle_0;
 	}
 
-	static string smethod_661(Assembly assembly_0)
+	internal static string smethod_661(Assembly assembly_0)
 	{
 		return assembly_0.Location;
 	}
 
-	static Encoding smethod_662()
+	internal static Encoding smethod_662()
 	{
 		return Encoding.UTF8;
 	}
 
-	static string smethod_663(byte[] byte_0)
+	internal static string smethod_663(byte[] byte_0)
 	{
 		return Convert.ToBase64String(byte_0);
 	}
 
-	static char[] smethod_664(string string_0)
+	internal static char[] smethod_664(string string_0)
 	{
 		return string_0.ToCharArray();
 	}
 
-	static string smethod_665(char[] char_0)
+	internal static string smethod_665(char[] char_0)
 	{
 		return new string(char_0);
 	}
 
-	static void smethod_666(string string_0, string string_1, bool bool_0)
+	internal static void smethod_666(string string_0, string string_1, bool bool_0)
 	{
 		File.Copy(string_0, string_1, bool_0);
 	}
 
-	static AppDomain smethod_667()
+	internal static AppDomain smethod_667()
 	{
 		return AppDomain.CurrentDomain;
 	}
 
-	static void smethod_668(AppDomain appDomain_0, ResolveEventHandler resolveEventHandler_0)
+	internal static void smethod_668(AppDomain appDomain_0, ResolveEventHandler resolveEventHandler_0)
 	{
 		appDomain_0.AssemblyResolve += resolveEventHandler_0;
 	}
 
-	static int smethod_669(ListControl listControl_0)
+	internal static int smethod_669(ListControl listControl_0)
 	{
 		return listControl_0.SelectedIndex;
 	}
 
-	static Color smethod_670(Control control_0)
+	internal static Color smethod_670(Control control_0)
 	{
 		return control_0.BackColor;
 	}
 
-	static decimal smethod_671(NumericUpDown numericUpDown_0)
+	internal static decimal smethod_671(NumericUpDown numericUpDown_0)
 	{
 		return numericUpDown_0.Value;
 	}
 
-	static DataGridViewImageColumn smethod_672()
+	internal static DataGridViewImageColumn smethod_672()
 	{
 		return new DataGridViewImageColumn();
 	}
 
-	static void smethod_673(DataGridView dataGridView_0, bool bool_0)
+	internal static void smethod_673(DataGridView dataGridView_0, bool bool_0)
 	{
 		dataGridView_0.AllowUserToAddRows = bool_0;
 	}
 
-	static void smethod_674(DataGridView dataGridView_0, bool bool_0)
+	internal static void smethod_674(DataGridView dataGridView_0, bool bool_0)
 	{
 		dataGridView_0.AllowUserToDeleteRows = bool_0;
 	}
 
-	static void smethod_675(DataGridView dataGridView_0, bool bool_0)
+	internal static void smethod_675(DataGridView dataGridView_0, bool bool_0)
 	{
 		dataGridView_0.AllowUserToResizeColumns = bool_0;
 	}
 
-	static void smethod_676(DataGridView dataGridView_0, bool bool_0)
+	internal static void smethod_676(DataGridView dataGridView_0, bool bool_0)
 	{
 		dataGridView_0.AllowUserToResizeRows = bool_0;
 	}
 
-	static void smethod_677(DataGridView dataGridView_0, Color color_0)
+	internal static void smethod_677(DataGridView dataGridView_0, Color color_0)
 	{
 		dataGridView_0.BackgroundColor = color_0;
 	}
 
-	static void smethod_678(DataGridView dataGridView_0, DataGridViewCellBorderStyle dataGridViewCellBorderStyle_0)
+	internal static void smethod_678(DataGridView dataGridView_0, DataGridViewCellBorderStyle dataGridViewCellBorderStyle_0)
 	{
 		dataGridView_0.CellBorderStyle = dataGridViewCellBorderStyle_0;
 	}
 
-	static void smethod_679(DataGridView dataGridView_0, DataGridViewColumnHeadersHeightSizeMode dataGridViewColumnHeadersHeightSizeMode_0)
+	internal static void smethod_679(DataGridView dataGridView_0, DataGridViewColumnHeadersHeightSizeMode dataGridViewColumnHeadersHeightSizeMode_0)
 	{
 		dataGridView_0.ColumnHeadersHeightSizeMode = dataGridViewColumnHeadersHeightSizeMode_0;
 	}
 
-	static void smethod_680(DataGridView dataGridView_0, bool bool_0)
+	internal static void smethod_680(DataGridView dataGridView_0, bool bool_0)
 	{
 		dataGridView_0.ColumnHeadersVisible = bool_0;
 	}
 
-	static DataGridViewColumnCollection smethod_681(DataGridView dataGridView_0)
+	internal static DataGridViewColumnCollection smethod_681(DataGridView dataGridView_0)
 	{
 		return dataGridView_0.Columns;
 	}
 
-	static void smethod_682(DataGridViewColumnCollection dataGridViewColumnCollection_0, DataGridViewColumn[] dataGridViewColumn_0)
+	internal static void smethod_682(DataGridViewColumnCollection dataGridViewColumnCollection_0, DataGridViewColumn[] dataGridViewColumn_0)
 	{
 		dataGridViewColumnCollection_0.AddRange(dataGridViewColumn_0);
 	}
 
-	static void smethod_683(DataGridView dataGridView_0, DataGridViewEditMode dataGridViewEditMode_0)
+	internal static void smethod_683(DataGridView dataGridView_0, DataGridViewEditMode dataGridViewEditMode_0)
 	{
 		dataGridView_0.EditMode = dataGridViewEditMode_0;
 	}
 
-	static CookieCollection smethod_684(HttpWebResponse httpWebResponse_0)
+	internal static CookieCollection smethod_684(HttpWebResponse httpWebResponse_0)
 	{
 		return httpWebResponse_0.Cookies;
 	}
 
-	static void smethod_685(CookieContainer cookieContainer_0, CookieCollection cookieCollection_0)
+	internal static void smethod_685(CookieContainer cookieContainer_0, CookieCollection cookieCollection_0)
 	{
 		cookieContainer_0.Add(cookieCollection_0);
 	}
 
-	static ComboBox.ObjectCollection smethod_686(ComboBox comboBox_0)
+	internal static ComboBox.ObjectCollection smethod_686(ComboBox comboBox_0)
 	{
 		return comboBox_0.Items;
 	}
 
-	static object smethod_687(ComboBox.ObjectCollection objectCollection_0, int int_0)
+	internal static object smethod_687(ComboBox.ObjectCollection objectCollection_0, int int_0)
 	{
 		return objectCollection_0[int_0];
 	}
 
-	static Type smethod_688(Exception exception_0)
+	internal static Type smethod_688(Exception exception_0)
 	{
 		return exception_0.GetType();
 	}
 
-	static string smethod_689(Type type_0)
+	internal static string smethod_689(Type type_0)
 	{
 		return type_0.FullName;
 	}
 
-	static string smethod_690(string string_0, string string_1, string string_2, string string_3)
+	internal static string smethod_690(string string_0, string string_1, string string_2, string string_3)
 	{
 		return string_0 + string_1 + string_2 + string_3;
 	}
 
-	static Exception smethod_691(Exception exception_0)
+	internal static Exception smethod_691(Exception exception_0)
 	{
 		return exception_0.InnerException;
 	}
 
-	static string smethod_692(string string_0)
+	internal static string smethod_692(string string_0)
 	{
 		return Path.GetFullPath(string_0);
 	}
 
-	static IEnumerator smethod_693(IEnumerable ienumerable_0)
+	internal static IEnumerator smethod_693(IEnumerable ienumerable_0)
 	{
 		return ienumerable_0.GetEnumerator();
 	}
 
-	static object smethod_694(IEnumerator ienumerator_0)
+	internal static object smethod_694(IEnumerator ienumerator_0)
 	{
 		return ienumerator_0.Current;
 	}
 
-	static Exception smethod_695()
+	internal static Exception smethod_695()
 	{
 		return new Exception();
 	}
 
-	static void smethod_696(DataGridViewCell dataGridViewCell_0, string string_0)
+	internal static void smethod_696(DataGridViewCell dataGridViewCell_0, string string_0)
 	{
 		dataGridViewCell_0.ToolTipText = string_0;
 	}
 
-	static void smethod_697(Form form_0)
+	internal static void smethod_697(Form form_0)
 	{
 		form_0.Close();
 	}
 
-	static DialogResult smethod_698(string string_0, string string_1, MessageBoxButtons messageBoxButtons_0, MessageBoxIcon messageBoxIcon_0)
+	internal static DialogResult smethod_698(string string_0, string string_1, MessageBoxButtons messageBoxButtons_0, MessageBoxIcon messageBoxIcon_0)
 	{
 		return MessageBox.Show(string_0, string_1, messageBoxButtons_0, messageBoxIcon_0);
 	}
 
-	static void smethod_699(System.Windows.Forms.Timer timer_0)
+	internal static void smethod_699(System.Windows.Forms.Timer timer_0)
 	{
 		timer_0.Start();
 	}
 
-	static byte[] smethod_700(string string_0)
+	internal static byte[] smethod_700(string string_0)
 	{
 		return Convert.FromBase64String(string_0);
 	}
 
-	static void smethod_701(Stream stream_0, byte[] byte_0, int int_0, int int_1)
+	internal static void smethod_701(Stream stream_0, byte[] byte_0, int int_0, int int_1)
 	{
 		stream_0.Write(byte_0, int_0, int_1);
 	}
 
-	static Type smethod_702(object object_0)
+	internal static Type smethod_702(object object_0)
 	{
 		return object_0.GetType();
 	}
 
-	static OperatingSystem smethod_703()
+	internal static OperatingSystem smethod_703()
 	{
 		return Environment.OSVersion;
 	}
 
-	static PlatformID smethod_704(OperatingSystem operatingSystem_0)
+	internal static PlatformID smethod_704(OperatingSystem operatingSystem_0)
 	{
 		return operatingSystem_0.Platform;
 	}
 
-	static IEnumerable<int> smethod_705(int int_0, int int_1)
+	internal static IEnumerable<int> smethod_705(int int_0, int int_1)
 	{
 		return Enumerable.Range(int_0, int_1);
 	}
 
-	static Image smethod_706(Control control_0)
+	internal static Image smethod_706(Control control_0)
 	{
 		return control_0.BackgroundImage;
 	}
 
-	static void smethod_707(Control control_0, Image image_0)
+	internal static void smethod_707(Control control_0, Image image_0)
 	{
 		control_0.BackgroundImage = image_0;
 	}
 
-	static void smethod_708(Image image_0)
+	internal static void smethod_708(Image image_0)
 	{
 		image_0.Dispose();
 	}
 
-	static void smethod_709(Control control_0)
+	internal static void smethod_709(Control control_0)
 	{
 		control_0.ResetText();
 	}
 
-	static Cursor smethod_710()
+	internal static Cursor smethod_710()
 	{
 		return Cursors.Default;
 	}
 
-	static void smethod_711(Control control_0, Cursor cursor_0)
+	internal static void smethod_711(Control control_0, Cursor cursor_0)
 	{
 		control_0.Cursor = cursor_0;
 	}
 
-	static Cursor smethod_712()
+	internal static Cursor smethod_712()
 	{
 		return Cursors.Hand;
 	}
 
-	static string smethod_713(FileVersionInfo fileVersionInfo_0)
+	internal static string smethod_713(FileVersionInfo fileVersionInfo_0)
 	{
 		return fileVersionInfo_0.FileDescription;
 	}
 
-	static string smethod_714(Control control_0)
+	internal static string smethod_714(Control control_0)
 	{
 		return control_0.Text;
 	}
 
-	static Container smethod_715()
+	internal static Container smethod_715()
 	{
 		return new Container();
 	}
 
-	static DataGridViewCellStyle smethod_716()
+	internal static DataGridViewCellStyle smethod_716()
 	{
 		return new DataGridViewCellStyle();
 	}
 
-	static System.Windows.Forms.Timer smethod_717(IContainer icontainer_0)
+	internal static System.Windows.Forms.Timer smethod_717(IContainer icontainer_0)
 	{
 		return new System.Windows.Forms.Timer(icontainer_0);
 	}
 
-	static DataGridViewCheckBoxColumn smethod_718()
+	internal static DataGridViewCheckBoxColumn smethod_718()
 	{
 		return new DataGridViewCheckBoxColumn();
 	}
 
-	static DataGridViewButtonColumn smethod_719()
+	internal static DataGridViewButtonColumn smethod_719()
 	{
 		return new DataGridViewButtonColumn();
 	}
 
-	static Assembly smethod_720()
+	internal static Assembly smethod_720()
 	{
 		return Assembly.GetCallingAssembly();
 	}
 
-	static FormatException smethod_721(string string_0)
+	internal static FormatException smethod_721(string string_0)
 	{
 		return new FormatException(string_0);
 	}
 
-	static int smethod_722(Stream stream_0, byte[] byte_0, int int_0, int int_1)
+	internal static int smethod_722(Stream stream_0, byte[] byte_0, int int_0, int int_1)
 	{
 		return stream_0.Read(byte_0, int_0, int_1);
 	}
 
-	static byte[] smethod_723(ICryptoTransform icryptoTransform_0, byte[] byte_0, int int_0, int int_1)
+	internal static byte[] smethod_723(ICryptoTransform icryptoTransform_0, byte[] byte_0, int int_0, int int_1)
 	{
 		return icryptoTransform_0.TransformFinalBlock(byte_0, int_0, int_1);
 	}
 
-	static void smethod_724(Stream stream_0)
+	internal static void smethod_724(Stream stream_0)
 	{
 		stream_0.Close();
 	}
 
-	static TabControl smethod_725()
+	internal static TabControl smethod_725()
 	{
 		return new TabControl();
 	}
 
-	static TabPage smethod_726()
+	internal static TabPage smethod_726()
 	{
 		return new TabPage();
 	}
 
-	static void smethod_727(Control control_0, AnchorStyles anchorStyles_0)
+	internal static void smethod_727(Control control_0, AnchorStyles anchorStyles_0)
 	{
 		control_0.Anchor = anchorStyles_0;
 	}
 
-	static Win32Exception smethod_728(string string_0)
+	internal static Win32Exception smethod_728(string string_0)
 	{
 		return new Win32Exception(string_0);
 	}
 
-	static string smethod_729(ResolveEventArgs resolveEventArgs_0)
+	internal static string smethod_729(ResolveEventArgs resolveEventArgs_0)
 	{
 		return resolveEventArgs_0.Name;
 	}
 
-	static string[] smethod_730(string string_0, char[] char_0)
+	internal static string[] smethod_730(string string_0, char[] char_0)
 	{
 		return string_0.Split(char_0);
 	}
 
-	static int smethod_731(string string_0, char char_0)
+	internal static int smethod_731(string string_0, char char_0)
 	{
 		return string_0.IndexOf(char_0);
 	}
 
-	static Stream smethod_732(Assembly assembly_0, string string_0)
+	internal static Stream smethod_732(Assembly assembly_0, string string_0)
 	{
 		return assembly_0.GetManifestResourceStream(string_0);
 	}
 
-	static Assembly smethod_733(byte[] byte_0)
+	internal static Assembly smethod_733(byte[] byte_0)
 	{
 		return Assembly.Load(byte_0);
 	}
 
-	static DirectoryInfo smethod_734(string string_0)
+	internal static DirectoryInfo smethod_734(string string_0)
 	{
 		return Directory.CreateDirectory(string_0);
 	}
 
-	static Assembly smethod_735(string string_0)
+	internal static Assembly smethod_735(string string_0)
 	{
 		return Assembly.LoadFile(string_0);
 	}
 
-	static int smethod_736(ComboBox.ObjectCollection objectCollection_0)
+	internal static int smethod_736(ComboBox.ObjectCollection objectCollection_0)
 	{
 		return objectCollection_0.Count;
 	}
 
-	static byte[] smethod_737(float float_0)
+	internal static byte[] smethod_737(float float_0)
 	{
 		return BitConverter.GetBytes(float_0);
 	}
 
-	static AccessViolationException smethod_738(string string_0, Exception exception_0)
+	internal static AccessViolationException smethod_738(string string_0, Exception exception_0)
 	{
 		return new AccessViolationException(string_0, exception_0);
 	}
 
-	static bool smethod_739(string string_0, string string_1)
+	internal static bool smethod_739(string string_0, string string_1)
 	{
 		return string_0.Contains(string_1);
 	}
 
-	static RijndaelManaged smethod_740()
+	internal static RijndaelManaged smethod_740()
 	{
 		return new RijndaelManaged();
 	}
 
-	static int smethod_741(Stream stream_0)
+	internal static int smethod_741(Stream stream_0)
 	{
 		return stream_0.ReadByte();
 	}
 
-	static bool smethod_742(string string_0)
+	internal static bool smethod_742(string string_0)
 	{
 		return Path.IsPathRooted(string_0);
 	}
 
-	static RegistryKey smethod_743(RegistryKey registryKey_0, string string_0)
+	internal static RegistryKey smethod_743(RegistryKey registryKey_0, string string_0)
 	{
 		return registryKey_0.OpenSubKey(string_0);
 	}
 
-	static string[] smethod_744(RegistryKey registryKey_0)
+	internal static string[] smethod_744(RegistryKey registryKey_0)
 	{
 		return registryKey_0.GetValueNames();
 	}
 
-	static object smethod_745(RegistryKey registryKey_0, string string_0)
+	internal static object smethod_745(RegistryKey registryKey_0, string string_0)
 	{
 		return registryKey_0.GetValue(string_0);
 	}
 
-	static void smethod_746(RegistryKey registryKey_0)
+	internal static void smethod_746(RegistryKey registryKey_0)
 	{
 		registryKey_0.Close();
 	}
 
-	static string smethod_747()
+	internal static string smethod_747()
 	{
 		return Environment.CurrentDirectory;
 	}
 
-	static ArgumentException smethod_748(string string_0, string string_1)
+	internal static ArgumentException smethod_748(string string_0, string string_1)
 	{
 		return new ArgumentException(string_0, string_1);
 	}
 
-	static byte[] smethod_749(double double_0)
+	internal static byte[] smethod_749(double double_0)
 	{
 		return BitConverter.GetBytes(double_0);
 	}
 
-	static long smethod_750(byte[] byte_0, int int_0)
+	internal static long smethod_750(byte[] byte_0, int int_0)
 	{
 		return BitConverter.ToInt64(byte_0, int_0);
 	}

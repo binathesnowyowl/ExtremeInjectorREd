@@ -15,7 +15,7 @@ internal static class Class18
 		{
 			ProcessStartInfo startInfo = new ProcessStartInfo(Assembly.GetExecutingAssembly().Location)
 			{
-				Verb = Class178.smethod_0(119),
+				Verb = "runas",
 				UseShellExecute = true
 			};
 			try

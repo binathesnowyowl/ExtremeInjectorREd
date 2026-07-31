@@ -72,11 +72,11 @@ internal sealed class Class123
 		class154_0 = class154_1;
 		if (class154_0 == null)
 		{
-			throw smethod_0(Class178.smethod_0(9050));
+			throw smethod_0("The module bytes do not represent a valid portable executable image.");
 		}
 		if ((Class171.smethod_19(class154_0) && IntPtr.Size != 4) || (!Class171.smethod_19(class154_0) && IntPtr.Size != 8))
 		{
-			throw smethod_0(Class178.smethod_0(9143));
+			throw smethod_0("The image format of the module bytes does not match the process.");
 		}
 		method_3(bool_0);
 	}
@@ -84,7 +84,7 @@ internal sealed class Class123
 	public Class123(byte[] byte_1, bool bool_0 = true)
 		: this(Class171.smethod_351(byte_1, Enum39.const_0), bool_0)
 	{
-		class154_0.System.IDisposable.Dispose();
+		((IDisposable)class154_0).Dispose();
 	}
 
 	public IntPtr method_2(string string_0)
@@ -155,7 +155,7 @@ internal sealed class Class123
 					list_0.Add(@delegate);
 					continue;
 				}
-				throw new Exception(Class178.smethod_0(9232) + intptr_.ToString(Class178.smethod_0(2077)) + Class178.smethod_0(9277));
+				throw new Exception("The TLS callback function at 0x" + intptr_.ToString("X") + " returned FALSE.");
 			}
 		}
 		if (class154_0.method_6().method_3().imethod_11() != 0)
@@ -164,7 +164,7 @@ internal sealed class Class123
 			delegate45_0 = (Delegate45)Marshal.GetDelegateForFunctionPointer(ptr, typeof(Delegate45));
 			if (!delegate45_0(method_0(), 1u, IntPtr.Zero))
 			{
-				throw new Exception(Class178.smethod_0(9302));
+				throw new Exception("The entry point function returned FALSE.");
 			}
 		}
 	}
@@ -186,7 +186,7 @@ internal sealed class Class123
 				}
 				if (!Class171.VirtualProtect(intPtr, (UIntPtr)item.method_2(), @enum, out Class124.Enum34 _))
 				{
-					throw smethod_8(smethod_7(Class178.smethod_0(9359), item.method_0(), Class178.smethod_0(9428)));
+					throw smethod_8(smethod_7("Unable to change the protection of the section, '", item.method_0(), "'."));
 				}
 			}
 			else
@@ -238,12 +238,12 @@ internal sealed class Class123
 							ptr = ptr.smethod_8(IntPtr.Size);
 							continue;
 						}
-						throw new MissingMethodException(Class178.smethod_0(9531) + text2 + Class178.smethod_0(9572) + text + Class178.smethod_0(9428));
+						throw new MissingMethodException("Unable to find the function '" + text2 + "' inside the module, '" + text + "'.");
 					}
 					num++;
 					continue;
 				}
-				throw smethod_13(smethod_7(Class178.smethod_0(9433), text, Class178.smethod_0(9470)));
+				throw smethod_13(smethod_7("Unable to load the module '", text, "'. Make sure the file exists and try again."));
 			}
 			if (intPtr != Class124.intptr_0)
 			{

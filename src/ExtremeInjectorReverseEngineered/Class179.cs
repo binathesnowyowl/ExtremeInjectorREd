@@ -47,22 +47,22 @@ internal static class Class179
 		static Class180()
 		{
 			int[] array_ = new int[29];
-			smethod_0((Array)array_, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+			smethod_0((Array)array_, Class186.struct80_0);
 			int_0 = array_;
 			int[] array_2 = new int[29];
-			smethod_0((Array)array_2, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+			smethod_0((Array)array_2, Class186.struct80_1);
 			int_1 = array_2;
 			int[] array_3 = new int[30];
-			smethod_0((Array)array_3, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+			smethod_0((Array)array_3, Class186.struct81_0);
 			int_2 = array_3;
 			int[] array_4 = new int[30];
-			smethod_0((Array)array_4, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+			smethod_0((Array)array_4, Class186.struct81_1);
 			int_3 = array_4;
 		}
 
-		static void smethod_0(Array array_0, RuntimeFieldHandle runtimeFieldHandle_0)
+		static void smethod_0(Array array_0, byte[] byte_0)
 		{
-			RuntimeHelpers.InitializeArray(array_0, runtimeFieldHandle_0);
+			Buffer.BlockCopy(byte_0, 0, array_0, 0, byte_0.Length);
 		}
 	}
 
@@ -165,19 +165,19 @@ internal static class Class179
 		static Class184()
 		{
 			int[] array_ = new int[3];
-			smethod_0((Array)array_, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+			smethod_0((Array)array_, Class186.struct82_0);
 			int_0 = array_;
 			int[] array_2 = new int[3];
-			smethod_0((Array)array_2, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+			smethod_0((Array)array_2, Class186.struct82_1);
 			int_1 = array_2;
 			int[] array_3 = new int[19];
-			smethod_0((Array)array_3, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+			smethod_0((Array)array_3, Class186.struct83_0);
 			int_9 = array_3;
 		}
 
-		static void smethod_0(Array array_0, RuntimeFieldHandle runtimeFieldHandle_0)
+		static void smethod_0(Array array_0, byte[] byte_0)
 		{
-			RuntimeHelpers.InitializeArray(array_0, runtimeFieldHandle_0);
+			Buffer.BlockCopy(byte_0, 0, array_0, 0, byte_0.Length);
 		}
 	}
 
@@ -198,10 +198,10 @@ internal static class Class179
 		static Class185()
 		{
 			int[] array_ = new int[19];
-			smethod_0((Array)array_, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+			smethod_0((Array)array_, Class186.struct83_1);
 			int_0 = array_;
 			byte[] array_2 = new byte[16];
-			smethod_0((Array)array_2, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+			smethod_0((Array)array_2, Class186.struct79_2);
 			byte_0 = array_2;
 			short_0 = new short[286];
 			byte_1 = new byte[286];
@@ -235,9 +235,9 @@ internal static class Class179
 			}
 		}
 
-		static void smethod_0(Array array_0, RuntimeFieldHandle runtimeFieldHandle_0)
+		static void smethod_0(Array array_0, byte[] byte_0)
 		{
-			RuntimeHelpers.InitializeArray(array_0, runtimeFieldHandle_0);
+			Buffer.BlockCopy(byte_0, 0, array_0, 0, byte_0.Length);
 		}
 	}
 

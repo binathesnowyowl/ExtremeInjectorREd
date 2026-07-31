@@ -327,16 +327,9 @@ internal sealed class Class154 : IDisposable
 
 	~Class154()
 	{
-		try
+		if (bool_0)
 		{
-			if (bool_0)
-			{
-				((IDisposable)this).Dispose();
-			}
-		}
-		finally
-		{
-			base.Finalize();
+			((IDisposable)this).Dispose();
 		}
 	}
 

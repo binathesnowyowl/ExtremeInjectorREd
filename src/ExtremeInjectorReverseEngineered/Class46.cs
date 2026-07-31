@@ -61,7 +61,7 @@ internal static class Class46
 	{
 		if (stream_1 == null)
 		{
-			throw smethod_19(Class178.smethod_0(4456));
+			throw smethod_19("destination");
 		}
 		if (!smethod_20(stream_0) && !smethod_21(stream_0))
 		{
@@ -69,7 +69,7 @@ internal static class Class46
 		}
 		if (!smethod_20(stream_1) && !smethod_21(stream_1))
 		{
-			throw smethod_22(Class178.smethod_0(4456));
+			throw smethod_22("destination");
 		}
 		if (smethod_20(stream_0))
 		{

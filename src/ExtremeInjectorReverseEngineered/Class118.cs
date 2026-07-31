@@ -78,7 +78,7 @@ internal sealed class Class118 : Class117
 	public Class118(GClass2 gclass2_1)
 		: base(gclass2_1, bool_2: false)
 	{
-		Class82.________________________________________();
+		________________________________________();
 	}
 
 	public Class118(GClass2 gclass2_1, IntPtr intptr_2)

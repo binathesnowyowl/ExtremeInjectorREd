@@ -9,7 +9,7 @@ internal sealed class Class87 : Class85
 	{
 	}
 
-	void ________________________________________()
+	protected override void ________________________________________()
 	{
 		if (method_2() == IntPtr.Zero && method_0() != -1)
 		{
@@ -21,33 +21,33 @@ internal sealed class Class87 : Class85
 	{
 		if (!method_8(method_19().method_0()))
 		{
-			throw smethod_7(Class178.smethod_0(12662));
+			throw smethod_7("Unable to open the specified process for injection.");
 		}
-		IntPtr intPtr = Class171.smethod_221(Class171.smethod_42(method_19())[Class178.smethod_0(8503)] ?? throw smethod_8(Class178.smethod_0(28636)), Class178.smethod_0(28709), bool_0: false);
+		IntPtr intPtr = Class171.smethod_221(Class171.smethod_42(method_19())["kernel32.dll"] ?? throw smethod_8("Unable to find kernel32.dll in the specified process."), "LoadLibraryW", bool_0: false);
 		if (!(intPtr == IntPtr.Zero))
 		{
-			byte[] array = smethod_12(smethod_10(), smethod_11(string_0, Class178.smethod_0(12219)));
+			byte[] array = smethod_12(smethod_10(), smethod_11(string_0, "\u0000"));
 			IntPtr intPtr2 = Class171.smethod_174((Class82)this, (long)array.Length, Class124.Enum34.flag_6);
 			if (!(intPtr2 == IntPtr.Zero))
 			{
 				if (!method_16(intPtr2, array))
 				{
-					throw smethod_13(Class178.smethod_0(28892));
+					throw smethod_13("Unable to write memory for the injection path.");
 				}
 				IntPtr intPtr3 = Class171.smethod_316((Class83)this, intPtr, intPtr2);
 				if (intPtr3 == IntPtr.Zero)
 				{
 					vmethod_6(intPtr2);
-					throw smethod_13(Class178.smethod_0(12914));
+					throw smethod_13("Unable to create thread in the specified process.");
 				}
 				Class171.smethod_152((Class83)this, intPtr3, -1);
 				vmethod_6(intPtr2);
 				Class171.smethod_108((Class83)this, intPtr3);
 				return Class171.smethod_42(method_19()).method_0(smethod_14(string_0));
 			}
-			throw smethod_13(Class178.smethod_0(28823));
+			throw smethod_13("Unable to allocate memory for the injection path.");
 		}
-		throw smethod_9(Class178.smethod_0(28726));
+		throw smethod_9("Unable to find the LoadLibraryW function inside the specified process.");
 	}
 
 	static UnauthorizedAccessException smethod_7(string string_0)

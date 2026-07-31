@@ -25,7 +25,7 @@ internal sealed class Class94 : Class82, IDisposable
 		method_18(gclass2_1);
 	}
 
-	void ________________________________________()
+	protected override void ________________________________________()
 	{
 		if (method_2() == IntPtr.Zero && method_0() != -1)
 		{
@@ -37,11 +37,11 @@ internal sealed class Class94 : Class82, IDisposable
 	{
 		if (!method_8(method_17().method_0()))
 		{
-			throw smethod_6(Class178.smethod_0(9714));
+			throw smethod_6("Unable to open the specified process for module hiding.");
 		}
 		if (Class124.VirtualQueryEx(method_2(), intptr_1, out var struct46_, (uint)Class124.int_0) == 0)
 		{
-			throw smethod_7(Class178.smethod_0(9791));
+			throw smethod_7("Unable to query the memory for the module in order to hide it.");
 		}
 		if (vmethod_3(intptr_1, struct46_.intptr_2.ToInt64(), Class124.Enum34.flag_6, out var enum34_))
 		{
@@ -51,13 +51,13 @@ internal sealed class Class94 : Class82, IDisposable
 			{
 				if (!method_14(intptr_1, struct46_.intptr_2.ToInt64(), enum34_))
 				{
-					throw new AccessViolationException(Class178.smethod_0(9998));
+					throw new AccessViolationException("Unable to restore the memory protection for the module.");
 				}
 				return;
 			}
-			throw new AccessViolationException(Class178.smethod_0(9949));
+			throw new AccessViolationException("Unable to write the new PE header.");
 		}
-		throw new AccessViolationException(Class178.smethod_0(9876));
+		throw new AccessViolationException("Unable to change the memory protection for the module.");
 	}
 
 	void IDisposable.Dispose()

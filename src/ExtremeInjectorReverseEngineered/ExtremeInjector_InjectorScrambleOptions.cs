@@ -101,7 +101,7 @@ namespace ExtremeInjector
 
 		public Enum3 Detect()
 		{
-			FieldInfo[] array = ((InjectorScrambleOptions)(object)smethod_0(typeof(InjectorScrambleOptions).TypeHandle)).method_0();
+			FieldInfo[] array = typeof(InjectorScrambleOptions).GetFields();
 			bool flag = true;
 			IEnumerator<int> enumerator = ((int[])smethod_1(smethod_0(typeof(Enum3).TypeHandle))).OrderByDescending((int int_0) => int_0).GetEnumerator();
 			try
@@ -117,7 +117,7 @@ namespace ExtremeInjector
 					FieldInfo[] array2 = array;
 					foreach (FieldInfo fieldInfo in array2)
 					{
-						object obj = smethod_2((MemberInfo)fieldInfo, bool_0: false).FirstOrDefault((object object_0) => ClosureCache_ExtremeInjector_InjectorScrambleOptions.smethod_2(ClosureCache_ExtremeInjector_InjectorScrambleOptions.smethod_0(object_0), ClosureCache_ExtremeInjector_InjectorScrambleOptions.smethod_1(typeof(Attribute0).TypeHandle)));
+						object obj = smethod_2((MemberInfo)fieldInfo, bool_0: false).FirstOrDefault((object object_0) => object_0.GetType() == typeof(Attribute0));
 						if (obj != null)
 						{
 							int num = (int)((Attribute0)obj).method_0();
@@ -156,11 +156,6 @@ namespace ExtremeInjector
 		static Type smethod_0(RuntimeTypeHandle runtimeTypeHandle_0)
 		{
 			return Type.GetTypeFromHandle(runtimeTypeHandle_0);
-		}
-
-		FieldInfo[] method_0()
-		{
-			return ((Type)this).GetFields();
 		}
 
 		static Array smethod_1(Type type_0)

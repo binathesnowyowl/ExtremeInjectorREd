@@ -17,7 +17,7 @@ internal static class Class187
 
 	static Class187()
 	{
-		using (Stream stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(GClass10.smethod_0("_", 128, 48)))
+		using (Stream stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(GClass10.smethod_0("\u0094", 128, 48)))
 		{
 			using (MemoryStream memoryStream = new MemoryStream())
 			{
@@ -65,7 +65,7 @@ internal static class Class187
 	{
 		if (delegate49_0 == null)
 		{
-			DynamicMethod dynamicMethod = new DynamicMethod(GClass10.smethod_0(GClass10.smethod_0("jlll___", 145, 49), 205, 0), typeof(DynamicMethod), new Type[1] { typeof(BinaryReader) }, restrictedSkipVisibility: true);
+			DynamicMethod dynamicMethod = new DynamicMethod(GClass10.smethod_0(GClass10.smethod_0("jlll\u001f\u001d\u0019", 145, 49), 205, 0), typeof(DynamicMethod), new Type[1] { typeof(BinaryReader) }, restrictedSkipVisibility: true);
 			dynamicMethod.InitLocals = true;
 			ILGenerator iLGenerator = dynamicMethod.GetILGenerator();
 			Label[] array = new Label[21]
@@ -137,7 +137,7 @@ internal static class Class187
 			iLGenerator.Emit(OpCodes.Call, (MethodInfo)typeof(Class187).Module.ResolveMethod(100666487));
 			iLGenerator.Emit(OpCodes.Stloc_1);
 			iLGenerator.Emit(OpCodes.Ldarg_0);
-			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(BinaryReader), GClass10.smethod_0(GClass10.smethod_0("©___®²__ÊÍ", 33, 50), 218, 1), new Type[0]));
+			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(BinaryReader), GClass10.smethod_0(GClass10.smethod_0("©\u009e\u009a\u009f®²\u0095\u008fÊÍ", 33, 50), 218, 1), new Type[0]));
 			iLGenerator.Emit(OpCodes.Stloc_2);
 			iLGenerator.Emit(OpCodes.Ldarg_0);
 			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(BinaryReader), GClass10.smethod_0(GClass10.smethod_0("cTPUs^^]TP_", 129, 51), 176, 2), new Type[0]));
@@ -205,10 +205,10 @@ internal static class Class187
 			}));
 			iLGenerator.Emit(OpCodes.Dup);
 			iLGenerator.Emit(OpCodes.Ldloc_3);
-			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(DynamicMethod), GClass10.smethod_0(GClass10.smethod_0("___¤²___·_____", 18, 52), 233, 3), new Type[1] { typeof(bool) }));
+			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(DynamicMethod), GClass10.smethod_0(GClass10.smethod_0("\u0088\u009e\u008f¤²\u0095\u0092\u008f·\u0094\u0098\u009a\u0097\u0088", 18, 52), 233, 3), new Type[1] { typeof(bool) }));
 			iLGenerator.Emit(OpCodes.Stloc_S, array2[9]);
 			iLGenerator.Emit(OpCodes.Ldloc_S, array2[9]);
-			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(DynamicMethod), GClass10.smethod_0(GClass10.smethod_0("_:+_&1>26<___190", 238, 53), 177, 4), new Type[0]));
+			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(DynamicMethod), GClass10.smethod_0(GClass10.smethod_0("\u0018:+\u001b&1>26<\u0016\u0013\u0016190", 238, 53), 177, 4), new Type[0]));
 			iLGenerator.Emit(OpCodes.Stloc_S, array2[10]);
 			iLGenerator.Emit(OpCodes.Call, Class192.smethod_0(typeof(SignatureHelper), GClass10.smethod_0(GClass10.smethod_0("ûÙÈðÓßÝÐêÝÎïÕÛôÙÐÌÙÎ", 135, 54), 59, 5), new Type[0]));
 			iLGenerator.Emit(OpCodes.Stloc_S, array2[11]);
@@ -224,8 +224,8 @@ internal static class Class187
 			}));
 			iLGenerator.Emit(OpCodes.Ldloc_S, array2[10]);
 			iLGenerator.Emit(OpCodes.Ldloc_S, array2[11]);
-			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(SignatureHelper), GClass10.smethod_0(GClass10.smethod_0("º__®________", 199, 56), 58, 7), new Type[0]));
-			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(DynamicILInfo), GClass10.smethod_0(GClass10.smethod_0(")__6____)______\b_", 143, 57), 245, 8), new Type[1] { typeof(byte[]) }));
+			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(SignatureHelper), GClass10.smethod_0(GClass10.smethod_0("º\u0098\u0089®\u0094\u009a\u0093\u009c\u0089\u0088\u008f\u0098", 199, 56), 58, 7), new Type[0]));
+			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(DynamicILInfo), GClass10.smethod_0(GClass10.smethod_0(")\u001f\u000e6\u0015\u0019\u001b\u0016)\u0013\u001d\u0014\u001b\u000e\u000f\b\u001f", 143, 57), 245, 8), new Type[1] { typeof(byte[]) }));
 			iLGenerator.Emit(OpCodes.Ldarg_0);
 			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(BinaryReader), GClass10.smethod_0(GClass10.smethod_0("÷ÀÄÁçÊÊÉÀÄË", 27, 58), 190, 9), new Type[0]));
 			iLGenerator.Emit(OpCodes.Brfalse_S, array[4]);
@@ -249,12 +249,12 @@ internal static class Class187
 			iLGenerator.Emit(OpCodes.Stloc_S, array2[20]);
 			iLGenerator.Emit(OpCodes.Ldloc_S, array2[10]);
 			iLGenerator.Emit(OpCodes.Ldloc_S, array2[20]);
-			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(Type), GClass10.smethod_0(GClass10.smethod_0("___¶½___¡_____", 46, 59), 199, 10), new Type[0]));
+			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(Type), GClass10.smethod_0(GClass10.smethod_0("\u008e\u008c\u009d¶½\u0090\u0099\u008c¡\u0088\u0087\u008d\u0085\u008c", 46, 59), 199, 10), new Type[0]));
 			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(DynamicILInfo), GClass10.smethod_0(GClass10.smethod_0("àÂÓóÈÌÂÉáÈÕ", 73, 60), 238, 11), new Type[1] { typeof(RuntimeTypeHandle) }));
-			iLGenerator.Emit(OpCodes.Call, Class192.smethod_0(typeof(BitConverter), GClass10.smethod_0(GClass10.smethod_0("_]LzAL]K", 14, 61), 54, 12), new Type[1] { typeof(int) }));
+			iLGenerator.Emit(OpCodes.Call, Class192.smethod_0(typeof(BitConverter), GClass10.smethod_0(GClass10.smethod_0("\u007f]LzAL]K", 14, 61), 54, 12), new Type[1] { typeof(int) }));
 			iLGenerator.Emit(OpCodes.Ldloc_S, array2[16]);
 			iLGenerator.Emit(OpCodes.Ldloc_S, array2[19]);
-			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(Array), GClass10.smethod_0(GClass10.smethod_0("_¢½__¢", 212, 62), 25, 13), new Type[2]
+			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(Array), GClass10.smethod_0(GClass10.smethod_0("\u008e¢½\u00b4\u0099¢", 212, 62), 25, 13), new Type[2]
 			{
 				typeof(Array),
 				typeof(int)
@@ -284,7 +284,7 @@ internal static class Class187
 			iLGenerator.Emit(OpCodes.Br, array[7]);
 			iLGenerator.MarkLabel(array[20]);
 			iLGenerator.Emit(OpCodes.Ldarg_0);
-			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(BinaryReader), GClass10.smethod_0(GClass10.smethod_0("_¤_¥__µ¤", 198, 64), 7, 15), new Type[0]));
+			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(BinaryReader), GClass10.smethod_0(GClass10.smethod_0("\u0093¤\u00a0¥\u0083\u00b8µ¤", 198, 64), 7, 15), new Type[0]));
 			iLGenerator.Emit(OpCodes.Stloc_S, array2[22]);
 			iLGenerator.Emit(OpCodes.Ldc_I4_M1);
 			iLGenerator.Emit(OpCodes.Stloc_S, array2[23]);
@@ -310,8 +310,8 @@ internal static class Class187
 			iLGenerator.Emit(OpCodes.Stloc_S, array2[27]);
 			iLGenerator.Emit(OpCodes.Ldloc_S, array2[10]);
 			iLGenerator.Emit(OpCodes.Ldloc_S, array2[27]);
-			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(Type), GClass10.smethod_0(GClass10.smethod_0("___¦­___±_____", 77, 65), 180, 16), new Type[0]));
-			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(DynamicILInfo), GClass10.smethod_0(GClass10.smethod_0("º__©____»__", 106, 66), 151, 17), new Type[1] { typeof(RuntimeTypeHandle) }));
+			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(Type), GClass10.smethod_0(GClass10.smethod_0("\u009e\u009c\u008d¦­\u0080\u0089\u009c±\u0098\u0097\u009d\u0095\u009c", 77, 65), 180, 16), new Type[0]));
+			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(DynamicILInfo), GClass10.smethod_0(GClass10.smethod_0("º\u0098\u0089©\u0092\u0096\u0098\u0093»\u0092\u008f", 106, 66), 151, 17), new Type[1] { typeof(RuntimeTypeHandle) }));
 			iLGenerator.Emit(OpCodes.Stloc_S, array2[23]);
 			iLGenerator.Emit(OpCodes.Br, array[15]);
 			iLGenerator.MarkLabel(array[9]);
@@ -324,7 +324,7 @@ internal static class Class187
 			iLGenerator.Emit(OpCodes.Stloc_S, array2[29]);
 			iLGenerator.Emit(OpCodes.Ldloc_S, array2[29]);
 			iLGenerator.Emit(OpCodes.Ldnull);
-			iLGenerator.Emit(OpCodes.Call, Class192.smethod_0(typeof(Type), GClass10.smethod_0(GClass10.smethod_0("±®__°»_«¿²·ª§", 27, 68), 197, 19), new Type[2]
+			iLGenerator.Emit(OpCodes.Call, Class192.smethod_0(typeof(Type), GClass10.smethod_0(GClass10.smethod_0("±®\u0081\u0097°»\u00af«¿²·ª§", 27, 68), 197, 19), new Type[2]
 			{
 				typeof(Type),
 				typeof(Type)
@@ -332,10 +332,10 @@ internal static class Class187
 			iLGenerator.Emit(OpCodes.Brfalse_S, array[16]);
 			iLGenerator.Emit(OpCodes.Ldloc_S, array2[10]);
 			iLGenerator.Emit(OpCodes.Ldloc_S, array2[28]);
-			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(MethodBase), GClass10.smethod_0(GClass10.smethod_0("_¶§__¶§»¼·_²½·¿¶", 184, 69), 107, 20), new Type[0]));
+			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(MethodBase), GClass10.smethod_0(GClass10.smethod_0("\u00b4¶§\u008c\u009e¶§»¼·\u009b²½·¿¶", 184, 69), 107, 20), new Type[0]));
 			iLGenerator.Emit(OpCodes.Ldloc_S, array2[29]);
 			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(Type), GClass10.smethod_0(GClass10.smethod_0("ýÿîÅÎãêÿÒûôþöÿ", 60, 70), 166, 21), new Type[0]));
-			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(DynamicILInfo), GClass10.smethod_0(GClass10.smethod_0("_¢³__¬¢©__µ", 211, 71), 20, 22), new Type[2]
+			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(DynamicILInfo), GClass10.smethod_0(GClass10.smethod_0("\u0080¢³\u0093\u00a8¬¢©\u0081\u00a8µ", 211, 71), 20, 22), new Type[2]
 			{
 				typeof(RuntimeMethodHandle),
 				typeof(RuntimeTypeHandle)
@@ -345,15 +345,15 @@ internal static class Class187
 			iLGenerator.MarkLabel(array[16]);
 			iLGenerator.Emit(OpCodes.Ldloc_S, array2[10]);
 			iLGenerator.Emit(OpCodes.Ldloc_S, array2[28]);
-			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(MethodBase), GClass10.smethod_0(GClass10.smethod_0("tvgL^vg{|w[r}w_v", 50, 72), 33, 23), new Type[0]));
-			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(DynamicILInfo), GClass10.smethod_0(GClass10.smethod_0("_'6_-)',_-0", 141, 73), 207, 24), new Type[1] { typeof(RuntimeMethodHandle) }));
+			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(MethodBase), GClass10.smethod_0(GClass10.smethod_0("tvgL^vg{|w[r}w\u007fv", 50, 72), 33, 23), new Type[0]));
+			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(DynamicILInfo), GClass10.smethod_0(GClass10.smethod_0("\u0005'6\u0016-)',\u0004-0", 141, 73), 207, 24), new Type[1] { typeof(RuntimeMethodHandle) }));
 			iLGenerator.Emit(OpCodes.Stloc_S, array2[23]);
 			iLGenerator.Emit(OpCodes.Br, array[15]);
 			iLGenerator.MarkLabel(array[10]);
 			iLGenerator.Emit(OpCodes.Ldloc_S, array2[10]);
 			iLGenerator.Emit(OpCodes.Ldarg_0);
 			iLGenerator.Emit(OpCodes.Call, (MethodInfo)typeof(Class187).Module.ResolveMethod(100666486));
-			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(DynamicILInfo), GClass10.smethod_0(GClass10.smethod_0("_-<_'#-&_':", 203, 74), 131, 25), new Type[1] { typeof(string) }));
+			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(DynamicILInfo), GClass10.smethod_0(GClass10.smethod_0("\u000f-<\u001c'#-&\u000e':", 203, 74), 131, 25), new Type[1] { typeof(string) }));
 			iLGenerator.Emit(OpCodes.Stloc_S, array2[23]);
 			iLGenerator.Emit(OpCodes.Br, array[15]);
 			iLGenerator.MarkLabel(array[11]);
@@ -372,19 +372,19 @@ internal static class Class187
 				typeof(string),
 				typeof(BindingFlags)
 			}));
-			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(FieldInfo), GClass10.smethod_0(GClass10.smethod_0("___²«____¥_____", 122, 76), 151, 27), new Type[0]));
+			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(FieldInfo), GClass10.smethod_0(GClass10.smethod_0("\u008a\u0088\u0099²«\u0084\u0088\u0081\u0089¥\u008c\u0083\u0089\u0081\u0088", 122, 76), 151, 27), new Type[0]));
 			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(DynamicILInfo), GClass10.smethod_0(GClass10.smethod_0("ûÙÈèÓ×ÙÒúÓÎ", 217, 77), 101, 28), new Type[1] { typeof(RuntimeFieldHandle) }));
 			iLGenerator.Emit(OpCodes.Stloc_S, array2[23]);
 			iLGenerator.Emit(OpCodes.Br, array[15]);
 			iLGenerator.MarkLabel(array[12]);
 			iLGenerator.Emit(OpCodes.Ldloc_S, array2[10]);
 			iLGenerator.Emit(OpCodes.Ldtoken, typeof(Class187));
-			iLGenerator.Emit(OpCodes.Call, Class192.smethod_0(typeof(Type), GClass10.smethod_0(GClass10.smethod_0("__±_¼µ__·ª__¤«¡©_", 94, 78), 155, 29), new Type[1] { typeof(RuntimeTypeHandle) }));
+			iLGenerator.Emit(OpCodes.Call, Class192.smethod_0(typeof(Type), GClass10.smethod_0(GClass10.smethod_0("\u0082\u00a0±\u0091¼µ\u00a0\u0083·ª\u00a8\u008d¤«¡©\u00a0", 94, 78), 155, 29), new Type[1] { typeof(RuntimeTypeHandle) }));
 			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(Type), GClass10.smethod_0(GClass10.smethod_0("éëúÑÃáêûâë", 121, 79), 247, 30), new Type[0]));
 			iLGenerator.Emit(OpCodes.Ldarg_0);
 			iLGenerator.Emit(OpCodes.Call, (MethodInfo)typeof(Class187).Module.ResolveMethod(100666482));
-			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(Module), GClass10.smethod_0(GClass10.smethod_0("°______¤____", 153, 80), 123, 31), new Type[1] { typeof(int) }));
-			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(FieldInfo), GClass10.smethod_0(GClass10.smethod_0("_º«__¶º³»_¾±»³º", 91, 81), 132, 32), new Type[0]));
+			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(Module), GClass10.smethod_0(GClass10.smethod_0("°\u0087\u0091\u008d\u008e\u0094\u0087¤\u008b\u0087\u008e\u0086", 153, 80), 123, 31), new Type[1] { typeof(int) }));
+			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(FieldInfo), GClass10.smethod_0(GClass10.smethod_0("\u00b8º«\u0080\u0099¶º³»\u0097¾±»³º", 91, 81), 132, 32), new Type[0]));
 			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(DynamicILInfo), GClass10.smethod_0(GClass10.smethod_0("IkzZaek`Ha|", 24, 82), 22, 33), new Type[1] { typeof(RuntimeFieldHandle) }));
 			iLGenerator.Emit(OpCodes.Stloc_S, array2[23]);
 			iLGenerator.Emit(OpCodes.Br, array[15]);
@@ -420,7 +420,7 @@ internal static class Class187
 			iLGenerator.Emit(OpCodes.Stloc_S, array2[33]);
 			iLGenerator.Emit(OpCodes.Ldloc_S, array2[33]);
 			iLGenerator.Emit(OpCodes.Ldnull);
-			iLGenerator.Emit(OpCodes.Call, Class192.smethod_0(typeof(Type), GClass10.smethod_0(GClass10.smethod_0("(7__)\"62&+.3>", 123, 84), 60, 35), new Type[2]
+			iLGenerator.Emit(OpCodes.Call, Class192.smethod_0(typeof(Type), GClass10.smethod_0(GClass10.smethod_0("(7\u0018\u000e)\"62&+.3>", 123, 84), 60, 35), new Type[2]
 			{
 				typeof(Type),
 				typeof(Type)
@@ -433,8 +433,8 @@ internal static class Class187
 			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(MethodInfo), GClass10.smethod_0(GClass10.smethod_0("ðÜÖØúØÓØÏÔÞðØÉÕÒÙ", 118, 85), 203, 36), new Type[1] { typeof(Type[]) }));
 			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(MethodBase), GClass10.smethod_0(GClass10.smethod_0("ìîÿÔÆîÿãäïÃêåïçî", 106, 86), 225, 37), new Type[0]));
 			iLGenerator.Emit(OpCodes.Ldloc_S, array2[33]);
-			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(Type), GClass10.smethod_0(GClass10.smethod_0("___¬§___»_____", 149, 87), 102, 38), new Type[0]));
-			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(DynamicILInfo), GClass10.smethod_0(GClass10.smethod_0("WudD_{u~V_b", 143, 88), 159, 39), new Type[2]
+			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(Type), GClass10.smethod_0(GClass10.smethod_0("\u0094\u0096\u0087¬§\u008a\u0083\u0096»\u0092\u009d\u0097\u009f\u0096", 149, 87), 102, 38), new Type[0]));
+			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(DynamicILInfo), GClass10.smethod_0(GClass10.smethod_0("WudD\u007f{u~V\u007fb", 143, 88), 159, 39), new Type[2]
 			{
 				typeof(RuntimeMethodHandle),
 				typeof(RuntimeTypeHandle)
@@ -448,12 +448,12 @@ internal static class Class187
 			iLGenerator.Emit(OpCodes.Ldloc_S, array2[32]);
 			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(MethodInfo), GClass10.smethod_0(GClass10.smethod_0("oCIGeGLGPKAoGVJMF", 216, 89), 250, 40), new Type[1] { typeof(Type[]) }));
 			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(MethodBase), GClass10.smethod_0(GClass10.smethod_0("ìîÿÔÆîÿãäïÃêåïçî", 117, 90), 254, 41), new Type[0]));
-			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(DynamicILInfo), GClass10.smethod_0(GClass10.smethod_0("VteE~zt_W~c", 60, 91), 45, 42), new Type[1] { typeof(RuntimeMethodHandle) }));
+			iLGenerator.Emit(OpCodes.Callvirt, Class192.smethod_0(typeof(DynamicILInfo), GClass10.smethod_0(GClass10.smethod_0("VteE~zt\u007fW~c", 60, 91), 45, 42), new Type[1] { typeof(RuntimeMethodHandle) }));
 			iLGenerator.Emit(OpCodes.Stloc_S, array2[23]);
 			iLGenerator.Emit(OpCodes.Br_S, array[15]);
 			iLGenerator.MarkLabel(array[14]);
-			iLGenerator.Emit(OpCodes.Ldstr, GClass10.smethod_0(GClass10.smethod_0("©______Ü_____Ò", 198, 92), 58, 43));
-			iLGenerator.Emit(OpCodes.Call, Class192.smethod_0(typeof(Environment), GClass10.smethod_0(GClass10.smethod_0("½___½___", 56, 93), 195, 44), new Type[1] { typeof(string) }));
+			iLGenerator.Emit(OpCodes.Ldstr, GClass10.smethod_0(GClass10.smethod_0("©\u0092\u0097\u0092\u0093\u008b\u0092Ü\u0099\u008e\u008e\u0093\u008eÒ", 198, 92), 58, 43));
+			iLGenerator.Emit(OpCodes.Call, Class192.smethod_0(typeof(Environment), GClass10.smethod_0(GClass10.smethod_0("½\u009a\u0092\u0097½\u009a\u0088\u008f", 56, 93), 195, 44), new Type[1] { typeof(string) }));
 			iLGenerator.MarkLabel(array[15]);
 			iLGenerator.Emit(OpCodes.Ldarg_0);
 			iLGenerator.Emit(OpCodes.Call, (MethodInfo)typeof(Class187).Module.ResolveMethod(100666482));
@@ -538,17 +538,17 @@ internal static class Class187
 	{
 		if (func_0 == null)
 		{
-			Type type = Type.GetType(GClass10.smethod_0("_«¡¦·¿ü_»³µ¼½¡¦»±¡ü_¦³±¹__³¿·_·¾¢·_", 210, 97));
+			Type type = Type.GetType(GClass10.smethod_0("\u0081«¡¦·¿ü\u0096»³µ¼½¡¦»±¡ü\u0081¦³±¹\u0094\u00a0³¿·\u009a·¾¢·\u00a0", 210, 97));
 			if (type == null)
 			{
 				return new StackTrace(5).GetFrame(0).GetMethod().DeclaringType;
 			}
-			MethodInfo method = typeof(StackTrace).GetMethod(GClass10.smethod_0("3_\0'\0___2____\a=_\0_____", 116, 98), BindingFlags.Static | BindingFlags.NonPublic);
+			MethodInfo method = typeof(StackTrace).GetMethod(GClass10.smethod_0("3\u0011\0'\0\u0015\u0017\u001f2\u0006\u0015\u0019\u0011\a=\u001a\0\u0011\u0006\u001a\u0015\u0018", 116, 98), BindingFlags.Static | BindingFlags.NonPublic);
 			if (method == null)
 			{
 				return new StackTrace(5).GetFrame(0).GetMethod().DeclaringType;
 			}
-			DynamicMethod dynamicMethod = new DynamicMethod(GClass10.smethod_0("0__$____#____1___", 119, 99), typeof(MethodBase), new Type[1] { typeof(int) }, typeof(StackTrace), skipVisibility: true);
+			DynamicMethod dynamicMethod = new DynamicMethod(GClass10.smethod_0("0\u0012\u0003$\u0003\u0016\u0014\u001c#\u0005\u0016\u0014\u00121\u0016\u0004\u0003", 119, 99), typeof(MethodBase), new Type[1] { typeof(int) }, typeof(StackTrace), skipVisibility: true);
 			ILGenerator iLGenerator = dynamicMethod.GetILGenerator();
 			iLGenerator.DeclareLocal(type);
 			ConstructorInfo constructor = type.GetConstructor(new Type[2]
@@ -577,7 +577,7 @@ internal static class Class187
 			iLGenerator.Emit(OpCodes.Call, method);
 			iLGenerator.Emit(OpCodes.Ldloc_0);
 			iLGenerator.Emit(OpCodes.Ldc_I4_0);
-			iLGenerator.Emit(OpCodes.Callvirt, type.GetMethod(GClass10.smethod_0("¬__¦_____©___", 235, 100)));
+			iLGenerator.Emit(OpCodes.Callvirt, type.GetMethod(GClass10.smethod_0("¬\u008e\u009f¦\u008e\u009f\u0083\u0084\u008f©\u008a\u0098\u008e", 235, 100)));
 			iLGenerator.Emit(OpCodes.Ret);
 			func_0 = (Func<int, MethodBase>)dynamicMethod.CreateDelegate(typeof(Func<int, MethodBase>));
 		}
@@ -606,7 +606,7 @@ internal static class Class187
 				array[i] = smethod_5(binaryReader_0);
 			}
 			text = methodBase.Name;
-			if (methodBase.Name != GClass10.smethod_0("ä©¾¥_", 202, 101))
+			if (methodBase.Name != GClass10.smethod_0("ä©¾¥\u00b8", 202, 101))
 			{
 				return smethod_10(methodBase.Name, methodBase.GetGenericArguments().Length, type, array);
 			}
@@ -627,7 +627,7 @@ internal static class Class187
 			{
 				int_ = smethod_0(binaryReader_0);
 			}
-			if (num4 && text != GClass10.smethod_0("S_\t__", 125, 102))
+			if (num4 && text != GClass10.smethod_0("S\u001e\t\u0012\u000f", 125, 102))
 			{
 				MethodBase methodBase2 = smethod_10(text, int_, type, array);
 				if (methodBase2 != null)
@@ -636,7 +636,7 @@ internal static class Class187
 				}
 			}
 		}
-		if (text == GClass10.smethod_0("é¤³_µ", 199, 103))
+		if (text == GClass10.smethod_0("é¤³\u00a8µ", 199, 103))
 		{
 			return type.GetConstructor(BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic, null, array, null);
 		}

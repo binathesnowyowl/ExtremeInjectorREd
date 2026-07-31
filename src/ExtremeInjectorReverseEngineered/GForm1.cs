@@ -85,18 +85,10 @@ public sealed class GForm1 : Form
 
 		public Class32(string string_0, CheckBox checkBox_1)
 		{
+			Class33 @class = new Class33();
+			@class.string_0 = string_0;
 			method_1(checkBox_1);
-			method_3(((Class32)(object)smethod_0(typeof(InjectorScrambleOptions).TypeHandle)).method_4().First((FieldInfo fieldInfo_0) => Class33.smethod_0((MemberInfo)fieldInfo_0, bool_0: false).Any((object object_0) => object_0 is DataMemberAttribute && Class33.smethod_2(Class33.smethod_1((DataMemberAttribute)object_0), string_0))));
-		}
-
-		static Type smethod_0(RuntimeTypeHandle runtimeTypeHandle_0)
-		{
-			return Type.GetTypeFromHandle(runtimeTypeHandle_0);
-		}
-
-		FieldInfo[] method_4()
-		{
-			return ((Type)this).GetFields();
+			method_3(typeof(InjectorScrambleOptions).GetFields().First(@class.method_0));
 		}
 	}
 
@@ -120,22 +112,22 @@ public sealed class GForm1 : Form
 			}
 		}
 
-		static object smethod_0(Control control_0)
+		internal static object smethod_0(Control control_0)
 		{
 			return control_0.Tag;
 		}
 
-		static bool smethod_1(FieldInfo fieldInfo_0, FieldInfo fieldInfo_1)
+		internal static bool smethod_1(FieldInfo fieldInfo_0, FieldInfo fieldInfo_1)
 		{
 			return fieldInfo_0 == fieldInfo_1;
 		}
 
-		static bool smethod_2(CheckBox checkBox_0)
+		internal static bool smethod_2(CheckBox checkBox_0)
 		{
 			return checkBox_0.Checked;
 		}
 
-		static void smethod_3(FieldInfo fieldInfo_0, object object_0, object object_1)
+		internal static void smethod_3(FieldInfo fieldInfo_0, object object_0, object object_1)
 		{
 			fieldInfo_0.SetValue(object_0, object_1);
 		}
@@ -184,19 +176,19 @@ public sealed class GForm1 : Form
 		});
 		Class171.smethod_104(this, (IEnumerable<Class32>)new Class32[13]
 		{
-			new Class32(Class178.smethod_0(1018), checkBox_0),
-			new Class32(Class178.smethod_0(1047), checkBox_1),
-			new Class32(Class178.smethod_0(1072), checkBox_3),
-			new Class32(Class178.smethod_0(1101), checkBox_2),
-			new Class32(Class178.smethod_0(1126), checkBox_4),
-			new Class32(Class178.smethod_0(1151), checkBox_5),
-			new Class32(Class178.smethod_0(1172), checkBox_6),
-			new Class32(Class178.smethod_0(1201), checkBox_8),
-			new Class32(Class178.smethod_0(1226), checkBox_10),
-			new Class32(Class178.smethod_0(1247), checkBox_7),
-			new Class32(Class178.smethod_0(1276), checkBox_9),
-			new Class32(Class178.smethod_0(1309), checkBox_12),
-			new Class32(Class178.smethod_0(1334), checkBox_11)
+			new Class32("ScrambleHeaderFields", checkBox_0),
+			new Class32("RemoveUselessData", checkBox_1),
+			new Class32("InsertExtraSections", checkBox_3),
+			new Class32("ShiftSectionData", checkBox_2),
+			new Class32("ModifyAssemblyCode", checkBox_4),
+			new Class32("RenameSections", checkBox_5),
+			new Class32("CreateNewEntryPoint", checkBox_6),
+			new Class32("ModifyImportTable", checkBox_8),
+			new Class32("RemoveDebugData", checkBox_10),
+			new Class32("MoveRelocationTable", checkBox_7),
+			new Class32("CreateFakeDebugDirectory", checkBox_9),
+			new Class32("ShiftSectionMemory", checkBox_12),
+			new Class32("StripSectionCharacteristics", checkBox_11)
 		});
 		Class171.smethod_232(this);
 	}
@@ -207,7 +199,7 @@ public sealed class GForm1 : Form
 		{
 			smethod_1((IDisposable)icontainer_0);
 		}
-		Dispose(disposing);
+		base.Dispose(disposing);
 	}
 
 	[CompilerGenerated]

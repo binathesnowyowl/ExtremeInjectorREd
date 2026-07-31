@@ -77,7 +77,7 @@ public sealed class GClass2
 
 	internal GClass3 gclass3_0;
 
-	internal static readonly bool bool_5 = Class171.GetProcAddress(Class171.GetModuleHandle(Class178.smethod_0(8503)), Class178.smethod_0(8520)) != IntPtr.Zero;
+	internal static readonly bool bool_5 = Class171.GetProcAddress(Class171.GetModuleHandle("kernel32.dll"), "GetProcessDEPPolicy") != IntPtr.Zero;
 
 	[SpecialName]
 	[CompilerGenerated]

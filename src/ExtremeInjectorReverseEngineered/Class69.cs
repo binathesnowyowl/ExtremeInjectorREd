@@ -59,7 +59,9 @@ internal sealed class Class69 : List<GClass1>
 	{
 		get
 		{
-			return Find((GClass1 gclass1_0) => Class72.smethod_0(gclass1_0.method_8(), string_0, StringComparison.OrdinalIgnoreCase));
+			Class72 @class = new Class72();
+			@class.string_0 = string_0;
+			return Find(new Predicate<GClass1>(@class.method_0));
 		}
 	}
 
@@ -70,7 +72,17 @@ internal sealed class Class69 : List<GClass1>
 
 	public IntPtr method_0(string string_0)
 	{
-		int num = (smethod_0(string_0) ? FindIndex((GClass1 gclass1_0) => Class70.smethod_0(gclass1_0.method_6(), string_0, StringComparison.OrdinalIgnoreCase)) : FindIndex((GClass1 gclass1_0) => Class70.smethod_0(gclass1_0.method_8(), string_0, StringComparison.OrdinalIgnoreCase)));
+		Class70 @class = new Class70();
+		@class.string_0 = string_0;
+		int num;
+		if (!smethod_0(@class.string_0))
+		{
+			num = FindIndex(new Predicate<GClass1>(@class.method_1));
+		}
+		else
+		{
+			num = FindIndex(new Predicate<GClass1>(@class.method_0));
+		}
 		if (num < 0)
 		{
 			return IntPtr.Zero;

@@ -91,7 +91,7 @@ internal sealed class Form4 : Form
 				smethod_9(dataGridViewCellCollection_, (DataGridViewCell)dataGridViewCell_);
 				DataGridViewCellCollection dataGridViewCellCollection = smethod_5(dataGridViewRow2);
 				DataGridViewTextBoxCell dataGridViewTextBoxCell = smethod_6();
-				dataGridViewTextBoxCell.Value = Class178.smethod_0(2072) + item.method_0().ToString(Class178.smethod_0(2077));
+				dataGridViewTextBoxCell.Value = "0x" + item.method_0().ToString("X");
 				dataGridViewTextBoxCell.Tag = item.method_0().ToInt64();
 				dataGridViewCellCollection.Add(dataGridViewTextBoxCell);
 				dataGridViewRow2.Cells.Add(new DataGridViewTextBoxCell
@@ -106,7 +106,7 @@ internal sealed class Form4 : Form
 		{
 			pictureBox_0.BackgroundImage = icon?.ToBitmap();
 		}
-		label_0.Text = string.Format(Class178.smethod_0(2082), method_0().method_2(), method_0().method_4(), method_0().method_0(), Class171.smethod_42(method_0()).Count, Class171.smethod_178(method_0()).Count);
+		label_0.Text = string.Format("{0}\n\n{1}\n\nProcess ID: 0x{2:X} ({2})\n\nModules: {3}    Threads: {4}", method_0().method_2(), method_0().method_4(), method_0().method_0(), Class171.smethod_42(method_0()).Count, Class171.smethod_178(method_0()).Count);
 		foreach (Class75 item2 in Class171.smethod_178(method_0()))
 		{
 			DataGridViewRow dataGridViewRow3 = new DataGridViewRow
@@ -152,12 +152,12 @@ internal sealed class Form4 : Form
 			}
 			if (@class == null)
 			{
-				return item.method_8() + Class178.smethod_0(2171) + num.ToString(Class178.smethod_0(2077));
+				return item.method_8() + "+0x" + num.ToString("X");
 			}
 			uint num2 = num - @class.method_6();
-			return item.method_8() + Class178.smethod_0(2176) + (@class.method_0() ? @class.method_4() : @class.method_2().ToString()) + Class178.smethod_0(2171) + num2.ToString(Class178.smethod_0(2077));
+			return item.method_8() + "!" + (@class.method_0() ? @class.method_4() : @class.method_2().ToString()) + "+0x" + num2.ToString("X");
 		}
-		return Class178.smethod_0(2072) + intptr_0.ToString(Class178.smethod_0(2077));
+		return "0x" + intptr_0.ToString("X");
 	}
 
 	internal void method_3(object sender, EventArgs e)
@@ -170,11 +170,11 @@ internal sealed class Form4 : Form
 		try
 		{
 			Class171.smethod_404(method_0());
-			smethod_11(Class178.smethod_0(2181), Class178.smethod_0(599), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			smethod_11("The process has been successfully terminated.", "Extreme Injector v3", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
 		}
 		catch (Exception)
 		{
-			smethod_11(Class178.smethod_0(2242), Class178.smethod_0(599), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+			smethod_11("Extreme Injector was unable to terminate the specified process.", "Extreme Injector v3", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 		}
 	}
 
@@ -224,16 +224,16 @@ internal sealed class Form4 : Form
 			if (Class171.smethod_103(gClass, new Class93(method_0())))
 			{
 				method_2();
-				smethod_11(smethod_28(gClass.method_8(), Class178.smethod_0(2327)), Class178.smethod_0(599), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+				smethod_11(smethod_28(gClass.method_8(), " has been successfully unloaded from the process."), "Extreme Injector v3", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
 			}
 			else
 			{
-				smethod_11(smethod_28(gClass.method_8(), Class178.smethod_0(2396)), Class178.smethod_0(599), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+				smethod_11(smethod_28(gClass.method_8(), " could not be unloaded from the process."), "Extreme Injector v3", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 			}
 		}
 		catch (Exception exception_)
 		{
-			smethod_11(smethod_28(Class178.smethod_0(2453), smethod_29(exception_)), Class178.smethod_0(599), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+			smethod_11(smethod_28("An error occurred when attempting to unload the specified module:\n\n", smethod_29(exception_)), "Extreme Injector v3", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 		}
 	}
 
@@ -253,13 +253,13 @@ internal sealed class Form4 : Form
 	{
 		Class75 class75_ = (Class75)smethod_27((DataGridViewBand)smethod_26(smethod_25(dataGridView_1), 0));
 		bool flag;
-		if (!((flag = smethod_31(smethod_30((Control)button_3), Class178.smethod_0(2546))) ? Class171.smethod_97(class75_) : Class171.smethod_295(class75_)))
+		if (!((flag = smethod_31(smethod_30((Control)button_3), "Resume")) ? Class171.smethod_97(class75_) : Class171.smethod_295(class75_)))
 		{
-			smethod_11(smethod_32(Class178.smethod_0(2555), flag ? Class178.smethod_0(2585) : Class178.smethod_0(2572), Class178.smethod_0(2594)), Class178.smethod_0(599), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+			smethod_11(smethod_32("Unable to ", flag ? "resume" : "suspend", " the selected thread."), "Extreme Injector v3", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 		}
 		else
 		{
-			smethod_11(smethod_32(Class178.smethod_0(2623), flag ? Class178.smethod_0(2677) : Class178.smethod_0(2664), Class178.smethod_0(2690)), Class178.smethod_0(599), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			smethod_11(smethod_32("The selected thread has been ", flag ? "resumed" : "suspended", " successfully."), "Extreme Injector v3", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
 		}
 		Class171.smethod_88(this);
 	}
@@ -268,11 +268,11 @@ internal sealed class Form4 : Form
 	{
 		if (!Class171.smethod_74((Class75)smethod_27((DataGridViewBand)smethod_26(smethod_25(dataGridView_1), 0))))
 		{
-			smethod_11(Class178.smethod_0(2711), Class178.smethod_0(599), MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+			smethod_11("Extreme Injector was unable to terminate the selected thread.", "Extreme Injector v3", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 		}
 		else
 		{
-			smethod_11(Class178.smethod_0(2796), Class178.smethod_0(599), MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
+			smethod_11("The selected thread has been terminated successfully.", "Extreme Injector v3", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
 		}
 	}
 
@@ -282,7 +282,7 @@ internal sealed class Form4 : Form
 		{
 			smethod_33((IDisposable)icontainer_0);
 		}
-		Dispose(disposing);
+		base.Dispose(disposing);
 	}
 
 	static DataGridViewRowCollection smethod_1(DataGridView dataGridView_2)

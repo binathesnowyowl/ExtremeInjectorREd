@@ -75,7 +75,7 @@ internal class Class56
 		static Struct9()
 		{
 			byte[] array_ = new byte[9];
-			smethod_1((Array)array_, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+			smethod_1((Array)array_, Class173.struct74_0);
 			byte_1 = array_;
 		}
 
@@ -84,9 +84,9 @@ internal class Class56
 			return new ArgumentOutOfRangeException();
 		}
 
-		static void smethod_1(Array array_0, RuntimeFieldHandle runtimeFieldHandle_0)
+		static void smethod_1(Array array_0, byte[] byte_0)
 		{
-			RuntimeHelpers.InitializeArray(array_0, runtimeFieldHandle_0);
+			Buffer.BlockCopy(byte_0, 0, array_0, 0, byte_0.Length);
 		}
 	}
 
@@ -233,7 +233,7 @@ internal class Class56
 		});
 	}
 
-	bool Equals(object obj)
+	public override bool Equals(object obj)
 	{
 		if (!(obj is Class56 class56_))
 		{
@@ -251,7 +251,7 @@ internal class Class56
 		return @struct.uint_0 == Class171.smethod_214(class56_).uint_0;
 	}
 
-	int GetHashCode()
+	public override int GetHashCode()
 	{
 		Struct7 @struct = Class171.smethod_214(this);
 		return (@struct.uint_0.GetHashCode() * 397 + @struct.enum8_0.GetHashCode()) * 397 + @struct.byte_0.GetHashCode();

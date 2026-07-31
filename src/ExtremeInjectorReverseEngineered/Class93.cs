@@ -10,7 +10,7 @@ internal sealed class Class93 : Class83
 
 		internal bool method_0(GClass1 gclass1_1)
 		{
-			if (smethod_0(gclass1_1.method_8(), Class178.smethod_0(8549), StringComparison.OrdinalIgnoreCase))
+			if (smethod_0(gclass1_1.method_8(), "ntdll.dll", StringComparison.OrdinalIgnoreCase))
 			{
 				return gclass1_1.method_10() == gclass1_0.method_10();
 			}
@@ -33,7 +33,7 @@ internal sealed class Class93 : Class83
 	{
 	}
 
-	void ________________________________________()
+	protected override void ________________________________________()
 	{
 		if (method_2() == IntPtr.Zero && method_0() != -1)
 		{

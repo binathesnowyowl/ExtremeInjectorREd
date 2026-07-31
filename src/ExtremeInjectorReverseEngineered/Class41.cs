@@ -39,7 +39,7 @@ internal sealed class Class41<T, U> : KeyedCollection<T, U>
 	{
 		if (func_1 == null)
 		{
-			throw new ArgumentNullException(Class178.smethod_0(4398));
+			throw new ArgumentNullException("Delegate passed cannot be null");
 		}
 		func_0 = func_1;
 	}
@@ -49,7 +49,7 @@ internal sealed class Class41<T, U> : KeyedCollection<T, U>
 	{
 		if (func_1 == null)
 		{
-			throw new ArgumentNullException(Class178.smethod_0(4398));
+			throw new ArgumentNullException("Delegate passed cannot be null");
 		}
 		func_0 = func_1;
 	}

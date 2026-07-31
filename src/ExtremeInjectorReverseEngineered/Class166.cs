@@ -30,6 +30,6 @@ internal sealed class Class166
 		class5_0 = class5_1;
 		long_0 = long_1;
 		uint_0 = uint_1;
-		method_1(new Class138(Class178.smethod_0(10089), this, (long_0 <= 0L) ? (-1) : 0));
+		method_1(new Class138("root", this, (long_0 <= 0L) ? (-1) : 0));
 	}
 }

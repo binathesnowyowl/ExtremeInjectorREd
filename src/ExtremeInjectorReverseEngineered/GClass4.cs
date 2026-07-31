@@ -161,7 +161,7 @@ public sealed class GClass4 : IDisposable
 
 	internal readonly Class131 class131_0;
 
-	public GClass4(Class154 class154_1, Class131 class131_1)
+	internal GClass4(Class154 class154_1, Class131 class131_1)
 	{
 		MemoryStream memoryStream = smethod_2();
 		smethod_3(class154_1.method_28(), 0L);
@@ -185,11 +185,12 @@ public sealed class GClass4 : IDisposable
 		Class171.smethod_107(this);
 		foreach (GClass5 item in class154_0.method_8())
 		{
+			Class133 @class = new Class133();
 			string string_ = Class171.smethod_268(this);
-			string string_0 = Class171.smethod_268(this);
-			while (class154_0.method_8().FindIndex((GClass5 gclass5_0) => Class133.smethod_0(gclass5_0.method_0(), string_0)) != -1)
+			@class.string_0 = Class171.smethod_268(this);
+			while (class154_0.method_8().FindIndex(new Predicate<GClass5>(@class.method_0)) != -1)
 			{
-				string_0 = Class171.smethod_268(this);
+				@class.string_0 = Class171.smethod_268(this);
 			}
 			item.method_1(string_);
 		}
@@ -300,7 +301,7 @@ public sealed class GClass4 : IDisposable
 	void IDisposable.Dispose()
 	{
 		smethod_10(binaryWriter_0);
-		class154_0.System.IDisposable.Dispose();
+		((IDisposable)class154_0).Dispose();
 	}
 
 	internal void method_4()
@@ -430,13 +431,14 @@ public sealed class GClass4 : IDisposable
 		}
 		for (int i = 0; i < num2; i++)
 		{
-			string string_0 = Class171.smethod_268(this);
-			while (class154_0.method_8().FindIndex((GClass5 gclass5_0) => Class134.smethod_0(gclass5_0.method_0(), string_0)) != -1)
+			Class134 @class = new Class134();
+			@class.string_0 = Class171.smethod_268(this);
+			while (class154_0.method_8().FindIndex(new Predicate<GClass5>(@class.method_0)) != -1)
 			{
-				string_0 = Class171.smethod_268(this);
+				@class.string_0 = Class171.smethod_268(this);
 			}
 			GClass5 gClass = new GClass5();
-			gClass.method_1(string_0);
+			gClass.method_1(@class.string_0);
 			gClass.method_19(Enum41.flag_33);
 			gClass.method_9(num8);
 			gClass.method_3(random_0.smethod_1(10u, 100u) * 50);
@@ -530,7 +532,7 @@ public sealed class GClass4 : IDisposable
 		smethod_3(class154_0.method_28(), (long)(gclass5_0.method_8() + (num2 - num - gclass5_0.method_4())));
 		BinaryWriter binaryWriter_ = binaryWriter_0;
 		byte[] array = new byte[6];
-		smethod_13((Array)array, (RuntimeFieldHandle)/*OpCode not supported: LdMemberToken*/);
+		smethod_13((Array)array, Class173.struct73_0);
 		smethod_9(binaryWriter_, array);
 		@class.method_1(gclass5_0.method_4());
 		@class.method_3(24u);
@@ -830,9 +832,9 @@ public sealed class GClass4 : IDisposable
 		return random_1.Next(int_0);
 	}
 
-	static void smethod_13(Array array_0, RuntimeFieldHandle runtimeFieldHandle_0)
+	static void smethod_13(Array array_0, byte[] byte_0)
 	{
-		RuntimeHelpers.InitializeArray(array_0, runtimeFieldHandle_0);
+		Buffer.BlockCopy(byte_0, 0, array_0, 0, byte_0.Length);
 	}
 
 	static void smethod_14(BinaryWriter binaryWriter_1, uint uint_0)

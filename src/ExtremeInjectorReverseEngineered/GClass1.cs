@@ -178,7 +178,7 @@ public sealed class GClass1
 					GClass1 gClass = @class[item2.method_8().method_0()];
 					if (gClass == null)
 					{
-						if (smethod_2(item2.method_8().method_0(), Class178.smethod_0(8498), StringComparison.OrdinalIgnoreCase) == -1)
+						if (smethod_2(item2.method_8().method_0(), "-ms", StringComparison.OrdinalIgnoreCase) == -1)
 						{
 							gClass = Class171.smethod_226(this, item2.method_8().method_0());
 							if (gClass == null)
