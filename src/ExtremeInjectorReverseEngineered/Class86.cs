@@ -40,7 +40,7 @@ internal sealed class Class86 : Class85
 					int int_;
 					int int_2;
 					IntPtr intptr_2 = method_24(intptr_, string_0, out int_, out int_2);
-					IntPtr intPtr2 = Class171.smethod_316((Class83)this, intptr_2, IntPtr.Zero);
+					IntPtr intPtr2 = Class171.CreateInjectionThread((Class83)this, intptr_2, IntPtr.Zero);
 					if (intPtr2 == IntPtr.Zero)
 					{
 						vmethod_6(intptr_2);

@@ -1692,7 +1692,7 @@ internal sealed class Class171
 		{
 			return false;
 		}
-		if (NtQueryInformationThread(intPtr, Class124.Enum25.const_0, out Class124.Struct48 struct48_, smethod_449(typeof(Class124.Struct48).TypeHandle).smethod_7(), out int int_) != 0)
+		if (NtQueryInformationThread(intPtr, Class124.ThreadInformationClass.ThreadBasicInformation, out Class124.Struct48 struct48_, smethod_449(typeof(Class124.Struct48).TypeHandle).smethod_7(), out int int_) != 0)
 		{
 			CloseHandle(intPtr);
 			return false;
@@ -1700,7 +1700,7 @@ internal sealed class Class171
 		class75_0.method_4((int)struct48_.uint_2);
 		class75_0.method_5((int)struct48_.uint_1);
 		class75_0.method_6(struct48_.intptr_0);
-		if (NtQueryInformationThread_1(intPtr, Class124.Enum25.const_9, out IntPtr intptr_, IntPtr.Size, out int_) == 0)
+		if (NtQueryInformationThread_1(intPtr, Class124.ThreadInformationClass.ThreadQuerySetWin32StartAddress, out IntPtr intptr_, IntPtr.Size, out int_) == 0)
 		{
 			class75_0.method_3(intptr_);
 			class75_0.method_8((ThreadPriorityLevel)GetThreadPriority(intPtr));
@@ -2181,7 +2181,7 @@ internal sealed class Class171
 				{
 					throw smethod_503("Unable to find the LdrUnloadDll function inside the specified process.");
 				}
-				IntPtr intPtr2 = smethod_316((Class83)class93_0, intPtr, closure8_0.gclass1_0.method_0());
+				IntPtr intPtr2 = CreateInjectionThread((Class83)class93_0, intPtr, closure8_0.gclass1_0.method_0());
 				if (!(intPtr2 == IntPtr.Zero))
 				{
 					smethod_152((Class83)class93_0, intPtr2, -1);
@@ -2926,26 +2926,26 @@ internal sealed class Class171
 		}
 	}
 
-	internal static IntPtr smethod_145(IntPtr intptr_0, IntPtr intptr_1, bool bool_0, Class83 class83_0)
+	internal static IntPtr CreateInjectionThreadCore(IntPtr parameter, IntPtr startAddress, bool hideFromDebugger, Class83 injectionMethod)
 	{
-		if (Class127.bool_1 && NtCreateThreadEx(out IntPtr intptr_2, 2097151u, IntPtr.Zero, class83_0.method_2(), intptr_1, intptr_0, bool_0 ? 4u : 0u, 0u, 0u, 0u, IntPtr.Zero) == 0)
+		if (Class127.bool_1 && NtCreateThreadEx(out IntPtr threadHandle, 2097151u, IntPtr.Zero, injectionMethod.method_2(), startAddress, parameter, hideFromDebugger ? 4u : 0u, 0u, 0u, 0u, IntPtr.Zero) == 0)
 		{
-			return intptr_2;
+			return threadHandle;
 		}
-		if (bool_0 && Class127.bool_3)
+		if (hideFromDebugger && Class127.bool_3)
 		{
-			intptr_2 = CreateRemoteThread(class83_0.method_2(), IntPtr.Zero, UIntPtr.Zero, intptr_1, intptr_0, 4u, IntPtr.Zero);
-			if (intptr_2 != IntPtr.Zero)
+			threadHandle = CreateRemoteThread(injectionMethod.method_2(), IntPtr.Zero, UIntPtr.Zero, startAddress, parameter, 4u, IntPtr.Zero);
+			if (threadHandle != IntPtr.Zero)
 			{
-				NtSetInformationThread(intptr_2, Class124.Enum25.const_17, IntPtr.Zero, 0);
-				ResumeThread(intptr_2);
+				NtSetInformationThread(threadHandle, Class124.ThreadInformationClass.ThreadHideFromDebugger, IntPtr.Zero, 0);
+				ResumeThread(threadHandle);
 			}
 		}
 		else
 		{
-			intptr_2 = CreateRemoteThread(class83_0.method_2(), IntPtr.Zero, UIntPtr.Zero, intptr_1, intptr_0, 0u, IntPtr.Zero);
+			threadHandle = CreateRemoteThread(injectionMethod.method_2(), IntPtr.Zero, UIntPtr.Zero, startAddress, parameter, 0u, IntPtr.Zero);
 		}
-		return intptr_2;
+		return threadHandle;
 	}
 
 	[DllImport("user32.dll", SetLastError = true)]
@@ -4225,11 +4225,11 @@ internal sealed class Class171
 				Class89 class2 = new Class89(gform0_0.gclass2_0);
 				try
 				{
-					class2.method_18(class13_.bool_0);
-					class2.method_25(class13_.bool_2);
-					class2.method_31(class13_.bool_1);
+					class2.HideFromDebugger = class13_.HideFromDebugger;
+					class2.method_25(class13_.DisableExceptionSupport);
+					class2.method_31(class13_.ManualResolveImports);
 					class2.method_27(class14_.bool_3);
-					class2.method_33(class13_.bool_3);
+					class2.method_33(class13_.DisableSehValidation);
 					intptr_0 = class2.vmethod_7(@class.string_0);
 					if (class2.method_34() != null)
 					{
@@ -4247,7 +4247,7 @@ internal sealed class Class171
 			else
 			{
 				Class85 class3 = (Class85)smethod_623(GForm0.dictionary_0[enum4_], new object[1] { gform0_0.gclass2_0 });
-				class3.method_18(class14_.class13_0.bool_0);
+				class3.HideFromDebugger = class14_.class13_0.HideFromDebugger;
 				intptr_0 = class3.vmethod_7(@class.string_0);
 				if (class14_.bool_3)
 				{
@@ -4786,7 +4786,7 @@ internal sealed class Class171
 		IntPtr intPtr = smethod_61(class53_0, class84_0);
 		if (!(intPtr == IntPtr.Zero))
 		{
-			IntPtr intPtr2 = smethod_316((Class83)class84_0, intPtr, IntPtr.Zero);
+			IntPtr intPtr2 = CreateInjectionThread((Class83)class84_0, intPtr, IntPtr.Zero);
 			if (!(intPtr2 == IntPtr.Zero))
 			{
 				smethod_152((Class83)class84_0, intPtr2, -1);
@@ -5226,7 +5226,7 @@ internal sealed class Class171
 		class89_0.method_29(bool_7: false);
 		class89_0.method_27(bool_7: false);
 		class89_0.method_25(bool_7: false);
-		class89_0.method_18(bool_2: false);
+		class89_0.HideFromDebugger = false;
 	}
 
 	[DllImport("kernel32.dll")]
@@ -5521,7 +5521,7 @@ internal sealed class Class171
 			IntPtr intPtr = OpenProcess(Class124.Enum32.flag_4 | Class124.Enum32.flag_9, bool_0: false, class118_0.gclass2_0.method_0());
 			if (!(intPtr == IntPtr.Zero))
 			{
-				if (NtQueryInformationProcess(intPtr, Class124.Enum26.const_4, out Class124.Struct44 struct44_, smethod_449(typeof(Class124.Struct44).TypeHandle).smethod_7(), out int _) != 0)
+				if (NtQueryInformationProcess(intPtr, Class124.Enum26.ProcessBasicInformation, out Class124.Struct44 struct44_, smethod_449(typeof(Class124.Struct44).TypeHandle).smethod_7(), out int _) != 0)
 				{
 					CloseHandle(intPtr);
 					return false;
@@ -6192,7 +6192,7 @@ internal sealed class Class171
 	internal static extern IntPtr OpenThread(Class124.Enum31 enum31_0, bool bool_0, int int_0);
 
 	[DllImport("ntdll.dll", SetLastError = true)]
-	internal static extern uint NtQueryInformationThread(IntPtr intptr_0, Class124.Enum25 enum25_0, out Class124.Struct48 struct48_0, int int_0, out int int_1);
+	internal static extern uint NtQueryInformationThread(IntPtr intptr_0, Class124.ThreadInformationClass threadInformationClass, out Class124.Struct48 struct48_0, int int_0, out int int_1);
 
 	internal static void smethod_289(GForm2 gform2_0)
 	{
@@ -7154,9 +7154,9 @@ internal sealed class Class171
 	[DllImport("user32.dll", CharSet = CharSet.Auto, SetLastError = true)]
 	internal static extern int GetWindowText(IntPtr intptr_0, StringBuilder stringBuilder_0, int int_0);
 
-	internal static IntPtr smethod_316(Class83 class83_0, IntPtr intptr_0, IntPtr intptr_1)
+	internal static IntPtr CreateInjectionThread(Class83 injectionMethod, IntPtr startAddress, IntPtr parameter)
 	{
-		return smethod_145(intptr_1, intptr_0, class83_0.method_17(), class83_0);
+		return CreateInjectionThreadCore(parameter, startAddress, injectionMethod.HideFromDebugger, injectionMethod);
 	}
 
 	internal static short smethod_317(int int_0)
@@ -9404,7 +9404,7 @@ internal sealed class Class171
 			{
 				return false;
 			}
-			if (NtQueryInformationProcess_1(intPtr, Class124.Enum26.const_24, out IntPtr intptr_, IntPtr.Size, out int _) == 0)
+			if (NtQueryInformationProcess_1(intPtr, Class124.Enum26.ProcessWow64Information, out IntPtr intptr_, IntPtr.Size, out int _) == 0)
 			{
 				smethod_86((Class117)class119_0, intptr_);
 				CloseHandle(intPtr);
@@ -9420,7 +9420,7 @@ internal sealed class Class171
 		IntPtr intPtr2 = OpenProcess(Class124.Enum32.flag_4 | Class124.Enum32.flag_9, bool_0: false, class119_0.gclass2_0.method_0());
 		if (!(intPtr2 == IntPtr.Zero))
 		{
-			if (NtQueryInformationProcess(intPtr2, Class124.Enum26.const_4, out Class124.Struct44 struct44_, smethod_449(typeof(Class124.Struct44).TypeHandle).smethod_7(), out int _) != 0)
+			if (NtQueryInformationProcess(intPtr2, Class124.Enum26.ProcessBasicInformation, out Class124.Struct44 struct44_, smethod_449(typeof(Class124.Struct44).TypeHandle).smethod_7(), out int _) != 0)
 			{
 				CloseHandle(intPtr2);
 				return false;
@@ -9988,7 +9988,7 @@ internal sealed class Class171
 	}
 
 	[DllImport("ntdll.dll", EntryPoint = "NtQueryInformationThread", SetLastError = true)]
-	internal static extern uint NtQueryInformationThread_1(IntPtr intptr_0, Class124.Enum25 enum25_0, out IntPtr intptr_1, int int_0, out int int_1);
+	internal static extern uint NtQueryInformationThread_1(IntPtr intptr_0, Class124.ThreadInformationClass threadInformationClass, out IntPtr intptr_1, int int_0, out int int_1);
 
 	internal static bool smethod_419(GClass2 gclass2_0)
 	{
@@ -10209,7 +10209,7 @@ internal sealed class Class171
 	}
 
 	[DllImport("ntdll.dll")]
-	internal static extern uint NtSetInformationThread(IntPtr intptr_0, Class124.Enum25 enum25_0, IntPtr intptr_1, int int_0);
+	internal static extern uint NtSetInformationThread(IntPtr intptr_0, Class124.ThreadInformationClass threadInformationClass, IntPtr intptr_1, int int_0);
 
 	internal static void smethod_431(Class53 class53_0, uint uint_0)
 	{

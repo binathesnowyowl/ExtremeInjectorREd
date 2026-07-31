@@ -34,7 +34,7 @@ internal sealed class Class87 : Class85
 				{
 					throw smethod_13("Unable to write memory for the injection path.");
 				}
-				IntPtr intPtr3 = Class171.smethod_316((Class83)this, intPtr, intPtr2);
+				IntPtr intPtr3 = Class171.CreateInjectionThread((Class83)this, intPtr, intPtr2);
 				if (intPtr3 == IntPtr.Zero)
 				{
 					vmethod_6(intPtr2);

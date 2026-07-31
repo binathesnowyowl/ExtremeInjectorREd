@@ -10,6 +10,8 @@ internal static class Class18
 	[STAThread]
 	private static void Main(string[] args)
 	{
+		Class171.smethod_28();
+		Class171.smethod_190();
 		Class171.smethod_354();
 		if (!Class171.smethod_267() && Class171.smethod_69())
 		{

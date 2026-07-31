@@ -783,30 +783,32 @@ internal static class Class124
 		const_82
 	}
 
-	public enum Enum25
+	public enum ThreadInformationClass
 	{
-		const_0,
-		const_1,
-		const_2,
-		const_3,
-		const_4,
-		const_5,
-		const_6,
-		const_7,
-		const_8,
-		const_9,
-		const_10,
-		const_11,
-		const_12,
-		const_13,
-		const_14,
-		const_15,
-		const_16,
-		const_17
+		ThreadBasicInformation,
+		ThreadTimes,
+		ThreadPriority,
+		ThreadBasePriority,
+		ThreadAffinityMask,
+		ThreadImpersonationToken,
+		ThreadDescriptorTableEntry,
+		ThreadEnableAlignmentFaultFixup,
+		ThreadEventPair,
+		ThreadQuerySetWin32StartAddress,
+		ThreadZeroTlsCell,
+		ThreadPerformanceCount,
+		ThreadAmILastThread,
+		ThreadIdealProcessor,
+		ThreadPriorityBoost,
+		ThreadSetTlsArrayAddress,
+		ThreadIsIoPending,
+		ThreadHideFromDebugger
 	}
 
 	public enum Enum26
 	{
+		ProcessBasicInformation = 0,
+		ProcessWow64Information = 26,
 		const_0 = 23,
 		const_1 = 9,
 		const_2 = 21,

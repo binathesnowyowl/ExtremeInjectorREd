@@ -38,7 +38,7 @@ internal sealed class Class88 : Class85
 			int int_;
 			int int_2;
 			IntPtr intptr_ = method_24(intPtr, string_0, out int_, out int_2);
-			IntPtr intPtr2 = Class171.smethod_316((Class83)this, intptr_, IntPtr.Zero);
+			IntPtr intPtr2 = Class171.CreateInjectionThread((Class83)this, intptr_, IntPtr.Zero);
 			if (!(intPtr2 == IntPtr.Zero))
 			{
 				Class171.smethod_152((Class83)this, intPtr2, -1);

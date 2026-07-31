@@ -4,23 +4,15 @@ using System.Runtime.CompilerServices;
 internal abstract class Class83 : Class82, IDisposable
 {
 	[CompilerGenerated]
-	private bool bool_1;
+	private bool hideFromDebugger;
 
 	[CompilerGenerated]
 	private GClass2 gclass2_0;
 
-	[SpecialName]
-	[CompilerGenerated]
-	public bool method_17()
+	public bool HideFromDebugger
 	{
-		return bool_1;
-	}
-
-	[SpecialName]
-	[CompilerGenerated]
-	public void method_18(bool bool_2)
-	{
-		bool_1 = bool_2;
+		get { return hideFromDebugger; }
+		set { hideFromDebugger = value; }
 	}
 
 	[SpecialName]

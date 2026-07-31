@@ -29,9 +29,6 @@
     <GenerateAssemblyConfigurationAttribute>false</GenerateAssemblyConfigurationAttribute>
     <GenerateAssemblyDescriptionAttribute>false</GenerateAssemblyDescriptionAttribute>
     <GenerateAssemblyInformationalVersionAttribute>false</GenerateAssemblyInformationalVersionAttribute>
-    <!-- XML 1.0 cannot contain U+0014 literally. Evaluate it after project parsing
-         so the original one-character manifest-resource name is preserved. -->
-    <OriginalControlResourceName>$([System.Char]::ConvertFromUtf32(20))</OriginalControlResourceName>
   </PropertyGroup>
 
   <ItemGroup>
@@ -68,17 +65,11 @@
          Form resource logical names are normalized to the reconstructed type names
          so ComponentResourceManager can resolve them at runtime. The provenance
          document records every original obfuscated logical name. -->
-    <EmbeddedResource Include="Resources\OriginalManifest\manifest-000.bin">
-      <LogicalName><![CDATA[{f4f5d655-d3f5-4ecf-9a53-3a2fe4afba9b}]]></LogicalName>
-    </EmbeddedResource>
     <EmbeddedResource Include="Resources\OriginalManifest\manifest-001.bin">
       <LogicalName><![CDATA[Form1.resources]]></LogicalName>
     </EmbeddedResource>
     <EmbeddedResource Include="Resources\OriginalManifest\manifest-002.bin">
       <LogicalName><![CDATA[Form4.resources]]></LogicalName>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Resources\OriginalManifest\manifest-003.bin">
-      <LogicalName><![CDATA[?18Z\,YcTt5!\+UrJh7sHJBcb9(.resources]]></LogicalName>
     </EmbeddedResource>
     <EmbeddedResource Include="Resources\OriginalManifest\manifest-004.bin">
       <LogicalName><![CDATA[Form2.resources]]></LogicalName>
@@ -97,9 +88,6 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Resources\OriginalManifest\manifest-009.bin">
       <LogicalName><![CDATA[GForm0.resources]]></LogicalName>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Resources\OriginalManifest\manifest-010.bin">
-      <LogicalName>$(OriginalControlResourceName)</LogicalName>
     </EmbeddedResource>
     <EmbeddedResource Include="Resources\OriginalManifest\manifest-011.bin">
       <LogicalName><![CDATA[GForm1.resources]]></LogicalName>

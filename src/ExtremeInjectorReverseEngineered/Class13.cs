@@ -4,14 +4,14 @@ using System.Runtime.Serialization;
 internal sealed class Class13
 {
 	[DataMember(Name = "HideFromDebugger")]
-	public bool bool_0;
+	public bool HideFromDebugger;
 
 	[DataMember(Name = "ManualResolveImports")]
-	public bool bool_1;
+	public bool ManualResolveImports;
 
 	[DataMember(Name = "DisableExceptionSupport")]
-	public bool bool_2;
+	public bool DisableExceptionSupport;
 
 	[DataMember(Name = "DisableSEHValidation")]
-	public bool bool_3;
+	public bool DisableSehValidation;
 }
