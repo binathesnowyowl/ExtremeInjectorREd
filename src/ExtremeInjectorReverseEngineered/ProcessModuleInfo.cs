@@ -29,7 +29,7 @@ public sealed class ProcessModuleInfo
 
 	internal TargetProcess gclass2_0;
 
-	private Class69 class69_0;
+	private ProcessModuleCollection class69_0;
 
 	[SpecialName]
 	[CompilerGenerated]
@@ -129,12 +129,12 @@ public sealed class ProcessModuleInfo
 		bool_1 = bool_2;
 	}
 
-	internal ProcessModuleInfo(TargetProcess gclass2_1, Class69 class69_1, IntPtr intptr_2, bool bool_2)
+	internal ProcessModuleInfo(TargetProcess gclass2_1, ProcessModuleCollection class69_1, IntPtr intptr_2, bool bool_2)
 		: this(gclass2_1, class69_1, intptr_2, bool_2, bool_3: false)
 	{
 	}
 
-	internal ProcessModuleInfo(TargetProcess gclass2_1, Class69 class69_1, IntPtr intptr_2, bool bool_2, bool bool_3)
+	internal ProcessModuleInfo(TargetProcess gclass2_1, ProcessModuleCollection class69_1, IntPtr intptr_2, bool bool_2, bool bool_3)
 	{
 		method_1(intptr_2);
 		method_11(bool_2);
@@ -174,7 +174,7 @@ public sealed class ProcessModuleInfo
 				}
 				if (Class171.smethod_85(item2))
 				{
-					Class69 @class = ((class69_0 == null || !bool_2) ? Class171.smethod_42(gclass2_0) : class69_0);
+					ProcessModuleCollection @class = ((class69_0 == null || !bool_2) ? Class171.EnumerateProcessModules(gclass2_0) : class69_0);
 					ProcessModuleInfo gClass = @class[item2.method_8().method_0()];
 					if (gClass == null)
 					{

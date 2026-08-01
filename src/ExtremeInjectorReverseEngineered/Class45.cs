@@ -2,7 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 
-internal sealed class Class45<T, U> : IDisposable, IEnumerator, IDictionaryEnumerator
+internal sealed class DictionaryEnumeratorAdapter<T, U> : IDisposable, IEnumerator, IDictionaryEnumerator
 {
 	private readonly IEnumerator<KeyValuePair<T, U>> ienumerator_0;
 
@@ -38,7 +38,7 @@ internal sealed class Class45<T, U> : IDisposable, IEnumerator, IDictionaryEnume
 		ienumerator_0.Dispose();
 	}
 
-	public Class45(IEnumerable<KeyValuePair<T, U>> ienumerable_0)
+	public DictionaryEnumeratorAdapter(IEnumerable<KeyValuePair<T, U>> ienumerable_0)
 	{
 		ienumerator_0 = ienumerable_0.GetEnumerator();
 	}

@@ -5,52 +5,52 @@ using System.Runtime.Serialization;
 using System.Xml;
 
 [DataContract(Name = "\u206A\u200F\u202D\u206B\u206C\u202A\u202E\u200F\u200F\u206F\u202D\u200E\u206A\u200E\u206C\u200B\u202C\u206F\u206B\u202A\u206A\u206C\u202B\u200C\u200F\u200D\u200C\u202C\u202A\u200B\u200D\u200D\u206B\u206C\u202C\u200D\u206A\u202B\u202B\u206F\u202E", Namespace = "")]
-internal sealed class Class12
+internal sealed class ApplicationSettings
 {
 	[DataMember(Name = "ProcessName")]
 	public string string_0;
 
 	[DataMember(Name = "Modules")]
-	public List<Class16> list_0;
+	public List<InjectionModule> list_0;
 
 	[DataMember(Name = "Warnings")]
-	public Class15 class15_0;
+	public WarningSettings class15_0;
 
 	[DataMember(Name = "Options")]
-	public Class14 class14_0;
+	public InjectorOptions class14_0;
 
 	[DataMember(Name = "LastUpdateCheck")]
 	public DateTime dateTime_0;
 
-	public static Class12 class12_0;
+	public static ApplicationSettings class12_0;
 
 	private const string string_1 = "settings.xml";
 
-	public Class12()
+	public ApplicationSettings()
 	{
-		list_0 = new List<Class16>();
-		class14_0 = new Class14();
-		class15_0 = new Class15();
+		list_0 = new List<InjectionModule>();
+		class14_0 = new InjectorOptions();
+		class15_0 = new WarningSettings();
 	}
 
-	static Class12()
+	static ApplicationSettings()
 	{
-		class12_0 = smethod_0("settings.xml");
+		class12_0 = Load("settings.xml");
 	}
 
-	public static Class12 smethod_0(string string_2)
+	public static ApplicationSettings Load(string string_2)
 	{
 		if (!smethod_2(string_2))
 		{
-			return new Class12();
+			return new ApplicationSettings();
 		}
 		try
 		{
-			DataContractSerializer xmlObjectSerializer_ = smethod_4(smethod_3(typeof(Class12).TypeHandle));
+			DataContractSerializer xmlObjectSerializer_ = smethod_4(smethod_3(typeof(ApplicationSettings).TypeHandle));
 			XmlReader xmlReader = smethod_5(string_2);
 			try
 			{
-				return (Class12)smethod_6((XmlObjectSerializer)xmlObjectSerializer_, xmlReader);
+				return (ApplicationSettings)smethod_6((XmlObjectSerializer)xmlObjectSerializer_, xmlReader);
 			}
 			finally
 			{
@@ -62,13 +62,13 @@ internal sealed class Class12
 		}
 		catch (Exception)
 		{
-			return new Class12();
+			return new ApplicationSettings();
 		}
 	}
 
-	public static void smethod_1()
+	public static void Save()
 	{
-		DataContractSerializer xmlObjectSerializer_ = smethod_4(smethod_3(typeof(Class12).TypeHandle));
+		DataContractSerializer xmlObjectSerializer_ = smethod_4(smethod_3(typeof(ApplicationSettings).TypeHandle));
 		string string_ = "settings.xml";
 		XmlWriterSettings xmlWriterSettings_ = smethod_8();
 		smethod_9(xmlWriterSettings_, bool_0: true);

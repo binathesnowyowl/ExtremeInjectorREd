@@ -69,14 +69,14 @@ internal sealed class ProcessToolsForm : Form
 	public ProcessToolsForm()
 	{
 		Class171.smethod_399(this);
-		new Class11(tabControl_0);
+		new TabControlPaddingNativeWindow(tabControl_0);
 	}
 
 	private void method_2()
 	{
 		smethod_2(smethod_1(dataGridView_0));
 		smethod_2(smethod_1(dataGridView_1));
-		Class69 @class = Class171.smethod_42(method_0());
+		ProcessModuleCollection @class = Class171.EnumerateProcessModules(method_0());
 		foreach (ProcessModuleInfo item in @class)
 		{
 			if (!item.method_12())
@@ -106,8 +106,8 @@ internal sealed class ProcessToolsForm : Form
 		{
 			pictureBox_0.BackgroundImage = icon?.ToBitmap();
 		}
-		label_0.Text = string.Format("{0}\n\n{1}\n\nProcess ID: 0x{2:X} ({2})\n\nModules: {3}    Threads: {4}", method_0().method_2(), method_0().method_4(), method_0().method_0(), Class171.smethod_42(method_0()).Count, Class171.smethod_178(method_0()).Count);
-		foreach (Class75 item2 in Class171.smethod_178(method_0()))
+		label_0.Text = string.Format("{0}\n\n{1}\n\nProcess ID: 0x{2:X} ({2})\n\nModules: {3}    Threads: {4}", method_0().method_2(), method_0().method_4(), method_0().method_0(), Class171.EnumerateProcessModules(method_0()).Count, Class171.EnumerateProcessThreads(method_0()).Count);
+		foreach (ProcessThreadInfo item2 in Class171.EnumerateProcessThreads(method_0()))
 		{
 			DataGridViewRow dataGridViewRow3 = new DataGridViewRow
 			{
@@ -115,18 +115,18 @@ internal sealed class ProcessToolsForm : Form
 			};
 			dataGridViewRow3.Cells.Add(new DataGridViewTextBoxCell
 			{
-				Value = item2.method_0().ToString(),
-				Tag = item2.method_0()
+				Value = item2.GetThreadId().ToString(),
+				Tag = item2.GetThreadId()
 			});
 			dataGridViewRow3.Cells.Add(new DataGridViewTextBoxCell
 			{
-				Value = smethod_0(@class, item2.method_2()),
-				Tag = item2.method_2()
+				Value = smethod_0(@class, item2.GetStartAddress()),
+				Tag = item2.GetStartAddress()
 			});
 			dataGridViewRow3.Cells.Add(new DataGridViewTextBoxCell
 			{
-				Value = Class171.smethod_181(item2.method_7()),
-				Tag = item2.method_7()
+				Value = Class171.smethod_181(item2.GetPriorityLevel()),
+				Tag = item2.GetPriorityLevel()
 			});
 			dataGridView_1.Rows.Add(dataGridViewRow3);
 		}
@@ -245,15 +245,15 @@ internal sealed class ProcessToolsForm : Form
 		smethod_13((Control)control_, bool_);
 		if (smethod_14(timer_0))
 		{
-			Class171.smethod_88(this);
+			Class171.UpdateThreadActionButton(this);
 		}
 	}
 
 	internal void method_11(object sender, EventArgs e)
 	{
-		Class75 class75_ = (Class75)smethod_27((DataGridViewBand)smethod_26(smethod_25(dataGridView_1), 0));
+		ProcessThreadInfo class75_ = (ProcessThreadInfo)smethod_27((DataGridViewBand)smethod_26(smethod_25(dataGridView_1), 0));
 		bool flag;
-		if (!((flag = smethod_31(smethod_30((Control)button_3), "Resume")) ? Class171.smethod_97(class75_) : Class171.smethod_295(class75_)))
+		if (!((flag = smethod_31(smethod_30((Control)button_3), "Resume")) ? Class171.ResumeProcessThread(class75_) : Class171.SuspendProcessThread(class75_)))
 		{
 			smethod_11(smethod_32("Unable to ", flag ? "resume" : "suspend", " the selected thread."), "Extreme Injector v3", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 		}
@@ -261,12 +261,12 @@ internal sealed class ProcessToolsForm : Form
 		{
 			smethod_11(smethod_32("The selected thread has been ", flag ? "resumed" : "suspended", " successfully."), "Extreme Injector v3", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
 		}
-		Class171.smethod_88(this);
+		Class171.UpdateThreadActionButton(this);
 	}
 
 	internal void method_12(object sender, EventArgs e)
 	{
-		if (!Class171.smethod_74((Class75)smethod_27((DataGridViewBand)smethod_26(smethod_25(dataGridView_1), 0))))
+		if (!Class171.TerminateProcessThread((ProcessThreadInfo)smethod_27((DataGridViewBand)smethod_26(smethod_25(dataGridView_1), 0))))
 		{
 			smethod_11("Extreme Injector was unable to terminate the selected thread.", "Extreme Injector v3", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 		}

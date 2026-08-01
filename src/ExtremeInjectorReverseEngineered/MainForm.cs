@@ -13,25 +13,25 @@ public sealed class MainForm : Form
 	internal sealed class Class21
 	{
 		[CompilerGenerated]
-		private Class16 class16_0;
+		private InjectionModule class16_0;
 
 		[SpecialName]
 		[CompilerGenerated]
-		public Class16 method_0()
+		public InjectionModule method_0()
 		{
 			return class16_0;
 		}
 
 		[SpecialName]
 		[CompilerGenerated]
-		public void method_1(Class16 class16_1)
+		public void method_1(InjectionModule class16_1)
 		{
 			class16_0 = class16_1;
 		}
 
-		public Class21(Class16 class16_1)
+		public Class21(InjectionModule class16_1)
 		{
-			method_1(class16_1 ?? new Class16
+			method_1(class16_1 ?? new InjectionModule
 			{
 				bool_0 = true
 			});
@@ -102,7 +102,7 @@ public sealed class MainForm : Form
 			{
 				class24_0 = this
 			};
-			Class171.smethod_208(gform0_0, Class12.class12_0.class14_0.int_1, "Waiting {0} seconds before injection...");
+			Class171.smethod_208(gform0_0, ApplicationSettings.class12_0.class14_0.int_1, "Waiting {0} seconds before injection...");
 			closure8_0.bool_0 = false;
 			Class21[] array = class21_0;
 			IntPtr intptr_ = default(IntPtr);
@@ -138,7 +138,7 @@ public sealed class MainForm : Form
 						closure8_1.class26_0.bool_0 = false;
 					}
 				}
-				Class171.smethod_208(gform0_0, Class12.class12_0.class14_0.int_2, "Waiting {0} seconds before injecting the next DLL..");
+				Class171.smethod_208(gform0_0, ApplicationSettings.class12_0.class14_0.int_2, "Waiting {0} seconds before injecting the next DLL..");
 			}
 			smethod_2((Control)gform0_0, new Action(closure8_0.method_0));
 		}
@@ -373,36 +373,36 @@ public sealed class MainForm : Form
 		Class171.smethod_378(this);
 		Class171.smethod_336();
 		smethod_0(timer_0);
-		Class171.smethod_4(Class10.class10_0, smethod_1((Control)dataGridView_0));
-		Class10.class10_0.method_0(delegate(object sender, EventArgs0 e)
+		Class171.smethod_4(FileDropMessageFilter.Instance, smethod_1((Control)dataGridView_0));
+		FileDropMessageFilter.Instance.AddFileDroppedHandler(delegate(object sender, FileDropEventArgs e)
 		{
-			foreach (string item in e.method_1())
+			foreach (string item in e.GetFiles())
 			{
-				Class171.smethod_344(bool_0: true, (Class16)null, bool_1: true, this, item);
+				Class171.smethod_344(bool_0: true, (InjectionModule)null, bool_1: true, this, item);
 			}
-			Class12.smethod_1();
+			ApplicationSettings.Save();
 		});
 		if (Class127.bool_1)
 		{
 			smethod_2(dataGridView_0, DataGridViewHeaderBorderStyle.None);
 		}
-		foreach (Class16 item2 in Class12.class12_0.list_0)
+		foreach (InjectionModule item2 in ApplicationSettings.class12_0.list_0)
 		{
 			string string_ = item2.string_0;
 			Class171.smethod_344(item2.bool_0, item2, bool_1: false, this, string_);
 		}
-		smethod_3((Control)textBox_0, Class12.class12_0.string_0);
+		smethod_3((Control)textBox_0, ApplicationSettings.class12_0.string_0);
 		Class171.smethod_284(this);
-		if (DateTime.Now.Subtract(Class12.class12_0.dateTime_0).TotalDays >= 7.0)
+		if (DateTime.Now.Subtract(ApplicationSettings.class12_0.dateTime_0).TotalDays >= 7.0)
 		{
-			Class12.class12_0.dateTime_0 = DateTime.Now;
+			ApplicationSettings.class12_0.dateTime_0 = DateTime.Now;
 			ThreadPool.QueueUserWorkItem(delegate
 			{
 				Class171.smethod_401();
 			});
 		}
 		Class171.smethod_79(this);
-		Class12.smethod_1();
+		ApplicationSettings.Save();
 	}
 
 	internal void method_0(object sender, EventArgs e)
@@ -424,7 +424,7 @@ public sealed class MainForm : Form
 	{
 		if (gclass2_0 != null)
 		{
-			if (Class12.class12_0.class14_0.bool_0 && Class171.smethod_153(this).Length != 0)
+			if (ApplicationSettings.class12_0.class14_0.bool_0 && Class171.smethod_153(this).Length != 0)
 			{
 				smethod_4(timer_0);
 				Class171.smethod_10(this);
@@ -447,7 +447,7 @@ public sealed class MainForm : Form
 			return;
 		}
 		Rectangle rect = new Rectangle(0, 0, base.ClientSize.Width, base.ClientSize.Height);
-		using (LinearGradientBrush brush = new LinearGradientBrush(rect, Class12.class12_0.class14_0.Color_0, Class12.class12_0.class14_0.Color_1, 90f))
+		using (LinearGradientBrush brush = new LinearGradientBrush(rect, ApplicationSettings.class12_0.class14_0.Color_0, ApplicationSettings.class12_0.class14_0.Color_1, 90f))
 		{
 			e.Graphics.FillRectangle(brush, rect);
 		}
@@ -456,8 +456,8 @@ public sealed class MainForm : Form
 	internal void method_4(object sender, EventArgs e)
 	{
 		smethod_7(smethod_6(dataGridView_0));
-		Class12.class12_0.list_0.Clear();
-		Class12.smethod_1();
+		ApplicationSettings.class12_0.list_0.Clear();
+		ApplicationSettings.Save();
 	}
 
 	internal void method_5(object sender, EventArgs e)
@@ -466,8 +466,8 @@ public sealed class MainForm : Form
 		{
 			DataGridViewRow dataGridViewRow = smethod_10(smethod_8(dataGridView_0), 0);
 			smethod_11(smethod_6(dataGridView_0), dataGridViewRow);
-			Class12.class12_0.list_0.Remove(((Class21)smethod_12((DataGridViewBand)dataGridViewRow)).method_0());
-			Class12.smethod_1();
+			ApplicationSettings.class12_0.list_0.Remove(((Class21)smethod_12((DataGridViewBand)dataGridViewRow)).method_0());
+			ApplicationSettings.Save();
 		}
 	}
 
@@ -487,8 +487,8 @@ public sealed class MainForm : Form
 			smethod_15((FileDialog)openFileDialog, "DLL Files|*.dll");
 			if (smethod_16((CommonDialog)openFileDialog) == DialogResult.OK)
 			{
-				Class171.smethod_344(bool_0: true, (Class16)null, bool_1: true, this, smethod_17((FileDialog)openFileDialog));
-				Class12.smethod_1();
+				Class171.smethod_344(bool_0: true, (InjectionModule)null, bool_1: true, this, smethod_17((FileDialog)openFileDialog));
+				ApplicationSettings.Save();
 			}
 		}
 		finally
@@ -545,7 +545,7 @@ public sealed class MainForm : Form
 	internal void method_14(object sender, EventArgs e)
 	{
 		DoubleBuffered = true;
-		if (Class18.bool_0)
+		if (Program.bool_0)
 		{
 			smethod_3((Control)this, Class171.smethod_270(smethod_25(Class127.random_0, 10, 25)));
 		}
@@ -559,7 +559,7 @@ public sealed class MainForm : Form
 		}
 		if (!smethod_30(smethod_29((Control)textBox_0)))
 		{
-			if (!Class12.class12_0.class14_0.bool_0)
+			if (!ApplicationSettings.class12_0.class14_0.bool_0)
 			{
 				smethod_31("You have not selected or entered a process that is currently running.", "Extreme Injector v3", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
 			}
@@ -584,13 +584,13 @@ public sealed class MainForm : Form
 	}
 
 	[CompilerGenerated]
-	private void method_16(object sender, EventArgs0 e)
+	private void method_16(object sender, FileDropEventArgs e)
 	{
-		foreach (string item in e.method_1())
+		foreach (string item in e.GetFiles())
 		{
-			Class171.smethod_344(bool_0: true, (Class16)null, bool_1: true, this, item);
+			Class171.smethod_344(bool_0: true, (InjectionModule)null, bool_1: true, this, item);
 		}
-		Class12.smethod_1();
+		ApplicationSettings.Save();
 	}
 
 	static void smethod_0(System.Windows.Forms.Timer timer_1)

@@ -153,7 +153,7 @@ public sealed class SettingsForm : Form
 			FieldInfo[] array2 = array;
 			for (int i = 0; i < array2.Length; i++)
 			{
-				smethod_8(array2[i], (object)Class12.class12_0.class14_0.injectorScrambleOptions_0, (object)false);
+				smethod_8(array2[i], (object)ApplicationSettings.class12_0.class14_0.injectorScrambleOptions_0, (object)false);
 			}
 			smethod_3((Control)button_5, bool_0: false);
 		}
@@ -172,7 +172,7 @@ public sealed class SettingsForm : Form
 				if (obj != null)
 				{
 					int num2 = (int)((Attribute0)obj).method_0();
-					smethod_8(fieldInfo, (object)Class12.class12_0.class14_0.injectorScrambleOptions_0, (object)(num >= num2));
+					smethod_8(fieldInfo, (object)ApplicationSettings.class12_0.class14_0.injectorScrambleOptions_0, (object)(num >= num2));
 				}
 			}
 		}
@@ -187,8 +187,8 @@ public sealed class SettingsForm : Form
 	{
 		if (smethod_12("Are you sure you want to reset the settings?", "Extreme Injector v3", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.Yes)
 		{
-			Class12.class12_0 = new Class12();
-			Class12.smethod_1();
+			ApplicationSettings.class12_0 = new ApplicationSettings();
+			ApplicationSettings.Save();
 			Class171.smethod_253(this);
 		}
 	}
@@ -210,9 +210,9 @@ public sealed class SettingsForm : Form
 
 	internal void method_11(object sender, EventArgs e)
 	{
-		if (!Class12.class12_0.class15_0.bool_2)
+		if (!ApplicationSettings.class12_0.class15_0.bool_2)
 		{
-			Class12.class12_0.class15_0.bool_2 = true;
+			ApplicationSettings.class12_0.class15_0.bool_2 = true;
 			smethod_12("Extreme Injector v3 automatically scrambles DLLs on injection. You only need to use this if you are using another injector.", "Extreme Injector v3", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
 		}
 		OpenFileDialog openFileDialog = smethod_14();
@@ -242,7 +242,7 @@ public sealed class SettingsForm : Form
 						{
 							return;
 						}
-						InjectorScrambleOptions injectorScrambleOptions_ = Class12.class12_0.class14_0.injectorScrambleOptions_0;
+						InjectorScrambleOptions injectorScrambleOptions_ = ApplicationSettings.class12_0.class14_0.injectorScrambleOptions_0;
 						Class131 class2 = new Class131();
 						class2.method_21(injectorScrambleOptions_.CreateNewEntryPoint);
 						class2.method_3(injectorScrambleOptions_.InsertExtraSections);
@@ -335,10 +335,10 @@ public sealed class SettingsForm : Form
 				encoding_2 = smethod_28();
 				Class171.smethod_184(encoding_2, gClass, string_2);
 				string string_3 = Class171.smethod_146(".exe");
-				Class12.smethod_1();
+				ApplicationSettings.Save();
 				MemoryStream memoryStream = smethod_29();
 				Class171.smethod_58(gClass, (Stream)memoryStream);
-				Class9.smethod_3(smethod_30(memoryStream), string_3);
+				ManagedPayloadWrapperBuilder.BuildExecutable(smethod_30(memoryStream), string_3);
 				Class171.smethod_286(string_3);
 				smethod_31(string_3, Class171.smethod_312());
 				smethod_32(0);
@@ -366,30 +366,30 @@ public sealed class SettingsForm : Form
 
 	internal void method_13(object sender, EventArgs e)
 	{
-		smethod_33(colorDialog_0, Class12.class12_0.class14_0.Color_2);
+		smethod_33(colorDialog_0, ApplicationSettings.class12_0.class14_0.Color_2);
 		if (smethod_16((CommonDialog)colorDialog_0) == DialogResult.OK)
 		{
-			Class12.class12_0.class14_0.Color_2 = smethod_34(colorDialog_0);
+			ApplicationSettings.class12_0.class14_0.Color_2 = smethod_34(colorDialog_0);
 		}
 		Class171.smethod_253(this);
 	}
 
 	internal void method_14(object sender, EventArgs e)
 	{
-		smethod_33(colorDialog_0, Class12.class12_0.class14_0.Color_0);
+		smethod_33(colorDialog_0, ApplicationSettings.class12_0.class14_0.Color_0);
 		if (smethod_16((CommonDialog)colorDialog_0) == DialogResult.OK)
 		{
-			Class12.class12_0.class14_0.Color_0 = smethod_34(colorDialog_0);
+			ApplicationSettings.class12_0.class14_0.Color_0 = smethod_34(colorDialog_0);
 		}
 		Class171.smethod_253(this);
 	}
 
 	internal void method_15(object sender, EventArgs e)
 	{
-		smethod_33(colorDialog_0, Class12.class12_0.class14_0.Color_1);
+		smethod_33(colorDialog_0, ApplicationSettings.class12_0.class14_0.Color_1);
 		if (smethod_16((CommonDialog)colorDialog_0) == DialogResult.OK)
 		{
-			Class12.class12_0.class14_0.Color_1 = smethod_34(colorDialog_0);
+			ApplicationSettings.class12_0.class14_0.Color_1 = smethod_34(colorDialog_0);
 		}
 		Class171.smethod_253(this);
 	}

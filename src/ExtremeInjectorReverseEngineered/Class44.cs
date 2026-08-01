@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
 
-internal sealed class Class44<T> : Comparer<T>
+internal sealed class ComparisonComparer<T> : Comparer<T>
 {
 	private readonly Comparison<T> comparison_0;
 
-	public Class44(Comparison<T> comparison_1)
+	public ComparisonComparer(Comparison<T> comparison_1)
 	{
 		if (comparison_1 == null)
 		{

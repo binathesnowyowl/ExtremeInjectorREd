@@ -3,7 +3,7 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Windows.Forms;
 
-internal sealed class Class10 : IMessageFilter
+internal sealed class FileDropMessageFilter : IMessageFilter
 {
 	internal struct Struct4
 	{
@@ -40,27 +40,27 @@ internal sealed class Class10 : IMessageFilter
 		public Enum0 enum0_0;
 	}
 
-	public static Class10 class10_0 = new Class10();
+	public static FileDropMessageFilter Instance = new FileDropMessageFilter();
 
 	[CompilerGenerated]
-	internal EventHandler<EventArgs0> eventHandler_0;
+	internal EventHandler<FileDropEventArgs> FileDropped;
 
 	[SpecialName]
 	[CompilerGenerated]
-	public void method_0(EventHandler<EventArgs0> eventHandler_1)
+	public void AddFileDroppedHandler(EventHandler<FileDropEventArgs> eventHandler_1)
 	{
-		EventHandler<EventArgs0> eventHandler = eventHandler_0;
-		EventHandler<EventArgs0> eventHandler2;
+		EventHandler<FileDropEventArgs> eventHandler = FileDropped;
+		EventHandler<FileDropEventArgs> eventHandler2;
 		do
 		{
 			eventHandler2 = eventHandler;
-			EventHandler<EventArgs0> value = (EventHandler<EventArgs0>)smethod_0((Delegate)eventHandler2, (Delegate)eventHandler_1);
-			eventHandler = Interlocked.CompareExchange(ref eventHandler_0, value, eventHandler2);
+			EventHandler<FileDropEventArgs> value = (EventHandler<FileDropEventArgs>)smethod_0((Delegate)eventHandler2, (Delegate)eventHandler_1);
+			eventHandler = Interlocked.CompareExchange(ref FileDropped, value, eventHandler2);
 		}
 		while ((object)eventHandler != eventHandler2);
 	}
 
-	protected Class10()
+	protected FileDropMessageFilter()
 	{
 		smethod_1((IMessageFilter)this);
 	}

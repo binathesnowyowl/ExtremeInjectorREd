@@ -3,7 +3,7 @@ using System.ComponentModel;
 using System.Globalization;
 using System.Linq;
 
-internal sealed class Class66 : TypeConverter
+internal sealed class ImmediateOperandConverter : TypeConverter
 {
 	public override bool CanConvertFrom(ITypeDescriptorContext context, Type sourceType)
 	{

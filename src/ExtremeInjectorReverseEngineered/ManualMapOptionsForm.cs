@@ -21,17 +21,17 @@ internal sealed class ManualMapOptionsForm : Form
 	public ManualMapOptionsForm()
 	{
 		Class171.smethod_228(this);
-		smethod_0(checkBox_2, Class12.class12_0.class14_0.class13_0.HideFromDebugger);
-		smethod_0(checkBox_1, Class12.class12_0.class14_0.class13_0.ManualResolveImports);
-		smethod_0(checkBox_0, Class12.class12_0.class14_0.class13_0.DisableExceptionSupport);
-		smethod_0(checkBox_3, Class12.class12_0.class14_0.class13_0.DisableSehValidation);
+		smethod_0(checkBox_2, ApplicationSettings.class12_0.class14_0.class13_0.HideFromDebugger);
+		smethod_0(checkBox_1, ApplicationSettings.class12_0.class14_0.class13_0.ManualResolveImports);
+		smethod_0(checkBox_0, ApplicationSettings.class12_0.class14_0.class13_0.DisableExceptionSupport);
+		smethod_0(checkBox_3, ApplicationSettings.class12_0.class14_0.class13_0.DisableSehValidation);
 	}
 
 	internal void method_0(object sender, EventArgs e)
 	{
 		if (smethod_1((Control)this))
 		{
-			Class12.class12_0.class14_0.class13_0.HideFromDebugger = smethod_2(checkBox_2);
+			ApplicationSettings.class12_0.class14_0.class13_0.HideFromDebugger = smethod_2(checkBox_2);
 		}
 	}
 
@@ -39,7 +39,7 @@ internal sealed class ManualMapOptionsForm : Form
 	{
 		if (smethod_1((Control)this))
 		{
-			Class12.class12_0.class14_0.class13_0.ManualResolveImports = smethod_2(checkBox_1);
+			ApplicationSettings.class12_0.class14_0.class13_0.ManualResolveImports = smethod_2(checkBox_1);
 		}
 	}
 
@@ -51,7 +51,7 @@ internal sealed class ManualMapOptionsForm : Form
 			{
 				smethod_0(checkBox_0, bool_0: false);
 			}
-			Class12.class12_0.class14_0.class13_0.DisableExceptionSupport = smethod_2(checkBox_0);
+			ApplicationSettings.class12_0.class14_0.class13_0.DisableExceptionSupport = smethod_2(checkBox_0);
 		}
 	}
 
@@ -63,7 +63,7 @@ internal sealed class ManualMapOptionsForm : Form
 			{
 				smethod_0(checkBox_3, bool_0: false);
 			}
-			Class12.class12_0.class14_0.class13_0.DisableSehValidation = smethod_2(checkBox_3);
+			ApplicationSettings.class12_0.class14_0.class13_0.DisableSehValidation = smethod_2(checkBox_3);
 		}
 	}
 

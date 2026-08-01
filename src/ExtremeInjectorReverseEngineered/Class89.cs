@@ -375,7 +375,7 @@ internal sealed class Class89 : Class85
 
 	private bool method_37(Class172 class172_0, uint uint_0)
 	{
-		ProcessModuleInfo gClass = Class171.smethod_42(method_19())["ntdll.dll"];
+		ProcessModuleInfo gClass = Class171.EnumerateProcessModules(method_19())["ntdll.dll"];
 		if (gClass != null)
 		{
 			IntPtr intPtr = Class171.smethod_221(gClass, "RtlActivateActivationContext", bool_0: false);
@@ -466,7 +466,7 @@ internal sealed class Class89 : Class85
 		@class.method_5(string_0);
 		@class.method_7(smethod_15(string_0));
 		@class.method_9(enum44_0);
-		@class.method_3(Class171.smethod_42(method_19()).method_0(string_0));
+		@class.method_3(Class171.EnumerateProcessModules(method_19()).FindBaseAddress(string_0));
 		Class172 class2 = @class;
 		if (class2.method_2() != IntPtr.Zero)
 		{
@@ -502,26 +502,26 @@ internal sealed class Class89 : Class85
 		}
 		if (method_44(class2) && method_43(class2))
 		{
-			Class171.smethod_261(Class171.smethod_42(method_19()), class3, intPtr, Class171.smethod_419(method_19()));
+			Class171.TrackMappedModule(Class171.EnumerateProcessModules(method_19()), class3, intPtr, Class171.smethod_419(method_19()));
 			if (method_42(class2, class3.method_10()))
 			{
 				if ((enum44_0 & Enum44.flag_7) == 0 && class3.method_12() != null && !method_42(class2, class3.method_12()))
 				{
-					Class171.smethod_278(intPtr, Class171.smethod_42(method_19()));
+					Class171.UntrackMappedModule(intPtr, Class171.EnumerateProcessModules(method_19()));
 					Class171.smethod_363(class2);
 					vmethod_6(class2.method_2());
 					return IntPtr.Zero;
 				}
 				if (!method_41(class2))
 				{
-					Class171.smethod_278(intPtr, Class171.smethod_42(method_19()));
+					Class171.UntrackMappedModule(intPtr, Class171.EnumerateProcessModules(method_19()));
 					Class171.smethod_363(class2);
 					vmethod_6(class2.method_2());
 					return IntPtr.Zero;
 				}
 				if ((enum44_0 & Enum44.flag_1) == 0 && !Class171.smethod_416(this, class2))
 				{
-					Class171.smethod_278(intPtr, Class171.smethod_42(method_19()));
+					Class171.UntrackMappedModule(intPtr, Class171.EnumerateProcessModules(method_19()));
 					Class171.smethod_363(class2);
 					vmethod_6(class2.method_2());
 					return IntPtr.Zero;
@@ -530,7 +530,7 @@ internal sealed class Class89 : Class85
 				list_0.Add(class2);
 				return class2.method_2();
 			}
-			Class171.smethod_278(intPtr, Class171.smethod_42(method_19()));
+			Class171.UntrackMappedModule(intPtr, Class171.EnumerateProcessModules(method_19()));
 			Class171.smethod_363(class2);
 			vmethod_6(class2.method_2());
 			return IntPtr.Zero;
@@ -560,7 +560,7 @@ internal sealed class Class89 : Class85
 		{
 			return true;
 		}
-		ProcessModuleInfo gClass = Class171.smethod_42(method_19())["ntdll.dll"];
+		ProcessModuleInfo gClass = Class171.EnumerateProcessModules(method_19())["ntdll.dll"];
 		if (gClass != null)
 		{
 			IntPtr intPtr = Class171.smethod_221(gClass, "RtlUnwind", bool_0: false);
@@ -660,7 +660,7 @@ internal sealed class Class89 : Class85
 				{
 					break;
 				}
-				ProcessModuleInfo gClass = Class171.smethod_194(Class171.smethod_42(method_19()), intPtr);
+				ProcessModuleInfo gClass = Class171.FindModuleByBaseAddress(Class171.EnumerateProcessModules(method_19()), intPtr);
 				if (gClass != null)
 				{
 					IntPtr intptr_ = class172_0.method_2().smethod_9(@class.method_6());

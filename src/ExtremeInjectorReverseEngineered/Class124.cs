@@ -128,65 +128,65 @@ internal static class Class124
 		public byte byte_1;
 	}
 
-	public struct Struct38
+	public struct SystemProcessInformation
 	{
-		public uint uint_0;
+		public uint NextEntryOffset;
 
-		public uint uint_1;
+		public uint NumberOfThreads;
 
 		[MarshalAs(UnmanagedType.ByValArray, SizeConst = 3)]
-		private long[] long_0;
+		private long[] reserved;
 
-		public long long_1;
+		public long CreateTime;
 
-		public long long_2;
+		public long UserTime;
 
-		public long long_3;
+		public long KernelTime;
 
-		public Struct42 struct42_0;
+		public Struct42 ImageName;
 
-		public uint uint_2;
+		public uint BasePriority;
 
-		public IntPtr intptr_0;
+		public IntPtr UniqueProcessId;
 
-		public IntPtr intptr_1;
+		public IntPtr InheritedFromUniqueProcessId;
 
-		public uint uint_3;
+		public uint HandleCount;
 
-		public uint uint_4;
+		public uint SessionId;
 
-		public IntPtr intptr_2;
+		public IntPtr UniqueProcessKey;
 
-		public Struct41 struct41_0;
+		public Struct41 VmCounters;
 
-		public IntPtr intptr_3;
+		public IntPtr PrivatePageCount;
 
-		public Struct40 struct40_0;
+		public Struct40 IoCounters;
 	}
 
-	public struct Struct39
+	public struct SystemThreadInformation
 	{
-		public long long_0;
+		public long KernelTime;
 
-		public long long_1;
+		public long UserTime;
 
-		public long long_2;
+		public long CreateTime;
 
-		public uint uint_0;
+		public uint WaitTime;
 
-		public IntPtr intptr_0;
+		public IntPtr StartAddress;
 
-		public Struct47 struct47_0;
+		public Struct47 ClientId;
 
-		public uint uint_1;
+		public uint Priority;
 
-		public int int_0;
+		public int BasePriority;
 
-		public uint uint_2;
+		public uint ContextSwitchCount;
 
-		public uint uint_3;
+		public uint ThreadState;
 
-		public Enum23 enum23_0;
+		public Enum23 WaitReason;
 	}
 
 	public struct Struct40

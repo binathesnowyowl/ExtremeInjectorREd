@@ -30,7 +30,7 @@ internal sealed class Class88 : Class85
 			{
 				throw smethod_12("Unable to open the specified process for injection.");
 			}
-			IntPtr intPtr = Class171.smethod_221(Class171.smethod_42(method_19())["ntdll.dll"] ?? throw smethod_11("Unable to find ntdll.dll in the specified process."), "LdrLoadDll", bool_0: false);
+			IntPtr intPtr = Class171.smethod_221(Class171.EnumerateProcessModules(method_19())["ntdll.dll"] ?? throw smethod_11("Unable to find ntdll.dll in the specified process."), "LdrLoadDll", bool_0: false);
 			if (intPtr == IntPtr.Zero)
 			{
 				throw smethod_13("Unable to find the LdrLoadDll function inside the specified process.");

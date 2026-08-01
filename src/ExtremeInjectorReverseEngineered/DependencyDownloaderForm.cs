@@ -400,7 +400,7 @@ internal sealed class DependencyDownloaderForm : Form
 
 	internal string string_2;
 
-	private Class20 class20_0 = new Class20();
+	private CookieWebClient class20_0 = new CookieWebClient();
 
 	private IContainer icontainer_0;
 

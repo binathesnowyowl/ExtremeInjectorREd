@@ -2,14 +2,14 @@ using System;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 
-internal sealed class Class11 : NativeWindow
+internal sealed class TabControlPaddingNativeWindow : NativeWindow
 {
 	private readonly TabControl tabControl_0;
 
-	public Class11(TabControl tabControl_1)
+	public TabControlPaddingNativeWindow(TabControl tabControl_1)
 	{
 		tabControl_0 = tabControl_1;
-		smethod_0((Control)tabControl_1, new EventHandler(method_0));
+		smethod_0((Control)tabControl_1, new EventHandler(HandleDestroyed));
 		smethod_2((NativeWindow)this, smethod_1((Control)tabControl_1));
 	}
 
@@ -27,9 +27,9 @@ internal sealed class Class11 : NativeWindow
 		base.WndProc(ref m);
 	}
 
-	private void method_0(object sender, EventArgs e)
+	private void HandleDestroyed(object sender, EventArgs e)
 	{
-		smethod_3((Control)tabControl_0, new EventHandler(method_0));
+		smethod_3((Control)tabControl_0, new EventHandler(HandleDestroyed));
 		smethod_4((NativeWindow)this);
 	}
 

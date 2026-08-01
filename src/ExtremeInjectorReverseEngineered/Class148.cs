@@ -126,7 +126,7 @@ internal class Class148
 		}
 	}
 
-	public GClass0<string, List<string>> gclass0_0 = new GClass0<string, List<string>>(smethod_0());
+	public SortableOrderedDictionary<string, List<string>> gclass0_0 = new SortableOrderedDictionary<string, List<string>>(smethod_0());
 
 	public List<Class160> list_0 = new List<Class160>();
 

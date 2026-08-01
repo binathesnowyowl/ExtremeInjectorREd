@@ -226,7 +226,7 @@ internal static class Class49
 		struct19_0 = default(Struct19);
 		struct20_0 = default(Struct20);
 		uint_0 = uint.MaxValue;
-		class123_0 = new Class123(bool_0 ? Class171.smethod_304() : Class171.smethod_287());
+		class123_0 = new Class123(bool_0 ? Class171.LoadAsmJitX64() : Class171.LoadAsmJitX86());
 		Class171.smethod_306();
 	}
 }

@@ -28,7 +28,7 @@ internal sealed class Class86 : Class85
 		{
 			if (method_8(method_19().method_0()))
 			{
-				ProcessModuleInfo gClass = Class171.smethod_42(method_19())["ntdll.dll"];
+				ProcessModuleInfo gClass = Class171.EnumerateProcessModules(method_19())["ntdll.dll"];
 				if (gClass == null)
 				{
 					throw smethod_11("Unable to find ntdll.dll in the specified process.");

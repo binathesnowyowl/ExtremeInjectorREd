@@ -23,7 +23,7 @@ internal sealed class Class87 : Class85
 		{
 			throw smethod_7("Unable to open the specified process for injection.");
 		}
-		IntPtr intPtr = Class171.smethod_221(Class171.smethod_42(method_19())["kernel32.dll"] ?? throw smethod_8("Unable to find kernel32.dll in the specified process."), "LoadLibraryW", bool_0: false);
+		IntPtr intPtr = Class171.smethod_221(Class171.EnumerateProcessModules(method_19())["kernel32.dll"] ?? throw smethod_8("Unable to find kernel32.dll in the specified process."), "LoadLibraryW", bool_0: false);
 		if (!(intPtr == IntPtr.Zero))
 		{
 			byte[] array = smethod_12(smethod_10(), smethod_11(string_0, "\u0000"));
@@ -43,7 +43,7 @@ internal sealed class Class87 : Class85
 				Class171.smethod_152((Class83)this, intPtr3, -1);
 				vmethod_6(intPtr2);
 				Class171.smethod_108((Class83)this, intPtr3);
-				return Class171.smethod_42(method_19()).method_0(smethod_14(string_0));
+				return Class171.EnumerateProcessModules(method_19()).FindBaseAddress(smethod_14(string_0));
 			}
 			throw smethod_13("Unable to allocate memory for the injection path.");
 		}

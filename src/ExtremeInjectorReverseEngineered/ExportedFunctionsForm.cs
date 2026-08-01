@@ -8,7 +8,7 @@ using System.Windows.Forms;
 internal sealed class ExportedFunctionsForm : Form
 {
 	[CompilerGenerated]
-	private Class16 class16_0;
+	private InjectionModule class16_0;
 
 	[CompilerGenerated]
 	private Class154 class154_0;
@@ -43,14 +43,14 @@ internal sealed class ExportedFunctionsForm : Form
 
 	[SpecialName]
 	[CompilerGenerated]
-	internal Class16 method_0()
+	internal InjectionModule method_0()
 	{
 		return class16_0;
 	}
 
 	[SpecialName]
 	[CompilerGenerated]
-	internal void method_1(Class16 class16_1)
+	internal void method_1(InjectionModule class16_1)
 	{
 		class16_0 = class16_1;
 	}
@@ -126,7 +126,7 @@ internal sealed class ExportedFunctionsForm : Form
 		{
 			return;
 		}
-		foreach (Class17 item2 in method_0().list_0)
+		foreach (ExportParameter item2 in method_0().list_0)
 		{
 			Class171.smethod_337(this, item2.string_0, item2.enum5_0, bool_0: false);
 		}

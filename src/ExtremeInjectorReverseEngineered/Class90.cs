@@ -34,7 +34,7 @@ internal sealed class Class90 : Class85
 		{
 			if (method_8(method_19().method_0()))
 			{
-				ProcessModuleInfo gclass1_ = Class171.smethod_42(method_19())["kernel32.dll"] ?? throw smethod_12("Unable to find kernel32.dll in the specified process.");
+				ProcessModuleInfo gclass1_ = Class171.EnumerateProcessModules(method_19())["kernel32.dll"] ?? throw smethod_12("Unable to find kernel32.dll in the specified process.");
 				IntPtr intPtr = Class171.smethod_221(gclass1_, "LoadLibraryW", bool_0: false);
 				if (intPtr == IntPtr.Zero)
 				{
@@ -45,18 +45,18 @@ internal sealed class Class90 : Class85
 				{
 					throw smethod_14("Unable to find the GetLastError function inside the specified process.");
 				}
-				List<Class75> list = Class171.smethod_178(method_19());
+				List<ProcessThreadInfo> list = Class171.EnumerateProcessThreads(method_19());
 				if (list.Count == 0)
 				{
 					throw smethod_15("There are no valid threads to hijack.");
 				}
-				Class75 @class = list[0];
+				ProcessThreadInfo @class = list[0];
 				Class124.Enum31 @enum = Class124.Enum31.flag_1 | Class124.Enum31.flag_2 | Class124.Enum31.flag_3;
 				if (Class127.bool_0 && Class171.smethod_419(method_19()))
 				{
 					@enum |= Class124.Enum31.flag_5;
 				}
-				IntPtr intPtr3 = Class171.OpenThread(@enum, bool_0: false, @class.method_0());
+				IntPtr intPtr3 = Class171.OpenThread(@enum, bool_0: false, @class.GetThreadId());
 				if (intPtr3 == IntPtr.Zero)
 				{
 					throw smethod_13("Unable to open the main thread of the specified process.");

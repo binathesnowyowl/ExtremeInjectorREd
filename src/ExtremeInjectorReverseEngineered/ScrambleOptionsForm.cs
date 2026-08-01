@@ -107,7 +107,7 @@ public sealed class ScrambleOptionsForm : Form
 				FieldInfo fieldInfo_ = smethod_0((Control)checkBox) as FieldInfo;
 				if (!smethod_1(fieldInfo_, (FieldInfo)null))
 				{
-					smethod_3(fieldInfo_, (object)Class12.class12_0.class14_0.injectorScrambleOptions_0, (object)smethod_2(checkBox));
+					smethod_3(fieldInfo_, (object)ApplicationSettings.class12_0.class14_0.injectorScrambleOptions_0, (object)smethod_2(checkBox));
 				}
 			}
 		}

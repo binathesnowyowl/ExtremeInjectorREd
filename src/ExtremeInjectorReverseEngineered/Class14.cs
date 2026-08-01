@@ -4,13 +4,13 @@ using System.Runtime.Serialization;
 using ExtremeInjector;
 
 [DataContract(Name = "\u206B\u202E\u200F\u200E\u206D\u202A\u200D\u206A\u206B\u200E\u206C\u206B\u206D\u200D\u200F\u206C\u200E\u202C\u200F\u202E\u200F\u200C\u206E\u202D\u202A\u206B\u206D\u202C\u200F\u202D\u200C\u202A\u202D\u200E\u206A\u202D\u202E\u202A\u200E\u202E\u202E", Namespace = "")]
-internal sealed class Class14
+internal sealed class InjectorOptions
 {
 	[DataMember(Name = "Method")]
 	public int int_0;
 
 	[DataMember(Name = "Advanced")]
-	public Class13 class13_0;
+	public ManualMapAdvancedOptions class13_0;
 
 	[DataMember(Name = "Scramble")]
 	public InjectorScrambleOptions injectorScrambleOptions_0;
@@ -101,12 +101,12 @@ internal sealed class Class14
 		}
 	}
 
-	public Class14()
+	public InjectorOptions()
 	{
 		Color_0 = Color.DodgerBlue;
 		Color_1 = Color.DeepSkyBlue;
 		Color_2 = Color.White;
-		class13_0 = new Class13();
+		class13_0 = new ManualMapAdvancedOptions();
 		injectorScrambleOptions_0 = new InjectorScrambleOptions();
 	}
 

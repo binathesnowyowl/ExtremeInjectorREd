@@ -5,13 +5,13 @@ using System.Runtime.CompilerServices;
 
 [GeneratedCode("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
 [CompilerGenerated]
-internal sealed class Class68
+internal sealed class EmbeddedResources
 {
-	internal static ResourceManager resourceManager_0;
+	internal static ResourceManager ResourceManager;
 
-	internal static CultureInfo cultureInfo_0;
+	internal static CultureInfo Culture;
 
-	internal Class68()
+	internal EmbeddedResources()
 	{
 	}
 }

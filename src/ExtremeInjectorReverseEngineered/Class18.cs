@@ -3,7 +3,7 @@ using System.Diagnostics;
 using System.Reflection;
 using System.Windows.Forms;
 
-internal static class Class18
+internal static class Program
 {
 	internal static bool bool_0;
 

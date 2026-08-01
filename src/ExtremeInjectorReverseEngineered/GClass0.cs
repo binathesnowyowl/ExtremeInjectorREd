@@ -5,7 +5,7 @@ using System.Collections.Specialized;
 using System.Linq;
 using System.Runtime.CompilerServices;
 
-public sealed class GClass0<T, U> : IDictionary<T, U>, ICollection<KeyValuePair<T, U>>, IEnumerable<KeyValuePair<T, U>>, Interface1<T, U>, IEnumerable, IOrderedDictionary, IDictionary, ICollection
+public sealed class SortableOrderedDictionary<T, U> : IDictionary<T, U>, ICollection<KeyValuePair<T, U>>, IEnumerable<KeyValuePair<T, U>>, Interface1<T, U>, IEnumerable, IOrderedDictionary, IDictionary, ICollection
 {
 	[Serializable]
 	[CompilerGenerated]
@@ -64,7 +64,7 @@ public sealed class GClass0<T, U> : IDictionary<T, U>, ICollection<KeyValuePair<
 		}
 	}
 
-	private Class41<T, KeyValuePair<T, U>> class41_0;
+	private SortableKeyedCollection<T, KeyValuePair<T, U>> class41_0;
 
 	[CompilerGenerated]
 	private IEqualityComparer<T> iequalityComparer_0;
@@ -285,17 +285,17 @@ public sealed class GClass0<T, U> : IDictionary<T, U>, ICollection<KeyValuePair<
 		}
 	}
 
-	public GClass0()
+	public SortableOrderedDictionary()
 	{
 		method_0();
 	}
 
-	public GClass0(IEqualityComparer<T> iequalityComparer_1)
+	public SortableOrderedDictionary(IEqualityComparer<T> iequalityComparer_1)
 	{
 		method_0(iequalityComparer_1);
 	}
 
-	public GClass0(Interface1<T, U> interface1_0)
+	public SortableOrderedDictionary(Interface1<T, U> interface1_0)
 	{
 		method_0();
 		IEnumerator<KeyValuePair<T, U>> enumerator = interface1_0.imethod_8();
@@ -316,7 +316,7 @@ public sealed class GClass0<T, U> : IDictionary<T, U>, ICollection<KeyValuePair<
 		}
 	}
 
-	public GClass0(Interface1<T, U> interface1_0, IEqualityComparer<T> iequalityComparer_1)
+	public SortableOrderedDictionary(Interface1<T, U> interface1_0, IEqualityComparer<T> iequalityComparer_1)
 	{
 		method_0(iequalityComparer_1);
 		IEnumerator<KeyValuePair<T, U>> enumerator = interface1_0.imethod_8();
@@ -340,7 +340,7 @@ public sealed class GClass0<T, U> : IDictionary<T, U>, ICollection<KeyValuePair<
 	private void method_0(IEqualityComparer<T> iequalityComparer_1 = null)
 	{
 		IEqualityComparer_0 = iequalityComparer_1;
-		class41_0 = ((iequalityComparer_1 != null) ? new Class41<T, KeyValuePair<T, U>>((KeyValuePair<T, U> keyValuePair_0) => keyValuePair_0.Key, iequalityComparer_1) : new Class41<T, KeyValuePair<T, U>>((KeyValuePair<T, U> keyValuePair_0) => keyValuePair_0.Key));
+		class41_0 = ((iequalityComparer_1 != null) ? new SortableKeyedCollection<T, KeyValuePair<T, U>>((KeyValuePair<T, U> keyValuePair_0) => keyValuePair_0.Key, iequalityComparer_1) : new SortableKeyedCollection<T, KeyValuePair<T, U>>((KeyValuePair<T, U> keyValuePair_0) => keyValuePair_0.Key));
 	}
 
 	public void imethod_0(T key, U value)
@@ -421,35 +421,35 @@ public sealed class GClass0<T, U> : IDictionary<T, U>, ICollection<KeyValuePair<
 		return false;
 	}
 
-	public void method_1()
+	public void SortByKey()
 	{
-		class41_0.method_0();
+		class41_0.SortByKey();
 	}
 
-	public void method_2(IComparer<T> icomparer_0)
+	public void SortByKey(IComparer<T> icomparer_0)
 	{
-		class41_0.method_1(icomparer_0);
+		class41_0.SortByKey(icomparer_0);
 	}
 
-	public void method_3(Comparison<T> comparison_0)
+	public void SortByKey(Comparison<T> comparison_0)
 	{
-		class41_0.method_2(comparison_0);
+		class41_0.SortByKey(comparison_0);
 	}
 
-	public void method_4()
+	public void SortByValue()
 	{
 		Comparer<U> @default = Comparer<U>.Default;
-		method_5(@default);
+		SortByValue(@default);
 	}
 
-	public void method_5(IComparer<U> icomparer_0)
+	public void SortByValue(IComparer<U> icomparer_0)
 	{
-		class41_0.method_4((KeyValuePair<T, U> keyValuePair_0, KeyValuePair<T, U> keyValuePair_1) => icomparer_0.Compare(keyValuePair_0.Value, keyValuePair_1.Value));
+		class41_0.SortItems((KeyValuePair<T, U> keyValuePair_0, KeyValuePair<T, U> keyValuePair_1) => icomparer_0.Compare(keyValuePair_0.Value, keyValuePair_1.Value));
 	}
 
-	public void method_6(Comparison<U> comparison_0)
+	public void SortByValue(Comparison<U> comparison_0)
 	{
-		class41_0.method_4((KeyValuePair<T, U> keyValuePair_0, KeyValuePair<T, U> keyValuePair_1) => comparison_0(keyValuePair_0.Value, keyValuePair_1.Value));
+		class41_0.SortItems((KeyValuePair<T, U> keyValuePair_0, KeyValuePair<T, U> keyValuePair_1) => comparison_0(keyValuePair_0.Value, keyValuePair_1.Value));
 	}
 
 	void IDictionary<T, U>.Add(T key, U value)
@@ -509,7 +509,7 @@ public sealed class GClass0<T, U> : IDictionary<T, U>, ICollection<KeyValuePair<
 
 	IDictionaryEnumerator IOrderedDictionary.GetEnumerator()
 	{
-		return new Class45<T, U>(this);
+		return new DictionaryEnumeratorAdapter<T, U>(this);
 	}
 
 	void IOrderedDictionary.Insert(int index, object key, object value)
@@ -539,7 +539,7 @@ public sealed class GClass0<T, U> : IDictionary<T, U>, ICollection<KeyValuePair<
 
 	IDictionaryEnumerator IDictionary.GetEnumerator()
 	{
-		return new Class45<T, U>(this);
+		return new DictionaryEnumeratorAdapter<T, U>(this);
 	}
 
 	void IDictionary.Remove(object key)

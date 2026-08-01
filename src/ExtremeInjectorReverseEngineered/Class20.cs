@@ -3,26 +3,26 @@ using System.Collections.Specialized;
 using System.Net;
 using System.Runtime.CompilerServices;
 
-internal sealed class Class20 : WebClient
+internal sealed class CookieWebClient : WebClient
 {
 	[CompilerGenerated]
 	private CookieContainer cookieContainer_0;
 
-	public Class20()
+	public CookieWebClient()
 	{
-		method_1(smethod_0());
+		SetCookieContainer(smethod_0());
 	}
 
 	[SpecialName]
 	[CompilerGenerated]
-	public CookieContainer method_0()
+	public CookieContainer GetCookieContainer()
 	{
 		return cookieContainer_0;
 	}
 
 	[SpecialName]
 	[CompilerGenerated]
-	public void method_1(CookieContainer cookieContainer_1)
+	public void SetCookieContainer(CookieContainer cookieContainer_1)
 	{
 		cookieContainer_0 = cookieContainer_1;
 	}
@@ -36,7 +36,7 @@ internal sealed class Class20 : WebClient
 			smethod_2(httpWebRequest, "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8");
 			smethod_4((NameValueCollection)smethod_3((WebRequest)httpWebRequest), "Accept-Encoding", "gzip, deflate");
 			smethod_4((NameValueCollection)smethod_3((WebRequest)httpWebRequest), "Accept-Language", "en-US,en;q=0.5");
-			smethod_5(httpWebRequest, method_0());
+			smethod_5(httpWebRequest, GetCookieContainer());
 			smethod_7(smethod_6(httpWebRequest), bool_0: false);
 			smethod_8(httpWebRequest, bool_0: true);
 			smethod_9(httpWebRequest, DecompressionMethods.GZip | DecompressionMethods.Deflate);
