@@ -2,8 +2,15 @@
 
 Full reverse engineering of Extreme Injector v3.7.3.0 (.NET).
 
-- `src/` — clean reconstructed source
-- `decompiled/` — raw decompile dumps (gitignored)
+Progress:  
+✅  Full SRC  
+✅  Babel.NET Obfuscator REMOVED  
+✅  ConfuserEX Protection REMOVED  
+✅  Goliath Obfuscator REMOVED  
+❌ variable names restored
+
+- `src/` - clean reconstructed source
+- `decompiled/` - raw decompile dumps (gitignored)
 
 ### Credits & Copyright
 - Original software created by **master131** (Copyright © 2017 master131)
