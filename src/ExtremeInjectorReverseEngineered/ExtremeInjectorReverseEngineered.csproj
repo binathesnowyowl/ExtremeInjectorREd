@@ -10,7 +10,8 @@
     <Company>master131</Company>
     <Copyright>Copyright © 2017 master131 (reverse engineered by HUTAOSHUSBAND / github.com/binathesnowyowl)</Copyright>
     <Trademark>master131</Trademark>
-    <Version>3.7.3.0</Version>
+    <Version>3.7.4.0</Version>
+    <ModdedBuild Condition="'$(ModdedBuild)' == ''">true</ModdedBuild>
     <Nullable>disable</Nullable>
     <UseWindowsForms>true</UseWindowsForms>
     <Platforms>AnyCPU</Platforms>
@@ -24,11 +25,26 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <SignAssembly>false</SignAssembly>
     <Deterministic>false</Deterministic>
-    <AssemblyVersion>3.7.3.0</AssemblyVersion>
-    <FileVersion>3.7.3.0</FileVersion>
+    <AssemblyVersion>3.7.4.0</AssemblyVersion>
+    <FileVersion>3.7.4.0</FileVersion>
     <GenerateAssemblyConfigurationAttribute>false</GenerateAssemblyConfigurationAttribute>
     <GenerateAssemblyDescriptionAttribute>false</GenerateAssemblyDescriptionAttribute>
-    <GenerateAssemblyInformationalVersionAttribute>false</GenerateAssemblyInformationalVersionAttribute>
+    <GenerateAssemblyInformationalVersionAttribute>true</GenerateAssemblyInformationalVersionAttribute>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(ModdedBuild)' == 'true'">
+    <DefineConstants>$(DefineConstants);MODDED</DefineConstants>
+    <AssemblyTitle>Extreme Injector Modded</AssemblyTitle>
+    <Product>Extreme Injector Modded</Product>
+    <Copyright>Copyright © 2017 master131 (reverse engineered by HUTAOSHUSBAND / github.com/binathesnowyowl) | Modded by Bina The Snowy Owl (binathesnowyowl)</Copyright>
+    <InformationalVersion>3.7.4-modded</InformationalVersion>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(ModdedBuild)' != 'true'">
+    <InformationalVersion>3.7.4</InformationalVersion>
   </PropertyGroup>
 
   <ItemGroup>

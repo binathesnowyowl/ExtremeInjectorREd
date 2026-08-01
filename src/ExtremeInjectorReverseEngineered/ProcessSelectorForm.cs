@@ -41,6 +41,7 @@ internal sealed class ProcessSelectorForm : Form
 	public ProcessSelectorForm()
 	{
 		Class171.smethod_329(this);
+		ModdedAppearance.Apply(this);
 		Class171.smethod_25(this);
 	}
 

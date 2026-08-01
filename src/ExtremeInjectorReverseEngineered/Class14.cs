@@ -45,6 +45,35 @@ internal sealed class InjectorOptions
 	[DataMember(Name = "TextColor")]
 	public string string_2;
 
+#if MODDED
+	[DataMember(Name = "BackgroundImagePath", EmitDefaultValue = false)]
+	public string BackgroundImagePath;
+
+	[DataMember(Name = "BackgroundImageLayout")]
+	public int BackgroundImageLayout;
+
+	[DataMember(Name = "ProtectedTitle", EmitDefaultValue = false)]
+	public string ProtectedTitle;
+
+	[DataMember(Name = "ReplaceOWithZero")]
+	public bool ReplaceOWithZero;
+
+	[DataMember(Name = "ReplaceIWithOne")]
+	public bool ReplaceIWithOne;
+
+	[DataMember(Name = "ReplaceEWithThree")]
+	public bool ReplaceEWithThree;
+
+	[DataMember(Name = "ReplaceAWithFour")]
+	public bool ReplaceAWithFour;
+
+	[DataMember(Name = "ReplaceSWithFive")]
+	public bool ReplaceSWithFive;
+
+	[DataMember(Name = "ReplaceTWithSeven")]
+	public bool ReplaceTWithSeven;
+#endif
+
 	[IgnoreDataMember]
 	public Enum4 Enum4_0
 	{

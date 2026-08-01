@@ -111,6 +111,8 @@ public sealed class SettingsForm : Form
 	public SettingsForm()
 	{
 		Class171.smethod_289(this);
+		ModdedSettingsPanel.Attach(this);
+		ModdedAppearance.Apply(this);
 		smethod_3((Control)button_4, !smethod_2(smethod_1(smethod_0())));
 		Class171.smethod_253(this);
 	}

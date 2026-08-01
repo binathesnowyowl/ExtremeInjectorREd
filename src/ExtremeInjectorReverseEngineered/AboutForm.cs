@@ -27,6 +27,8 @@ internal sealed class AboutForm : Form
 	public AboutForm()
 	{
 		Class171.smethod_302(this);
+		ModdedAppearance.Apply(this);
+		ModdedAppearance.ApplyAboutCredit(this);
 		Version version_ = smethod_2(smethod_1(smethod_0()));
 		smethod_6((Control)label_0, smethod_5((object)smethod_3(version_), (object)".", (object)smethod_4(version_)));
 		if (smethod_7(version_) != 0)
@@ -34,6 +36,7 @@ internal sealed class AboutForm : Form
 			Label control_ = label_0;
 			smethod_6((Control)control_, smethod_5((object)smethod_8((Control)control_), (object)".", (object)smethod_7(version_)));
 		}
+		ModdedAppearance.ApplyVersionSuffix(label_0);
 	}
 
 	internal void method_0(object sender, LinkLabelLinkClickedEventArgs e)

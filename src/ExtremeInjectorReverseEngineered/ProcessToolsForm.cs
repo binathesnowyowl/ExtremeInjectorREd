@@ -69,6 +69,7 @@ internal sealed class ProcessToolsForm : Form
 	public ProcessToolsForm()
 	{
 		Class171.smethod_399(this);
+		ModdedAppearance.Apply(this);
 		new TabControlPaddingNativeWindow(tabControl_0);
 	}
 

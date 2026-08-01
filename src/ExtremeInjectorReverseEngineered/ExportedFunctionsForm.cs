@@ -72,6 +72,7 @@ internal sealed class ExportedFunctionsForm : Form
 	public ExportedFunctionsForm()
 	{
 		Class171.smethod_22(this);
+		ModdedAppearance.Apply(this);
 	}
 
 	internal void method_4(object sender, EventArgs e)

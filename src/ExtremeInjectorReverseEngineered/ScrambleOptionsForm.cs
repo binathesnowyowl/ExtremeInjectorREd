@@ -170,6 +170,7 @@ public sealed class ScrambleOptionsForm : Form
 	public ScrambleOptionsForm()
 	{
 		Class171.smethod_229(this);
+		ModdedAppearance.Apply(this);
 		smethod_0(checkBox_3, (EventHandler)delegate
 		{
 			Class171.smethod_232(this);

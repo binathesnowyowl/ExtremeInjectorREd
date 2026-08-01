@@ -371,6 +371,7 @@ public sealed class MainForm : Form
 	public MainForm()
 	{
 		Class171.smethod_378(this);
+		ModdedAppearance.Apply(this);
 		Class171.smethod_336();
 		smethod_0(timer_0);
 		Class171.smethod_4(FileDropMessageFilter.Instance, smethod_1((Control)dataGridView_0));
@@ -442,6 +443,10 @@ public sealed class MainForm : Form
 
 	internal void method_3(object sender, PaintEventArgs e)
 	{
+		if (ModdedAppearance.DrawBackground(e.Graphics, base.ClientRectangle))
+		{
+			return;
+		}
 		if (smethod_5((Form)this).IsEmpty)
 		{
 			return;
@@ -535,6 +540,8 @@ public sealed class MainForm : Form
 		Class171.smethod_239(gclass2_0);
 		smethod_24((Control)this);
 		Class171.smethod_284(this);
+		ModdedAppearance.Apply(this);
+		Invalidate();
 	}
 
 	internal void method_13(object sender, EventArgs e)
@@ -549,6 +556,7 @@ public sealed class MainForm : Form
 		{
 			smethod_3((Control)this, Class171.smethod_270(smethod_25(Class127.random_0, 10, 25)));
 		}
+		ModdedAppearance.ApplyWindowTitle(this);
 	}
 
 	internal void method_15(object sender, MouseEventArgs e)
