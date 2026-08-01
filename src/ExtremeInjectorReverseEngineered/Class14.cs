@@ -72,6 +72,9 @@ internal sealed class InjectorOptions
 
 	[DataMember(Name = "ReplaceTWithSeven")]
 	public bool ReplaceTWithSeven;
+
+	[DataMember(Name = "UseDirectSyscalls")]
+	public bool UseDirectSyscalls;
 #endif
 
 	[IgnoreDataMember]

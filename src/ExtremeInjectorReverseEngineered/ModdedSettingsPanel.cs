@@ -21,12 +21,13 @@ internal static class ModdedSettingsPanel
 		private TextBox backgroundPath;
 		private ComboBox backgroundLayout;
 		private TextBox protectedTitle;
-		private CheckBox replaceO;
-		private CheckBox replaceI;
-		private CheckBox replaceE;
-		private CheckBox replaceA;
-		private CheckBox replaceS;
-		private CheckBox replaceT;
+			private CheckBox replaceO;
+			private CheckBox replaceI;
+			private CheckBox replaceE;
+			private CheckBox replaceA;
+			private CheckBox replaceS;
+			private CheckBox replaceT;
+			private CheckBox useDirectSyscalls;
 
 		internal PanelController(SettingsForm form)
 		{
@@ -35,9 +36,9 @@ internal static class ModdedSettingsPanel
 
 		internal void Attach()
 		{
-			form.ClientSize = new Size(710, 397);
-			form.button_2.Location = new Point(12, 363);
-			form.button_3.Location = new Point(588, 363);
+			form.ClientSize = new Size(710, 487);
+			form.button_2.Location = new Point(12, 453);
+			form.button_3.Location = new Point(588, 453);
 
 			GroupBox backgroundGroup = new GroupBox
 			{
@@ -85,8 +86,25 @@ internal static class ModdedSettingsPanel
 			protect.Click += ProtectAndRestart;
 			protectionGroup.Controls.AddRange(new Control[] { titleLabel, protectedTitle, replaceO, replaceI, replaceE, replaceA, replaceS, replaceT, automaticLabel, protect });
 
+			GroupBox nativeCallGroup = new GroupBox
+			{
+				Location = new Point(12, 363),
+				Size = new Size(686, 80),
+				Text = "Native Call Backend"
+			};
+			useDirectSyscalls = new CheckBox
+			{
+				AutoCheck = true,
+				Checked = ApplicationSettings.class12_0.class14_0.UseDirectSyscalls,
+				Location = new Point(10, 24),
+				Size = new Size(660, 24),
+				Text = "Use direct kernel syscalls (x64 only)"
+			};
+			nativeCallGroup.Controls.Add(useDirectSyscalls);
+
 			form.Controls.Add(backgroundGroup);
 			form.Controls.Add(protectionGroup);
+			form.Controls.Add(nativeCallGroup);
 			form.FormClosing += SaveSettings;
 		}
 
@@ -121,6 +139,7 @@ internal static class ModdedSettingsPanel
 			options.ReplaceSWithFive = replaceS.Checked;
 			options.ReplaceTWithSeven = replaceT.Checked;
 			options.ProtectedTitle = transformTitle ? ModdedAppearance.Transform(protectedTitle.Text) : protectedTitle.Text;
+			options.UseDirectSyscalls = useDirectSyscalls.Checked;
 			ApplicationSettings.Save();
 		}
 

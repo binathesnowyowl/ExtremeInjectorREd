@@ -4225,6 +4225,12 @@ internal sealed class Class171
 				Class89 class2 = new Class89(gform0_0.gclass2_0);
 				try
 				{
+#if MODDED
+					if (class14_.UseDirectSyscalls && Class127.bool_1)
+					{
+						class2.method_7(DirectSyscallBackend.Instance);
+					}
+#endif
 					class2.HideFromDebugger = class13_.HideFromDebugger;
 					class2.method_25(class13_.DisableExceptionSupport);
 					class2.method_31(class13_.ManualResolveImports);
@@ -4247,6 +4253,12 @@ internal sealed class Class171
 			else
 			{
 				Class85 class3 = (Class85)smethod_623(MainForm.dictionary_0[enum4_], new object[1] { gform0_0.gclass2_0 });
+#if MODDED
+				if (class14_.UseDirectSyscalls && Class127.bool_1)
+				{
+					class3.method_7(DirectSyscallBackend.Instance);
+				}
+#endif
 				class3.HideFromDebugger = class14_.class13_0.HideFromDebugger;
 				intptr_0 = class3.vmethod_7(@class.string_0);
 				if (class14_.bool_3)
@@ -6194,6 +6206,41 @@ internal sealed class Class171
 	[DllImport("ntdll.dll", SetLastError = true)]
 	internal static extern uint NtQueryInformationThread(IntPtr intptr_0, Class124.ThreadInformationClass threadInformationClass, out Class124.Struct48 struct48_0, int int_0, out int int_1);
 
+#if MODDED
+	[DllImport("ntdll.dll", SetLastError = true)]
+	internal static extern uint NtQueueApcThread(IntPtr threadHandle, IntPtr apcRoutine, IntPtr arg1, IntPtr arg2, IntPtr arg3);
+
+	[DllImport("ntdll.dll", SetLastError = true)]
+	internal static extern uint NtTestAlert(IntPtr threadHandle);
+
+	internal static int PickApcCandidateThread(TargetProcess target)
+	{
+		List<ProcessThreadInfo> threads = EnumerateProcessThreads(target);
+		int fallback = 0;
+		foreach (ProcessThreadInfo t in threads)
+		{
+			if (fallback == 0)
+			{
+				fallback = t.GetThreadId();
+			}
+			NativeThreadInfo native = t.GetNativeThreadInfo();
+			if (native == null)
+			{
+				continue;
+			}
+			uint state = native.ThreadRecord.ThreadState;
+			uint reason = (uint)native.ThreadRecord.WaitReason;
+			// ThreadState.Waiting == 5, DelayExecution == 1, UserRequest == 8
+			// (see KTHREAD_STATE / _KWAIT_REASON).
+			if (state == 5u && (reason == 1u || reason == 8u))
+			{
+				return t.GetThreadId();
+			}
+		}
+		return fallback;
+	}
+#endif
+
 	internal static void smethod_289(SettingsForm gform2_0)
 	{
 		ComponentResourceManager componentResourceManager = smethod_564(smethod_449(typeof(SettingsForm).TypeHandle));
@@ -6254,13 +6301,16 @@ internal sealed class Class171
 		gform2_0.button_0.Click += new EventHandler(gform2_0.method_4);
 		gform2_0.comboBox_0.DropDownStyle = ComboBoxStyle.DropDownList;
 		gform2_0.comboBox_0.FormattingEnabled = true;
-		gform2_0.comboBox_0.Items.AddRange(new object[5]
+		gform2_0.comboBox_0.Items.AddRange(new object[]
 		{
 			"Standard Injection",
 			"Thread Hijacking",
 			"LdrLoadDll Stub",
 			"LdrpLoadDll Stub",
-			"Manual Map"
+			"Manual Map",
+#if MODDED
+			"APC Injection"
+#endif
 		});
 		gform2_0.comboBox_0.Location = new Point(9, 21);
 		gform2_0.comboBox_0.Name = "injectionMethodComboBox";

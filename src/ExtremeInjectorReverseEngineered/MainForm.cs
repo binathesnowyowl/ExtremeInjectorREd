@@ -325,7 +325,13 @@ public sealed class MainForm : Form
 		{
 			Enum4.const_1,
 			smethod_33(typeof(Class90).TypeHandle)
-		}
+		},
+#if MODDED
+		{
+			Enum4.const_5,
+			smethod_33(typeof(Class187).TypeHandle)
+		},
+#endif
 	};
 
 	internal IContainer icontainer_0;
