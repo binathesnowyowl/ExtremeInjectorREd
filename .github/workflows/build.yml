@@ -14,7 +14,11 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: automatic-build-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -60,3 +64,50 @@ jobs:
           path: artifacts/${{ matrix.configuration }}/
           if-no-files-found: error
           compression-level: 0
+
+      - name: Publish ${{ matrix.configuration }} release
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref_name == github.event.repository.default_branch)
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $configuration = "${{ matrix.configuration }}"
+          $tag = "automatic-$($configuration.ToLowerInvariant())"
+          $title = "Automatic $configuration Build"
+          $notes = "Automatically built from commit ${{ github.sha }}."
+          $artifact = "artifacts/${{ matrix.configuration }}"
+
+          git tag --force $tag "${{ github.sha }}"
+          git push origin "refs/tags/$tag" --force
+          if ($LASTEXITCODE -ne 0) {
+            throw "Could not update the $tag tag."
+          }
+
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release edit $tag --title $title --notes $notes
+            if ($LASTEXITCODE -ne 0) {
+              throw "Could not update the $configuration release."
+            }
+          }
+          else {
+            $createArguments = @(
+              "release", "create", $tag,
+              "--title", $title,
+              "--notes", $notes,
+              "--verify-tag"
+            )
+            if ($configuration -eq "Debug") {
+              $createArguments += "--prerelease"
+            }
+            & gh @createArguments
+            if ($LASTEXITCODE -ne 0) {
+              throw "Could not create the $configuration release."
+            }
+          }
+
+          $files = Get-ChildItem -LiteralPath $artifact -File | Select-Object -ExpandProperty FullName
+          gh release upload $tag @files --clobber
+          if ($LASTEXITCODE -ne 0) {
+            throw "Could not upload the $configuration release files."
+          }
