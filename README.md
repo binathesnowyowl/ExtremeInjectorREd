@@ -1,13 +1,17 @@
 ## Extreme Injector Reverse Engineered
 
-Full reverse engineering of Extreme Injector v3.7.3.0 (.NET).
+Did you ever ask yourself what Extreme Injector does behind the scenes, while you were using it for your UnknownCheats Binaries? - Class 171 has you covered!
+
+Here you have my full reverse engineering effort of Extreme Injector v3.7.3.0 (.NET).
 
 Progress:  
-✅  Full SRC  
+✅  100% Reverse Engineered  
 ✅  Babel.NET Obfuscator REMOVED  
 ✅  ConfuserEX Protection REMOVED  
 ✅  Goliath Obfuscator REMOVED  
-❌ variable names restored
+🟨 Variable Names Restored
+❌ Control Flow fully restored
+
 
 - `src/` - clean reconstructed source
 - `decompiled/` - raw decompile dumps (gitignored)
