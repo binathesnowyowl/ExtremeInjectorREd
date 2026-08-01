@@ -1,0 +1,62 @@
+name: Build
+
+on:
+  push:
+    paths:
+      - "src/**"
+      - "global.json"
+      - ".github/workflows/build.yml"
+  pull_request:
+    paths:
+      - "src/**"
+      - "global.json"
+      - ".github/workflows/build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.configuration }}
+    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        configuration:
+          - Debug
+          - Release
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Restore dependencies
+        run: dotnet restore src/ExtremeInjectorReverseEngineered/ExtremeInjectorReverseEngineered.csproj
+
+      - name: Build ${{ matrix.configuration }}
+        run: dotnet build src/ExtremeInjectorReverseEngineered/ExtremeInjectorReverseEngineered.csproj --configuration ${{ matrix.configuration }} --no-restore
+
+      - name: Collect artifact files
+        shell: pwsh
+        run: |
+          $output = "src/ExtremeInjectorReverseEngineered/bin/${{ matrix.configuration }}/net40"
+          $artifact = "artifacts/${{ matrix.configuration }}"
+          New-Item -ItemType Directory -Path $artifact -Force | Out-Null
+          Copy-Item -LiteralPath "$output/Extreme Injector.exe" -Destination $artifact
+          Copy-Item -LiteralPath "$output/Extreme Injector.exe.config" -Destination $artifact
+          Copy-Item -LiteralPath "$output/Extreme Injector.pdb" -Destination $artifact
+          Copy-Item -LiteralPath "$output/Ionic.Zip.Reduced.dll" -Destination $artifact
+
+      - name: Upload ${{ matrix.configuration }} artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Extreme-Injector-${{ matrix.configuration }}
+          path: artifacts/${{ matrix.configuration }}/
+          if-no-files-found: error
+          compression-level: 0

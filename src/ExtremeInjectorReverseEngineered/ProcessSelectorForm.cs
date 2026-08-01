@@ -3,10 +3,10 @@ using System.ComponentModel;
 using System.Runtime.CompilerServices;
 using System.Windows.Forms;
 
-internal sealed class Form5 : Form
+internal sealed class ProcessSelectorForm : Form
 {
 	[CompilerGenerated]
-	private GClass2 gclass2_0;
+	private TargetProcess gclass2_0;
 
 	private IContainer icontainer_0;
 
@@ -26,19 +26,19 @@ internal sealed class Form5 : Form
 
 	[SpecialName]
 	[CompilerGenerated]
-	internal GClass2 method_0()
+	internal TargetProcess method_0()
 	{
 		return gclass2_0;
 	}
 
 	[SpecialName]
 	[CompilerGenerated]
-	private void method_1(GClass2 gclass2_1)
+	private void method_1(TargetProcess gclass2_1)
 	{
 		gclass2_0 = gclass2_1;
 	}
 
-	public Form5()
+	public ProcessSelectorForm()
 	{
 		Class171.smethod_329(this);
 		Class171.smethod_25(this);
@@ -52,7 +52,7 @@ internal sealed class Form5 : Form
 
 	internal void method_3(object sender, EventArgs e)
 	{
-		method_1((GClass2)smethod_4((DataGridViewBand)smethod_3(smethod_2(dataGridView_0), 0)));
+		method_1((TargetProcess)smethod_4((DataGridViewBand)smethod_3(smethod_2(dataGridView_0), 0)));
 		smethod_0((Form)this, DialogResult.OK);
 		smethod_1((Form)this);
 	}

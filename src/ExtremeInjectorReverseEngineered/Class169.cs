@@ -151,7 +151,7 @@ internal static class Class169
 			{
 				return;
 			}
-			GClass2 gclass2_ = Class171.smethod_207();
+			TargetProcess gclass2_ = Class171.smethod_207();
 			IntPtr intPtr = (Class171.smethod_419(gclass2_) ? ((Class117)Class171.smethod_250(gclass2_)) : ((Class117)Class171.smethod_364(gclass2_))).vmethod_8();
 			if (intPtr == IntPtr.Zero || !Class171.smethod_183(intPtr))
 			{

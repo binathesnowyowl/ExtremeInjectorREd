@@ -31,7 +31,7 @@ internal static class Class18
 		}
 		Application.EnableVisualStyles();
 		Application.SetCompatibleTextRenderingDefault(defaultValue: false);
-		GForm0 mainForm = new GForm0();
+		MainForm mainForm = new MainForm();
 		if (args.Length == 1)
 		{
 			Class171.smethod_349(args);

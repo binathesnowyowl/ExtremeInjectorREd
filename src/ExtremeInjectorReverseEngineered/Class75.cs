@@ -22,7 +22,7 @@ internal sealed class Class75
 	[CompilerGenerated]
 	private ThreadPriorityLevel threadPriorityLevel_0;
 
-	private GClass2 gclass2_0;
+	private TargetProcess gclass2_0;
 
 	[SpecialName]
 	[CompilerGenerated]
@@ -107,7 +107,7 @@ internal sealed class Class75
 		return null;
 	}
 
-	internal Class75(GClass2 gclass2_1, int int_3)
+	internal Class75(TargetProcess gclass2_1, int int_3)
 	{
 		gclass2_0 = gclass2_1;
 		method_1(int_3);

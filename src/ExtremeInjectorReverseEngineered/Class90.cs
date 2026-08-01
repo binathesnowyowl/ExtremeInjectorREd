@@ -7,7 +7,7 @@ using System.Threading;
 
 internal sealed class Class90 : Class85
 {
-	public Class90(GClass2 gclass2_1)
+	public Class90(TargetProcess gclass2_1)
 		: base(gclass2_1)
 	{
 	}
@@ -34,7 +34,7 @@ internal sealed class Class90 : Class85
 		{
 			if (method_8(method_19().method_0()))
 			{
-				GClass1 gclass1_ = Class171.smethod_42(method_19())["kernel32.dll"] ?? throw smethod_12("Unable to find kernel32.dll in the specified process.");
+				ProcessModuleInfo gclass1_ = Class171.smethod_42(method_19())["kernel32.dll"] ?? throw smethod_12("Unable to find kernel32.dll in the specified process.");
 				IntPtr intPtr = Class171.smethod_221(gclass1_, "LoadLibraryW", bool_0: false);
 				if (intPtr == IntPtr.Zero)
 				{

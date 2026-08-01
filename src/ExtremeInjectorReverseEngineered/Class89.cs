@@ -216,7 +216,7 @@ internal sealed class Class89 : Class85
 
 	private List<Class172> list_0 = new List<Class172>();
 
-	public Class89(GClass2 gclass2_1)
+	public Class89(TargetProcess gclass2_1)
 		: base(gclass2_1)
 	{
 	}
@@ -375,7 +375,7 @@ internal sealed class Class89 : Class85
 
 	private bool method_37(Class172 class172_0, uint uint_0)
 	{
-		GClass1 gClass = Class171.smethod_42(method_19())["ntdll.dll"];
+		ProcessModuleInfo gClass = Class171.smethod_42(method_19())["ntdll.dll"];
 		if (gClass != null)
 		{
 			IntPtr intPtr = Class171.smethod_221(gClass, "RtlActivateActivationContext", bool_0: false);
@@ -560,7 +560,7 @@ internal sealed class Class89 : Class85
 		{
 			return true;
 		}
-		GClass1 gClass = Class171.smethod_42(method_19())["ntdll.dll"];
+		ProcessModuleInfo gClass = Class171.smethod_42(method_19())["ntdll.dll"];
 		if (gClass != null)
 		{
 			IntPtr intPtr = Class171.smethod_221(gClass, "RtlUnwind", bool_0: false);
@@ -660,7 +660,7 @@ internal sealed class Class89 : Class85
 				{
 					break;
 				}
-				GClass1 gClass = Class171.smethod_194(Class171.smethod_42(method_19()), intPtr);
+				ProcessModuleInfo gClass = Class171.smethod_194(Class171.smethod_42(method_19()), intPtr);
 				if (gClass != null)
 				{
 					IntPtr intptr_ = class172_0.method_2().smethod_9(@class.method_6());

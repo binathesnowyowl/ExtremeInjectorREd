@@ -8,7 +8,7 @@ using System.Runtime.Serialization;
 using System.Windows.Forms;
 using ExtremeInjector;
 
-public sealed class GForm1 : Form
+public sealed class ScrambleOptionsForm : Form
 {
 	internal sealed class Class32
 	{
@@ -167,7 +167,7 @@ public sealed class GForm1 : Form
 
 	internal CheckBox checkBox_12;
 
-	public GForm1()
+	public ScrambleOptionsForm()
 	{
 		Class171.smethod_229(this);
 		smethod_0(checkBox_3, (EventHandler)delegate

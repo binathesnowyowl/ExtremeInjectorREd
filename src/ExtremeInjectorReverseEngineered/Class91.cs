@@ -2,7 +2,7 @@ using System;
 
 internal sealed class Class91 : Class84
 {
-	public Class91(GClass2 gclass2_1)
+	public Class91(TargetProcess gclass2_1)
 		: base(gclass2_1)
 	{
 		method_8(gclass2_1.method_0());

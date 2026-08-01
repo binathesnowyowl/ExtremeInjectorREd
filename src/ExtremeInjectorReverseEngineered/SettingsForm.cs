@@ -10,7 +10,7 @@ using System.Text;
 using System.Windows.Forms;
 using ExtremeInjector;
 
-public sealed class GForm2 : Form
+public sealed class SettingsForm : Form
 {
 	[Serializable]
 	[CompilerGenerated]
@@ -42,7 +42,7 @@ public sealed class GForm2 : Form
 	}
 
 	[CompilerGenerated]
-	private GClass2 gclass2_0;
+	private TargetProcess gclass2_0;
 
 	private IContainer icontainer_0;
 
@@ -108,7 +108,7 @@ public sealed class GForm2 : Form
 
 	internal ColorDialog colorDialog_0;
 
-	public GForm2()
+	public SettingsForm()
 	{
 		Class171.smethod_289(this);
 		smethod_3((Control)button_4, !smethod_2(smethod_1(smethod_0())));
@@ -117,14 +117,14 @@ public sealed class GForm2 : Form
 
 	[SpecialName]
 	[CompilerGenerated]
-	private GClass2 method_0()
+	private TargetProcess method_0()
 	{
 		return gclass2_0;
 	}
 
 	[SpecialName]
 	[CompilerGenerated]
-	internal void method_1(GClass2 gclass2_1)
+	internal void method_1(TargetProcess gclass2_1)
 	{
 		gclass2_0 = gclass2_1;
 	}
@@ -136,13 +136,13 @@ public sealed class GForm2 : Form
 
 	internal void method_3(object sender, EventArgs e)
 	{
-		smethod_5((Form)new GForm1());
+		smethod_5((Form)new ScrambleOptionsForm());
 		Class171.smethod_414(this);
 	}
 
 	internal void method_4(object sender, EventArgs e)
 	{
-		smethod_5((Form)new Form2());
+		smethod_5((Form)new ManualMapOptionsForm());
 	}
 
 	private void method_5()

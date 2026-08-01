@@ -4,7 +4,7 @@ using System.Diagnostics;
 using System.Reflection;
 using System.Windows.Forms;
 
-internal sealed class Form1 : Form
+internal sealed class AboutForm : Form
 {
 	private IContainer icontainer_0;
 
@@ -24,7 +24,7 @@ internal sealed class Form1 : Form
 
 	internal Label label_4;
 
-	public Form1()
+	public AboutForm()
 	{
 		Class171.smethod_302(this);
 		Version version_ = smethod_2(smethod_1(smethod_0()));

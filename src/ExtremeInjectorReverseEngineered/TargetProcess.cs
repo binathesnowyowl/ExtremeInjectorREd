@@ -4,7 +4,7 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 using Microsoft.Win32.SafeHandles;
 
-public sealed class GClass2
+public sealed class TargetProcess
 {
 	private sealed class Class73 : WaitHandle
 	{
@@ -30,16 +30,16 @@ public sealed class GClass2
 	{
 		public static readonly Class74 CacheSlot_GClass2_9 = new Class74();
 
-		public static Func<GClass1, bool> Delegate_GClass2_9_57_0;
+		public static Func<ProcessModuleInfo, bool> Delegate_GClass2_9_57_0;
 
-		public static Func<GClass1, bool> Delegate_GClass2_9_57_1;
+		public static Func<ProcessModuleInfo, bool> Delegate_GClass2_9_57_1;
 
-		internal bool method_0(GClass1 gclass1_0)
+		internal bool method_0(ProcessModuleInfo gclass1_0)
 		{
 			return gclass1_0.method_10();
 		}
 
-		internal bool method_1(GClass1 gclass1_0)
+		internal bool method_1(ProcessModuleInfo gclass1_0)
 		{
 			return Class171.smethod_109(gclass1_0);
 		}
@@ -71,9 +71,9 @@ public sealed class GClass2
 
 	private List<Class82> list_0 = new List<Class82>();
 
-	internal List<GClass1> list_1 = new List<GClass1>();
+	internal List<ProcessModuleInfo> list_1 = new List<ProcessModuleInfo>();
 
-	internal Dictionary<GClass1, List<Class152>> dictionary_0 = new Dictionary<GClass1, List<Class152>>();
+	internal Dictionary<ProcessModuleInfo, List<Class152>> dictionary_0 = new Dictionary<ProcessModuleInfo, List<Class152>>();
 
 	internal GClass3 gclass3_0;
 
@@ -197,7 +197,7 @@ public sealed class GClass2
 		bool_3 = false;
 	}
 
-	internal GClass2(uint uint_0)
+	internal TargetProcess(uint uint_0)
 	{
 		method_1((int)uint_0);
 	}

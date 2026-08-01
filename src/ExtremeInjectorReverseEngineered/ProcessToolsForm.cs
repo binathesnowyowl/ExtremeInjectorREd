@@ -5,10 +5,10 @@ using System.Drawing;
 using System.Runtime.CompilerServices;
 using System.Windows.Forms;
 
-internal sealed class Form4 : Form
+internal sealed class ProcessToolsForm : Form
 {
 	[CompilerGenerated]
-	private GClass2 gclass2_0;
+	private TargetProcess gclass2_0;
 
 	internal IContainer icontainer_0;
 
@@ -54,19 +54,19 @@ internal sealed class Form4 : Form
 
 	[SpecialName]
 	[CompilerGenerated]
-	private GClass2 method_0()
+	private TargetProcess method_0()
 	{
 		return gclass2_0;
 	}
 
 	[SpecialName]
 	[CompilerGenerated]
-	internal void method_1(GClass2 gclass2_1)
+	internal void method_1(TargetProcess gclass2_1)
 	{
 		gclass2_0 = gclass2_1;
 	}
 
-	public Form4()
+	public ProcessToolsForm()
 	{
 		Class171.smethod_399(this);
 		new Class11(tabControl_0);
@@ -77,7 +77,7 @@ internal sealed class Form4 : Form
 		smethod_2(smethod_1(dataGridView_0));
 		smethod_2(smethod_1(dataGridView_1));
 		Class69 @class = Class171.smethod_42(method_0());
-		foreach (GClass1 item in @class)
+		foreach (ProcessModuleInfo item in @class)
 		{
 			if (!item.method_12())
 			{
@@ -132,9 +132,9 @@ internal sealed class Form4 : Form
 		}
 	}
 
-	private static string smethod_0(IEnumerable<GClass1> ienumerable_0, IntPtr intptr_0)
+	private static string smethod_0(IEnumerable<ProcessModuleInfo> ienumerable_0, IntPtr intptr_0)
 	{
-		foreach (GClass1 item in ienumerable_0)
+		foreach (ProcessModuleInfo item in ienumerable_0)
 		{
 			if ((ulong)(long)intptr_0 < (ulong)(long)item.method_0() || (ulong)(long)intptr_0 > (ulong)((long)item.method_0() + item.method_4()))
 			{
@@ -220,7 +220,7 @@ internal sealed class Form4 : Form
 	{
 		try
 		{
-			GClass1 gClass = (GClass1)smethod_27((DataGridViewBand)smethod_26(smethod_25(dataGridView_0), 0));
+			ProcessModuleInfo gClass = (ProcessModuleInfo)smethod_27((DataGridViewBand)smethod_26(smethod_25(dataGridView_0), 0));
 			if (Class171.smethod_103(gClass, new Class93(method_0())))
 			{
 				method_2();

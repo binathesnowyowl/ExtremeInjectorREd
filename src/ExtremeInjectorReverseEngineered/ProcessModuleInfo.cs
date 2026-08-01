@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 
-public sealed class GClass1
+public sealed class ProcessModuleInfo
 {
 	[CompilerGenerated]
 	private IntPtr intptr_0;
@@ -27,7 +27,7 @@ public sealed class GClass1
 
 	internal List<Class152> list_0;
 
-	internal GClass2 gclass2_0;
+	internal TargetProcess gclass2_0;
 
 	private Class69 class69_0;
 
@@ -129,12 +129,12 @@ public sealed class GClass1
 		bool_1 = bool_2;
 	}
 
-	internal GClass1(GClass2 gclass2_1, Class69 class69_1, IntPtr intptr_2, bool bool_2)
+	internal ProcessModuleInfo(TargetProcess gclass2_1, Class69 class69_1, IntPtr intptr_2, bool bool_2)
 		: this(gclass2_1, class69_1, intptr_2, bool_2, bool_3: false)
 	{
 	}
 
-	internal GClass1(GClass2 gclass2_1, Class69 class69_1, IntPtr intptr_2, bool bool_2, bool bool_3)
+	internal ProcessModuleInfo(TargetProcess gclass2_1, Class69 class69_1, IntPtr intptr_2, bool bool_2, bool bool_3)
 	{
 		method_1(intptr_2);
 		method_11(bool_2);
@@ -150,7 +150,7 @@ public sealed class GClass1
 		string string_ = ((object_0 is string) ? ((string)object_0) : null);
 		if (list_0 == null)
 		{
-			foreach (KeyValuePair<GClass1, List<Class152>> item in gclass2_0.dictionary_0)
+			foreach (KeyValuePair<ProcessModuleInfo, List<Class152>> item in gclass2_0.dictionary_0)
 			{
 				if (!(item.Key.method_0() == method_0()) || item.Key.method_4() != method_4() || !smethod_0(item.Key.method_6(), method_6()) || !(item.Key.method_2() == method_2()))
 				{
@@ -175,7 +175,7 @@ public sealed class GClass1
 				if (Class171.smethod_85(item2))
 				{
 					Class69 @class = ((class69_0 == null || !bool_2) ? Class171.smethod_42(gclass2_0) : class69_0);
-					GClass1 gClass = @class[item2.method_8().method_0()];
+					ProcessModuleInfo gClass = @class[item2.method_8().method_0()];
 					if (gClass == null)
 					{
 						if (smethod_2(item2.method_8().method_0(), "-ms", StringComparison.OrdinalIgnoreCase) == -1)

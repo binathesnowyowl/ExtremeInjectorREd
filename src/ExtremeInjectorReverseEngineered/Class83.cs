@@ -7,7 +7,7 @@ internal abstract class Class83 : Class82, IDisposable
 	private bool hideFromDebugger;
 
 	[CompilerGenerated]
-	private GClass2 gclass2_0;
+	private TargetProcess gclass2_0;
 
 	public bool HideFromDebugger
 	{
@@ -17,19 +17,19 @@ internal abstract class Class83 : Class82, IDisposable
 
 	[SpecialName]
 	[CompilerGenerated]
-	protected internal GClass2 method_19()
+	protected internal TargetProcess method_19()
 	{
 		return gclass2_0;
 	}
 
 	[SpecialName]
 	[CompilerGenerated]
-	protected internal void method_20(GClass2 gclass2_1)
+	protected internal void method_20(TargetProcess gclass2_1)
 	{
 		gclass2_0 = gclass2_1;
 	}
 
-	protected Class83(GClass2 gclass2_1)
+	protected Class83(TargetProcess gclass2_1)
 	{
 		method_20(gclass2_1);
 		method_5(bool_1: false);

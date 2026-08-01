@@ -75,13 +75,13 @@ internal sealed class Class118 : Class117
 		});
 	}
 
-	public Class118(GClass2 gclass2_1)
+	public Class118(TargetProcess gclass2_1)
 		: base(gclass2_1, bool_2: false)
 	{
 		________________________________________();
 	}
 
-	public Class118(GClass2 gclass2_1, IntPtr intptr_2)
+	public Class118(TargetProcess gclass2_1, IntPtr intptr_2)
 		: base(gclass2_1, bool_2: false)
 	{
 		method_3(intptr_2);

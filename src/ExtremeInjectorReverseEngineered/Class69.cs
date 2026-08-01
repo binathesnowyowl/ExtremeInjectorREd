@@ -3,19 +3,19 @@ using System.Collections.Generic;
 using System.IO;
 using System.Runtime.CompilerServices;
 
-internal sealed class Class69 : List<GClass1>
+internal sealed class Class69 : List<ProcessModuleInfo>
 {
 	[CompilerGenerated]
 	private sealed class Class70
 	{
 		public string string_0;
 
-		internal bool method_0(GClass1 gclass1_0)
+		internal bool method_0(ProcessModuleInfo gclass1_0)
 		{
 			return smethod_0(gclass1_0.method_6(), string_0, StringComparison.OrdinalIgnoreCase);
 		}
 
-		internal bool method_1(GClass1 gclass1_0)
+		internal bool method_1(ProcessModuleInfo gclass1_0)
 		{
 			return smethod_0(gclass1_0.method_8(), string_0, StringComparison.OrdinalIgnoreCase);
 		}
@@ -31,7 +31,7 @@ internal sealed class Class69 : List<GClass1>
 	{
 		public IntPtr intptr_0;
 
-		internal bool method_0(GClass1 gclass1_0)
+		internal bool method_0(ProcessModuleInfo gclass1_0)
 		{
 			return gclass1_0.method_0() == intptr_0;
 		}
@@ -42,7 +42,7 @@ internal sealed class Class69 : List<GClass1>
 	{
 		public string string_0;
 
-		internal bool method_0(GClass1 gclass1_0)
+		internal bool method_0(ProcessModuleInfo gclass1_0)
 		{
 			return smethod_0(gclass1_0.method_8(), string_0, StringComparison.OrdinalIgnoreCase);
 		}
@@ -53,19 +53,19 @@ internal sealed class Class69 : List<GClass1>
 		}
 	}
 
-	internal GClass2 gclass2_0;
+	internal TargetProcess gclass2_0;
 
-	public GClass1 this[string string_0]
+	public ProcessModuleInfo this[string string_0]
 	{
 		get
 		{
 			Class72 @class = new Class72();
 			@class.string_0 = string_0;
-			return Find(new Predicate<GClass1>(@class.method_0));
+			return Find(new Predicate<ProcessModuleInfo>(@class.method_0));
 		}
 	}
 
-	public Class69(GClass2 gclass2_1)
+	public Class69(TargetProcess gclass2_1)
 	{
 		gclass2_0 = gclass2_1;
 	}
@@ -77,11 +77,11 @@ internal sealed class Class69 : List<GClass1>
 		int num;
 		if (!smethod_0(@class.string_0))
 		{
-			num = FindIndex(new Predicate<GClass1>(@class.method_1));
+			num = FindIndex(new Predicate<ProcessModuleInfo>(@class.method_1));
 		}
 		else
 		{
-			num = FindIndex(new Predicate<GClass1>(@class.method_0));
+			num = FindIndex(new Predicate<ProcessModuleInfo>(@class.method_0));
 		}
 		if (num < 0)
 		{

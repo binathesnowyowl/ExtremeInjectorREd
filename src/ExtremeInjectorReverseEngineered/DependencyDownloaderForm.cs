@@ -13,14 +13,14 @@ using System.Threading;
 using System.Windows.Forms;
 using Ionic.Zip;
 
-internal sealed class Form3 : Form
+internal sealed class DependencyDownloaderForm : Form
 {
 	[CompilerGenerated]
 	private sealed class Class35
 	{
 		public DownloadProgressChangedEventArgs downloadProgressChangedEventArgs_0;
 
-		public Form3 form3_0;
+		public DependencyDownloaderForm form3_0;
 
 		internal void method_0()
 		{
@@ -130,7 +130,7 @@ internal sealed class Form3 : Form
 	{
 		public DownloadDataCompletedEventArgs downloadDataCompletedEventArgs_0;
 
-		public Form3 form3_0;
+		public DependencyDownloaderForm form3_0;
 
 		public WaitCallback waitCallback_0;
 
@@ -158,7 +158,7 @@ internal sealed class Form3 : Form
 			{
 				smethod_7((Control)form3_0, (Delegate)(MethodInvoker)delegate
 				{
-					Form3.smethod_7((Control)form3_0.label_0, Form3.smethod_6("Installing ", form3_0.string_2, "..."));
+					DependencyDownloaderForm.smethod_7((Control)form3_0.label_0, DependencyDownloaderForm.smethod_6("Installing ", form3_0.string_2, "..."));
 				});
 				try
 				{
@@ -191,7 +191,7 @@ internal sealed class Form3 : Form
 			{
 				smethod_7((Control)form3_0, (Delegate)(MethodInvoker)delegate
 				{
-					Form3.smethod_7((Control)form3_0.label_0, "Extracting contents...");
+					DependencyDownloaderForm.smethod_7((Control)form3_0.label_0, "Extracting contents...");
 				});
 				MemoryStream memoryStream = smethod_23(smethod_13(downloadDataCompletedEventArgs_0));
 				try
@@ -408,7 +408,7 @@ internal sealed class Form3 : Form
 
 	internal ProgressBar progressBar_0;
 
-	public Form3()
+	public DependencyDownloaderForm()
 	{
 		Class171.smethod_113(this);
 		smethod_0((WebClient)class20_0, new DownloadDataCompletedEventHandler(method_1));

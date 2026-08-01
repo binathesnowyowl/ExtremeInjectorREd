@@ -8,7 +8,7 @@ using System.Runtime.CompilerServices;
 using System.Threading;
 using System.Windows.Forms;
 
-public sealed class GForm0 : Form
+public sealed class MainForm : Form
 {
 	internal sealed class Class21
 	{
@@ -94,7 +94,7 @@ public sealed class GForm0 : Form
 
 		public Enum3 enum3_0;
 
-		public GForm0 gform0_0;
+		public MainForm gform0_0;
 
 		internal void method_0(object object_0)
 		{
@@ -118,7 +118,7 @@ public sealed class GForm0 : Form
 				}
 				closure8_1.string_0 = smethod_1(Class171.smethod_238(@class));
 				smethod_2((Control)gform0_0, new Action(closure8_1.method_0));
-				GForm0 gForm = gform0_0;
+				MainForm gForm = gform0_0;
 				string string_ = Class171.smethod_238(@class);
 				Enum3 @enum = enum3_0;
 				if (Class171.smethod_212(ref intptr_, gForm, @enum, string_))
@@ -201,7 +201,7 @@ public sealed class GForm0 : Form
 
 		internal void method_0()
 		{
-			GForm0 gform0_ = class24_0.gform0_0;
+			MainForm gform0_ = class24_0.gform0_0;
 			Class171.smethod_345(bool_0, gform0_);
 		}
 	}
@@ -213,7 +213,7 @@ public sealed class GForm0 : Form
 
 		public int int_0;
 
-		public GForm0 gform0_0;
+		public MainForm gform0_0;
 	}
 
 	[CompilerGenerated]
@@ -283,7 +283,7 @@ public sealed class GForm0 : Form
 	{
 		public string string_0;
 
-		public GForm0 gform0_0;
+		public MainForm gform0_0;
 	}
 
 	[CompilerGenerated]
@@ -293,7 +293,7 @@ public sealed class GForm0 : Form
 
 		public Exception exception_0;
 
-		public GForm0 gform0_0;
+		public MainForm gform0_0;
 
 		internal void method_0()
 		{
@@ -306,7 +306,7 @@ public sealed class GForm0 : Form
 		}
 	}
 
-	internal GClass2 gclass2_0;
+	internal TargetProcess gclass2_0;
 
 	internal static readonly Dictionary<Enum4, Type> dictionary_0 = new Dictionary<Enum4, Type>
 	{
@@ -368,7 +368,7 @@ public sealed class GForm0 : Form
 
 	internal DataGridViewButtonColumn dataGridViewButtonColumn_0;
 
-	public GForm0()
+	public MainForm()
 	{
 		Class171.smethod_378(this);
 		Class171.smethod_336();
@@ -407,7 +407,7 @@ public sealed class GForm0 : Form
 
 	internal void method_0(object sender, EventArgs e)
 	{
-		GClass2 gClass = Class171.smethod_45();
+		TargetProcess gClass = Class171.smethod_45();
 		if (gClass != null)
 		{
 			Class171.smethod_375(this, gClass);
@@ -527,7 +527,7 @@ public sealed class GForm0 : Form
 
 	internal void method_11(object sender, EventArgs e)
 	{
-		smethod_23((Form)new Form1(), (IWin32Window)this);
+		smethod_23((Form)new AboutForm(), (IWin32Window)this);
 	}
 
 	internal void method_12(object sender, EventArgs e)

@@ -2,7 +2,7 @@ using System;
 using System.ComponentModel;
 using System.Windows.Forms;
 
-internal sealed class Form2 : Form
+internal sealed class ManualMapOptionsForm : Form
 {
 	private IContainer icontainer_0;
 
@@ -18,7 +18,7 @@ internal sealed class Form2 : Form
 
 	internal CheckBox checkBox_3;
 
-	public Form2()
+	public ManualMapOptionsForm()
 	{
 		Class171.smethod_228(this);
 		smethod_0(checkBox_2, Class12.class12_0.class14_0.class13_0.HideFromDebugger);

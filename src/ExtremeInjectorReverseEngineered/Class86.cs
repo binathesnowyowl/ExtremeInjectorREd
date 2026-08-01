@@ -5,7 +5,7 @@ using System.Text;
 
 internal sealed class Class86 : Class85
 {
-	public Class86(GClass2 gclass2_1)
+	public Class86(TargetProcess gclass2_1)
 		: base(gclass2_1)
 	{
 	}
@@ -28,7 +28,7 @@ internal sealed class Class86 : Class85
 		{
 			if (method_8(method_19().method_0()))
 			{
-				GClass1 gClass = Class171.smethod_42(method_19())["ntdll.dll"];
+				ProcessModuleInfo gClass = Class171.smethod_42(method_19())["ntdll.dll"];
 				if (gClass == null)
 				{
 					throw smethod_11("Unable to find ntdll.dll in the specified process.");

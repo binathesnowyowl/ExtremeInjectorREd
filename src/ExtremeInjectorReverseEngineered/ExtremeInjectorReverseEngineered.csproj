@@ -8,7 +8,7 @@
     <AssemblyTitle>Extreme Injector</AssemblyTitle>
     <Product>Extreme Injector</Product>
     <Company>master131</Company>
-    <Copyright>Copyright © 2017</Copyright>
+    <Copyright>Copyright © 2017 master131 (reverse engineered by HUTAOSHUSBAND / github.com/binathesnowyowl)</Copyright>
     <Trademark>master131</Trademark>
     <Version>3.7.3.0</Version>
     <Nullable>disable</Nullable>
@@ -66,19 +66,19 @@
          so ComponentResourceManager can resolve them at runtime. The provenance
          document records every original obfuscated logical name. -->
     <EmbeddedResource Include="Resources\OriginalManifest\manifest-001.bin">
-      <LogicalName><![CDATA[Form1.resources]]></LogicalName>
+      <LogicalName><![CDATA[AboutForm.resources]]></LogicalName>
     </EmbeddedResource>
     <EmbeddedResource Include="Resources\OriginalManifest\manifest-002.bin">
-      <LogicalName><![CDATA[Form4.resources]]></LogicalName>
+      <LogicalName><![CDATA[ProcessToolsForm.resources]]></LogicalName>
     </EmbeddedResource>
     <EmbeddedResource Include="Resources\OriginalManifest\manifest-004.bin">
-      <LogicalName><![CDATA[Form2.resources]]></LogicalName>
+      <LogicalName><![CDATA[ManualMapOptionsForm.resources]]></LogicalName>
     </EmbeddedResource>
     <EmbeddedResource Include="Resources\OriginalManifest\manifest-005.bin">
-      <LogicalName><![CDATA[Form3.resources]]></LogicalName>
+      <LogicalName><![CDATA[DependencyDownloaderForm.resources]]></LogicalName>
     </EmbeddedResource>
     <EmbeddedResource Include="Resources\OriginalManifest\manifest-006.bin">
-      <LogicalName><![CDATA[Form5.resources]]></LogicalName>
+      <LogicalName><![CDATA[ProcessSelectorForm.resources]]></LogicalName>
     </EmbeddedResource>
     <EmbeddedResource Include="Resources\OriginalManifest\manifest-007.bin">
       <LogicalName><![CDATA[ExtremeInjector.Properties.Resources.resources]]></LogicalName>
@@ -87,16 +87,16 @@
       <LogicalName><![CDATA[{c61cd46d-9d75-437f-8270-5249854f931f}]]></LogicalName>
     </EmbeddedResource>
     <EmbeddedResource Include="Resources\OriginalManifest\manifest-009.bin">
-      <LogicalName><![CDATA[GForm0.resources]]></LogicalName>
+      <LogicalName><![CDATA[MainForm.resources]]></LogicalName>
     </EmbeddedResource>
     <EmbeddedResource Include="Resources\OriginalManifest\manifest-011.bin">
-      <LogicalName><![CDATA[GForm1.resources]]></LogicalName>
+      <LogicalName><![CDATA[ScrambleOptionsForm.resources]]></LogicalName>
     </EmbeddedResource>
     <EmbeddedResource Include="Resources\OriginalManifest\manifest-012.bin">
       <LogicalName><![CDATA[{5a3e54c3-0556-4780-bd19-e692c4c55323}]]></LogicalName>
     </EmbeddedResource>
     <EmbeddedResource Include="Resources\OriginalManifest\manifest-013.bin">
-      <LogicalName><![CDATA[GForm2.resources]]></LogicalName>
+      <LogicalName><![CDATA[SettingsForm.resources]]></LogicalName>
     </EmbeddedResource>
   </ItemGroup>
 </Project>

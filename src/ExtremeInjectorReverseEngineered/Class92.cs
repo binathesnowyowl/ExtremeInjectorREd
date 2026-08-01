@@ -27,7 +27,7 @@ internal sealed class Class92 : Class84
 
 	internal IntPtr intptr_3;
 
-	public Class92(GClass2 gclass2_1)
+	public Class92(TargetProcess gclass2_1)
 		: base(gclass2_1)
 	{
 		method_8(gclass2_1.method_0());

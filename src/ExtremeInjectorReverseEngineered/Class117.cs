@@ -3,9 +3,9 @@ using System.Runtime.CompilerServices;
 
 internal abstract class Class117 : Class96
 {
-	protected internal GClass2 gclass2_0;
+	protected internal TargetProcess gclass2_0;
 
-	internal Class117(GClass2 gclass2_1, bool bool_2)
+	internal Class117(TargetProcess gclass2_1, bool bool_2)
 		: base(gclass2_1.method_0(), bool_2)
 	{
 		gclass2_0 = gclass2_1;

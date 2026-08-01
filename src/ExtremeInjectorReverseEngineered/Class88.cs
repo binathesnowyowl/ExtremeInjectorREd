@@ -5,7 +5,7 @@ using System.Text;
 
 internal sealed class Class88 : Class85
 {
-	public Class88(GClass2 gclass2_1)
+	public Class88(TargetProcess gclass2_1)
 		: base(gclass2_1)
 	{
 	}

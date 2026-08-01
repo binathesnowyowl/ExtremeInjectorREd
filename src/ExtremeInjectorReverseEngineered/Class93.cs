@@ -6,9 +6,9 @@ internal sealed class Class93 : Class83
 	[CompilerGenerated]
 	internal sealed class Class120
 	{
-		public GClass1 gclass1_0;
+		public ProcessModuleInfo gclass1_0;
 
-		internal bool method_0(GClass1 gclass1_1)
+		internal bool method_0(ProcessModuleInfo gclass1_1)
 		{
 			if (smethod_0(gclass1_1.method_8(), "ntdll.dll", StringComparison.OrdinalIgnoreCase))
 			{
@@ -17,7 +17,7 @@ internal sealed class Class93 : Class83
 			return false;
 		}
 
-		internal bool method_1(GClass1 gclass1_1)
+		internal bool method_1(ProcessModuleInfo gclass1_1)
 		{
 			return gclass1_1.method_0() != gclass1_0.method_0();
 		}
@@ -28,7 +28,7 @@ internal sealed class Class93 : Class83
 		}
 	}
 
-	public Class93(GClass2 gclass2_1)
+	public Class93(TargetProcess gclass2_1)
 		: base(gclass2_1)
 	{
 	}

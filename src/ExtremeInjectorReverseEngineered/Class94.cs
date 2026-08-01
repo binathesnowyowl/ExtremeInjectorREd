@@ -4,23 +4,23 @@ using System.Runtime.CompilerServices;
 internal sealed class Class94 : Class82, IDisposable
 {
 	[CompilerGenerated]
-	private GClass2 gclass2_0;
+	private TargetProcess gclass2_0;
 
 	[SpecialName]
 	[CompilerGenerated]
-	public GClass2 method_17()
+	public TargetProcess method_17()
 	{
 		return gclass2_0;
 	}
 
 	[SpecialName]
 	[CompilerGenerated]
-	public void method_18(GClass2 gclass2_1)
+	public void method_18(TargetProcess gclass2_1)
 	{
 		gclass2_0 = gclass2_1;
 	}
 
-	public Class94(GClass2 gclass2_1)
+	public Class94(TargetProcess gclass2_1)
 	{
 		method_18(gclass2_1);
 	}

@@ -25,4 +25,4 @@ Native-resource provenance:
 
 The project generates the version resource from the restored assembly and file
 metadata: `Extreme Injector` 3.7.3.0, company `master131`, copyright
-`Copyright © 2017`, and trademark `master131`.
+`Copyright © 2017 master131 (reverse engineered by HUTAOSHUSBAND / github.com/binathesnowyowl)`, and trademark `master131`.

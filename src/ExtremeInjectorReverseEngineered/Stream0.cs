@@ -81,7 +81,7 @@ internal sealed class Stream0 : Stream, Interface0
 		return bool_2;
 	}
 
-	public Stream0(GClass2 gclass2_0, IntPtr intptr_2, Enum15 enum15_1, long long_2 = -1L)
+	public Stream0(TargetProcess gclass2_0, IntPtr intptr_2, Enum15 enum15_1, long long_2 = -1L)
 		: this((gclass2_0.method_10() != IntPtr.Zero) ? gclass2_0.method_10() : Class171.smethod_248(gclass2_0.method_0(), enum15_1), intptr_2, enum15_1, long_2)
 	{
 		if (gclass2_0.method_10() != IntPtr.Zero)
