@@ -53,8 +53,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <!-- Exact original reference identity: Ionic.Zip.Reduced 1.9.1.8. -->
-    <PackageReference Include="DotNetZip.Reduced" Version="1.9.1.8" />
+    <!-- The original online dependency installer uses this ZIP reader. The
+         MODDED build uses local files directly and therefore has no package
+         restore or runtime dependency on DotNetZip. -->
+    <PackageReference Include="DotNetZip.Reduced" Version="1.9.1.8" Condition="'$(ModdedBuild)' != 'true'" />
   </ItemGroup>
 
   <ItemGroup>
@@ -108,7 +110,7 @@
     <EmbeddedResource Include="Resources\OriginalManifest\manifest-011.bin">
       <LogicalName><![CDATA[ScrambleOptionsForm.resources]]></LogicalName>
     </EmbeddedResource>
-    <EmbeddedResource Include="Resources\OriginalManifest\manifest-012.bin">
+    <EmbeddedResource Include="Resources\OriginalManifest\manifest-012.bin" Condition="'$(ModdedBuild)' != 'true'">
       <LogicalName><![CDATA[{5a3e54c3-0556-4780-bd19-e692c4c55323}]]></LogicalName>
     </EmbeddedResource>
     <EmbeddedResource Include="Resources\OriginalManifest\manifest-013.bin">

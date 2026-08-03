@@ -1,3 +1,4 @@
+#if !MODDED
 using System;
 using System.Collections.Specialized;
 using System.Net;
@@ -108,3 +109,4 @@ internal sealed class CookieWebClient : WebClient
 		httpWebRequest_0.AutomaticDecompression = decompressionMethods_0;
 	}
 }
+#endif

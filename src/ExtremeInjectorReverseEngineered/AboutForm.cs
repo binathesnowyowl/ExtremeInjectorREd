@@ -1,6 +1,8 @@
 using System;
 using System.ComponentModel;
+#if !MODDED
 using System.Diagnostics;
+#endif
 using System.Reflection;
 using System.Windows.Forms;
 
@@ -41,7 +43,11 @@ internal sealed class AboutForm : Form
 
 	internal void method_0(object sender, LinkLabelLinkClickedEventArgs e)
 	{
+		#if MODDED
+		MessageBox.Show(this, "Network access is disabled in the MODDED build. Repository links are shown as text only and are never opened automatically.", "Extreme Injector Modded", MessageBoxButtons.OK, MessageBoxIcon.Information);
+		#else
 		smethod_9("https://github.com/master131/ExtremeInjector");
+		#endif
 	}
 
 	protected override void Dispose(bool disposing)
@@ -98,10 +104,12 @@ internal sealed class AboutForm : Form
 		return control_0.Text;
 	}
 
+	#if !MODDED
 	static Process smethod_9(string string_0)
 	{
 		return Process.Start(string_0);
 	}
+	#endif
 
 	static void smethod_10(IDisposable idisposable_0)
 	{

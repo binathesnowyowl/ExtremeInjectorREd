@@ -1,3 +1,4 @@
+#if !MODDED
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -662,3 +663,4 @@ internal sealed class DependencyDownloaderForm : Form
 		return Process.Start(string_3);
 	}
 }
+#endif

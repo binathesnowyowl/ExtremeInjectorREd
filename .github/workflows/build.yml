@@ -44,12 +44,15 @@ jobs:
           global-json-file: global.json
 
       - name: Restore dependencies
-        run: dotnet restore src/ExtremeInjectorReverseEngineered/ExtremeInjectorReverseEngineered.csproj
+        shell: pwsh
+        run: |
+          $moddedBuild = if ("${{ github.ref_name }}" -eq "MODDED" -or "${{ github.base_ref }}" -eq "MODDED") { "true" } else { "false" }
+          dotnet restore src/ExtremeInjectorReverseEngineered/ExtremeInjectorReverseEngineered.csproj -p:ModdedBuild=$moddedBuild
 
       - name: Build ${{ matrix.configuration }}
         shell: pwsh
         run: |
-          $moddedBuild = if ("${{ github.ref_name }}" -eq "MODDED") { "true" } else { "false" }
+          $moddedBuild = if ("${{ github.ref_name }}" -eq "MODDED" -or "${{ github.base_ref }}" -eq "MODDED") { "true" } else { "false" }
           dotnet build src/ExtremeInjectorReverseEngineered/ExtremeInjectorReverseEngineered.csproj --configuration ${{ matrix.configuration }} --no-restore -p:ModdedBuild=$moddedBuild
 
       - name: Collect artifact files
@@ -63,12 +66,15 @@ jobs:
           if (Test-Path -LiteralPath "$output/Extreme Injector.pdb") {
             Copy-Item -LiteralPath "$output/Extreme Injector.pdb" -Destination $artifact
           }
-          Copy-Item -LiteralPath "$output/Ionic.Zip.Reduced.dll" -Destination $artifact
+          $isModded = "${{ github.ref_name }}" -eq "MODDED" -or "${{ github.base_ref }}" -eq "MODDED"
+          if (-not $isModded) {
+            Copy-Item -LiteralPath "$output/Ionic.Zip.Reduced.dll" -Destination $artifact
+          }
 
       - name: Upload ${{ matrix.configuration }} artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Extreme-Injector-${{ github.ref_name == 'MODDED' && 'Modded' || 'Normal' }}-${{ matrix.configuration }}
+          name: Extreme-Injector-${{ (github.ref_name == 'MODDED' || github.base_ref == 'MODDED') && 'Modded' || 'Normal' }}-${{ matrix.configuration }}
           path: artifacts/${{ matrix.configuration }}/
           if-no-files-found: error
           compression-level: 0

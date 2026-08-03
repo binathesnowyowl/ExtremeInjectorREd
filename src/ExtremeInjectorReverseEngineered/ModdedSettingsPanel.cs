@@ -202,7 +202,6 @@ internal static class ModdedSettingsPanel
 			}
 
 			Class171.smethod_286(outputPath);
-			CopyRuntimeFile(sourcePath, protectedDirectory, "Ionic.Zip.Reduced.dll");
 			CopyRuntimeFile(sourcePath, protectedDirectory, "settings.xml");
 			return outputPath;
 		}

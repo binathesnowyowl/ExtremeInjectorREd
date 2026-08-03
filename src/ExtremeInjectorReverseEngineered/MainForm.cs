@@ -400,6 +400,7 @@ public sealed class MainForm : Form
 		}
 		smethod_3((Control)textBox_0, ApplicationSettings.class12_0.string_0);
 		Class171.smethod_284(this);
+		#if !MODDED
 		if (DateTime.Now.Subtract(ApplicationSettings.class12_0.dateTime_0).TotalDays >= 7.0)
 		{
 			ApplicationSettings.class12_0.dateTime_0 = DateTime.Now;
@@ -408,6 +409,7 @@ public sealed class MainForm : Form
 				Class171.smethod_401();
 			});
 		}
+		#endif
 		Class171.smethod_79(this);
 		ApplicationSettings.Save();
 	}
