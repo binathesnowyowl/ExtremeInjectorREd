@@ -38,11 +38,6 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Set up MSVC dev shell
-        uses: ilammy/msvc-dev-shell@v1
-        with:
-          arch: x64
-
       - name: Install .NET SDK
         uses: actions/setup-dotnet@v4
         with:
@@ -58,10 +53,14 @@ jobs:
         if: github.ref_name == 'MODDED' || github.base_ref == 'MODDED'
         shell: pwsh
         run: |
-          Push-Location src/ExtremeInjectorReverseEngineered/Native
-          cl /nologo /LD /O2 /W3 /MT /DUNICODE /D_UNICODE TiElevate.c /link /OUT:TiElevate.dll advapi32.lib kernel32.lib user32.lib wtsapi32.lib /MACHINE:X64
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Installers\vswhere.exe"
+          if (-not (Test-Path $vswhere)) { $vswhere = "C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe" }
+          $instance = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (-not $instance) { throw "Visual Studio with VC tools was not found." }
+          $vcvars = Join-Path $instance "VC\Auxiliary\Build\vcvars64.bat"
+          if (-not (Test-Path $vcvars)) { throw "vcvars64.bat not found at $vcvars" }
+          cmd /c "`"$vcvars`" x64 >nul && cd /d src\ExtremeInjectorReverseEngineered\Native && cl /nologo /LD /O2 /W3 /MT /DUNICODE /D_UNICODE TiElevate.c /link /OUT:TiElevate.dll advapi32.lib kernel32.lib user32.lib wtsapi32.lib /MACHINE:X64"
           if ($LASTEXITCODE -ne 0) { throw "Native TiElevate build failed." }
-          Pop-Location
 
       - name: Build ${{ matrix.configuration }}
         shell: pwsh
