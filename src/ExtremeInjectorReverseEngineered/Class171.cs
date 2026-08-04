@@ -317,6 +317,51 @@ internal sealed class Class171
 		{
 			return;
 		}
+		InjectionDebugger.Section("Inject — Begin");
+		InjectionDebugger.Detail("Target Process", gform0_0.gclass2_0 == null ? "<none>" : gform0_0.gclass2_0.method_2());
+		InjectionDebugger.Detail("Modules Queued", @class.class21_0.Length);
+		InjectionDebugger.Indent();
+		InjectionDebugger.Section("Options Snapshot");
+		{
+			InjectorOptions opts = ApplicationSettings.class12_0.class14_0;
+			InjectionDebugger.Detail("Injection Method (Enum4)", (int)opts.Enum4_0);
+			InjectionDebugger.Detail("Injection Method Label", InjectionDebuggerNames.MethodName(opts.Enum4_0));
+			InjectionDebugger.Detail("Auto Inject", opts.bool_0);
+			InjectionDebugger.Detail("Close on Inject", opts.bool_1);
+			InjectionDebugger.Detail("Stealth Inject", opts.bool_2);
+			InjectionDebugger.Detail("Erase PE", opts.bool_3);
+			InjectionDebugger.Detail("Hide Module", opts.bool_4);
+			InjectionDebugger.Detail("Inject Delay (ms)", opts.int_1);
+			InjectionDebugger.Detail("Delay Between (ms)", opts.int_2);
+			ManualMapAdvancedOptions adv = opts.class13_0;
+			InjectionDebugger.Detail("  ManualMap.HideFromDebugger", adv.HideFromDebugger);
+			InjectionDebugger.Detail("  ManualMap.ManualResolveImports", adv.ManualResolveImports);
+			InjectionDebugger.Detail("  ManualMap.DisableExceptionSupport", adv.DisableExceptionSupport);
+			InjectionDebugger.Detail("  ManualMap.DisableSEHValidation", adv.DisableSehValidation);
+#if MODDED
+			InjectionDebugger.Detail("Direct Syscalls", opts.UseDirectSyscalls);
+			InjectionDebugger.Detail("Debug Console Enabled", opts.EnableDebugConsole);
+#endif
+			InjectionDebugger.Detail("Scramble Preset (Enum3)", (int)ApplicationSettings.class12_0.class14_0.injectorScrambleOptions_0.Detect());
+			InjectionDebugger.Detail("Scramble Preset Label", InjectionDebuggerNames.PresetName(ApplicationSettings.class12_0.class14_0.injectorScrambleOptions_0.Detect()));
+			InjectionDebugger.Indent();
+			InjectorScrambleOptions scr = opts.injectorScrambleOptions_0;
+			InjectionDebugger.Detail("CreateNewEntryPoint", scr.CreateNewEntryPoint);
+			InjectionDebugger.Detail("InsertExtraSections", scr.InsertExtraSections);
+			InjectionDebugger.Detail("ModifyAssemblyCode", scr.ModifyAssemblyCode);
+			InjectionDebugger.Detail("ScrambleHeaderFields", scr.ScrambleHeaderFields);
+			InjectionDebugger.Detail("ModifyImportTable", scr.ModifyImportTable);
+			InjectionDebugger.Detail("RenameSections", scr.RenameSections);
+			InjectionDebugger.Detail("MoveRelocationTable", scr.MoveRelocationTable);
+			InjectionDebugger.Detail("RemoveDebugData", scr.RemoveDebugData);
+			InjectionDebugger.Detail("ShiftSectionData", scr.ShiftSectionData);
+			InjectionDebugger.Detail("RemoveUselessData", scr.RemoveUselessData);
+			InjectionDebugger.Detail("CreateFakeDebugDirectory", scr.CreateFakeDebugDirectory);
+			InjectionDebugger.Detail("ShiftSectionMemory", scr.ShiftSectionMemory);
+			InjectionDebugger.Detail("StripSectionCharacteristics", scr.StripSectionCharacteristics);
+			InjectionDebugger.Outdent();
+		}
+		InjectionDebugger.Outdent();
 		smethod_467(gform0_0.timer_0);
 		smethod_468(gform0_0.button_5, bool_0: false);
 		smethod_468(gform0_0.button_7, bool_0: false);
@@ -1040,8 +1085,15 @@ internal sealed class Class171
 	{
 		MainForm.Class22 closure8_0 = new MainForm.Class22();
 		closure8_0.class21_0 = class21_0;
+		InjectionDebugger.Section("smethod_37 — Export Routine");
+		InjectionDebugger.Detail("Module DLL", smethod_238(closure8_0.class21_0));
+		InjectionDebugger.Detail("Export name", closure8_0.class21_0.method_0().string_1);
+		InjectionDebugger.Detail("Remote base (for export lookup)", intptr_0);
+		InjectionDebugger.Detail("Calling convention", closure8_0.class21_0.method_0().callingConvention_0);
+		InjectionDebugger.Detail("Parameter count", closure8_0.class21_0.method_0().list_0 == null ? 0 : closure8_0.class21_0.method_0().list_0.Count);
 		if (smethod_297(gform0_0.gclass2_0))
 		{
+			InjectionDebugger.Line("!! Target process is no longer active. Export routine cannot run.");
 			throw smethod_479("The target process is no longer active.");
 		}
 		FileStream fileStream = smethod_512(smethod_238(closure8_0.class21_0), FileMode.Open, FileAccess.Read, FileShare.Read);
@@ -1133,7 +1185,9 @@ internal sealed class Class171
 		Class91 class5 = new Class91(gform0_0.gclass2_0);
 		try
 		{
-			return smethod_139(class5, class3);
+			bool exportResult = smethod_139(class5, class3);
+			InjectionDebugger.Detail("Export routine remote-call result", exportResult);
+			return exportResult;
 		}
 		finally
 		{
@@ -4170,6 +4224,9 @@ internal sealed class Class171
 
 	internal static bool smethod_212(ref IntPtr intptr_0, MainForm gform0_0, [Out] Enum3 enum3_0, string string_0)
 	{
+		InjectionDebugger.Section("smethod_212 — Inject DLL (dispatch)");
+		InjectionDebugger.Detail("Source DLL", string_0);
+		InjectionDebugger.Detail("Requested Scramble Preset", InjectionDebuggerNames.PresetName(enum3_0));
 		MainForm.Class30 @class = new MainForm.Class30();
 		@class.gform0_0 = gform0_0;
 		@class.string_0 = string_0;
@@ -4180,6 +4237,9 @@ internal sealed class Class171
 			Class154 class154_ = Class7.smethod_13(fileStream, @class.string_0, bool_0: false, Enum39.const_0);
 			if (smethod_19(class154_) != smethod_419(gform0_0.gclass2_0))
 			{
+				InjectionDebugger.Line("!! Architecture mismatch — DLL bitness does not match target process. Aborting this DLL.");
+				InjectionDebugger.Detail("DLL bitness", smethod_19(class154_) ? "32-bit" : "64-bit");
+				InjectionDebugger.Detail("Process bitness", smethod_419(gform0_0.gclass2_0) ? "32-bit" : "64-bit");
 				MainForm.Class29 closure8_0 = new MainForm.Class29();
 				closure8_0.class30_0 = @class;
 				closure8_0.string_0 = (smethod_19(class154_) ? "32-bit" : "64-bit");
@@ -4197,12 +4257,16 @@ internal sealed class Class171
 		}
 		InjectorOptions class14_ = ApplicationSettings.class12_0.class14_0;
 		string string_ = @class.string_0;
+		InjectionDebugger.Section("Stage DLL");
+		InjectionDebugger.Detail("Stealth Inject (random temp name)", class14_.bool_2);
 		if (class14_.bool_2)
 		{
 			@class.string_0 = smethod_146(".dll");
 		}
 		if (enum3_0 != Enum3.const_0)
 		{
+			InjectionDebugger.Line("Scramble preset active — producing scrambled copy of the DLL before injection.");
+			InjectionDebugger.Detail("Original staged path", string_);
 			if (smethod_604(string_, @class.string_0))
 			{
 				string text = smethod_584(smethod_523(@class.string_0), smethod_509(smethod_619(@class.string_0), "_Scrambled"));
@@ -4238,8 +4302,21 @@ internal sealed class Class171
 		Enum4 enum4_ = class14_.Enum4_0;
 		try
 		{
+			InjectionDebugger.Section("Run Injection Method");
+			InjectionDebugger.Detail("Selected Method", InjectionDebuggerNames.MethodName(enum4_));
+			InjectionDebugger.Detail("Staged DLL path", @class.string_0);
+			InjectionDebugger.Indent();
 			if (enum4_ == Enum4.const_4)
 			{
+				InjectionDebugger.Line("Branch: Manual Map (Class89). Mapping the image by hand instead of via the loader.");
+				InjectionDebugger.Detail("HideFromDebugger", class14_.class13_0.HideFromDebugger);
+				InjectionDebugger.Detail("DisableExceptionSupport", class14_.class13_0.DisableExceptionSupport);
+				InjectionDebugger.Detail("ManualResolveImports", class14_.class13_0.ManualResolveImports);
+				InjectionDebugger.Detail("DisableSEHValidation", class14_.class13_0.DisableSehValidation);
+				InjectionDebugger.Detail("Erase PE after map", class14_.bool_3);
+#if MODDED
+				InjectionDebugger.Detail("Direct syscalls in use", class14_.UseDirectSyscalls && Class127.bool_1);
+#endif
 				ManualMapAdvancedOptions class13_ = class14_.class13_0;
 				Class89 class2 = new Class89(gform0_0.gclass2_0);
 				try
@@ -4256,6 +4333,7 @@ internal sealed class Class171
 					class2.method_27(class14_.bool_3);
 					class2.method_33(class13_.DisableSehValidation);
 					intptr_0 = class2.vmethod_7(@class.string_0);
+					InjectionDebugger.Detail("Manual Map — mapped base address", intptr_0);
 					if (class2.method_34() != null)
 					{
 						throw class2.method_34();
@@ -4271,6 +4349,13 @@ internal sealed class Class171
 			}
 			else
 			{
+				InjectionDebugger.Line("Branch: loader-based method via " + MainForm.dictionary_0[enum4_].Name + " (Class85 subclass).");
+				InjectionDebugger.Detail("HideFromDebugger", class14_.class13_0.HideFromDebugger);
+				InjectionDebugger.Detail("Erase PE after inject", class14_.bool_3);
+				InjectionDebugger.Detail("Hide Module after inject", class14_.bool_4);
+#if MODDED
+				InjectionDebugger.Detail("Direct syscalls in use", class14_.UseDirectSyscalls && Class127.bool_1);
+#endif
 				Class85 class3 = (Class85)smethod_623(MainForm.dictionary_0[enum4_], new object[1] { gform0_0.gclass2_0 });
 #if MODDED
 				if (class14_.UseDirectSyscalls && Class127.bool_1)
@@ -4280,8 +4365,10 @@ internal sealed class Class171
 #endif
 				class3.HideFromDebugger = class14_.class13_0.HideFromDebugger;
 				intptr_0 = class3.vmethod_7(@class.string_0);
+				InjectionDebugger.Detail("Injected module base address", intptr_0);
 				if (class14_.bool_3)
 				{
+					InjectionDebugger.Line("Post-inject: Erasing PE headers from the injected module (Class94).");
 					try
 					{
 						Class94 class4 = new Class94(gform0_0.gclass2_0);
@@ -4299,17 +4386,20 @@ internal sealed class Class171
 					}
 					catch (Exception exception_)
 					{
+						InjectionDebugger.Failure("Erase PE", exception_);
 						smethod_157(gform0_0, smethod_451("An error occurred while erasing the PE for \"", smethod_542(string_), "\""), exception_);
 					}
 				}
 				if (class14_.bool_4)
 				{
+					InjectionDebugger.Line("Post-inject: Hiding the module from the PEB loader lists (Class129).");
 					try
 					{
 						smethod_322(new Class129(gform0_0.gclass2_0), intptr_0);
 					}
 					catch (Exception exception_2)
 					{
+						InjectionDebugger.Failure("Hide Module", exception_2);
 						smethod_157(gform0_0, smethod_451("An error occurred while hiding the module (", smethod_542(string_), ")."), exception_2);
 					}
 				}
@@ -4318,10 +4408,15 @@ internal sealed class Class171
 			{
 				throw smethod_624("The injection method used returned NULL (injection failed).");
 			}
+			InjectionDebugger.Outdent();
+			InjectionDebugger.Section("smethod_212 — Inject DLL (success)");
+			InjectionDebugger.Detail("Returned base address", intptr_0);
 			return true;
 		}
 		catch (Exception exception_3)
 		{
+			InjectionDebugger.Outdent();
+			InjectionDebugger.Failure("smethod_212 (inject)", exception_3);
 			smethod_157(gform0_0, smethod_596(new string[5]
 			{
 				"An error occurred while injecting \"",

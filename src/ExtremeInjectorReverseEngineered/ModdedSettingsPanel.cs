@@ -29,6 +29,8 @@ internal static class ModdedSettingsPanel
 			private CheckBox replaceT;
 			private CheckBox useDirectSyscalls;
 
+		private CheckBox enableDebugConsole;
+
 		internal PanelController(SettingsForm form)
 		{
 			this.form = form;
@@ -101,6 +103,34 @@ internal static class ModdedSettingsPanel
 				Text = "Use direct kernel syscalls (x64 only)"
 			};
 			nativeCallGroup.Controls.Add(useDirectSyscalls);
+
+			form.groupBox_5.Size = new Size(180, 121);
+			enableDebugConsole = new CheckBox
+			{
+				AutoCheck = true,
+				AutoSize = false,
+				Checked = ApplicationSettings.class12_0.class14_0.EnableDebugConsole,
+				Location = new Point(9, 91),
+				Size = new Size(162, 22),
+				Name = "enableDebugConsoleCheckBox",
+				Text = "Enable Debug Console",
+				TextAlign = ContentAlignment.MiddleLeft
+			};
+			enableDebugConsole.CheckedChanged += delegate
+			{
+				ApplicationSettings.class12_0.class14_0.EnableDebugConsole = enableDebugConsole.Checked;
+				ApplicationSettings.Save();
+				if (enableDebugConsole.Checked)
+				{
+					InjectionDebugger.OpenConsole();
+					InjectionDebugger.Line("Debug console enabled at runtime.");
+				}
+				else
+				{
+					InjectionDebugger.Line("Debug console disabled — further calls will be silent until re-enabled.");
+				}
+			};
+			form.groupBox_5.Controls.Add(enableDebugConsole);
 
 			Button elevateButton = new Button
 			{
@@ -209,6 +239,7 @@ internal static class ModdedSettingsPanel
 			options.ReplaceTWithSeven = replaceT.Checked;
 			options.ProtectedTitle = transformTitle ? ModdedAppearance.Transform(protectedTitle.Text) : protectedTitle.Text;
 			options.UseDirectSyscalls = useDirectSyscalls.Checked;
+			options.EnableDebugConsole = enableDebugConsole != null && enableDebugConsole.Checked;
 			ApplicationSettings.Save();
 		}
 

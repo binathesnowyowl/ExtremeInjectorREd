@@ -315,12 +315,15 @@ internal sealed class Class89 : Class85
 
 	public override IntPtr vmethod_7(string string_0)
 	{
+		InjectionDebugger.Section("Class89.vmethod_7 — Manual Map");
+		InjectionDebugger.Detail("DLL path", string_0);
 		method_35(null);
 		if (!smethod_8(string_0))
 		{
 			string_0 = smethod_9(string_0);
 		}
 		Enum44 enum44_ = Class171.smethod_203(this);
+		InjectionDebugger.Detail("Initial manual-map flags", (int)enum44_);
 		return method_36(string_0, enum44_);
 	}
 
@@ -338,11 +341,15 @@ internal sealed class Class89 : Class85
 		}
 		if (!method_19().method_8())
 		{
+			InjectionDebugger.Line("Target is a Wow64 process — adjusting manual-map flags accordingly.");
 			enum44_0 |= Enum44.flag_1;
 		}
+		InjectionDebugger.Line("Mapping the image into the target process...");
 		IntPtr intPtr = method_38(string_0, enum44_0);
+		InjectionDebugger.Detail("Mapped image base", intPtr);
 		if (!(intPtr == IntPtr.Zero))
 		{
+			InjectionDebugger.Line("Image mapped — resolving imports and running initializers for " + list_0.Count + " module(s).");
 			foreach (Class172 item in list_0)
 			{
 				if (method_37(item, 1u))
@@ -363,12 +370,15 @@ internal sealed class Class89 : Class85
 					}
 					continue;
 				}
+				InjectionDebugger.Line("!! Manual Map: a dependent module failed to initialize.");
 				Class171.smethod_363(item);
 				return IntPtr.Zero;
 			}
 			list_0.Clear();
+			InjectionDebugger.Detail("Manual Map — final base address", intPtr);
 			return intPtr;
 		}
+		InjectionDebugger.Line("!! Manual Map: method_38 returned a null base — mapping failed.");
 		Class171.smethod_254(this);
 		return IntPtr.Zero;
 	}

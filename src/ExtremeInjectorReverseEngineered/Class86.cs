@@ -20,6 +20,8 @@ internal sealed class Class86 : Class85
 
 	public override IntPtr vmethod_7(string string_0)
 	{
+		InjectionDebugger.Section("Class86.vmethod_7 — LdrpLoadDll Stub (signature scan + CreateRemoteThread)");
+		InjectionDebugger.Detail("DLL path", string_0);
 		if (!smethod_7(string_0))
 		{
 			string_0 = smethod_8(string_0);
@@ -34,31 +36,39 @@ internal sealed class Class86 : Class85
 					throw smethod_11("Unable to find ntdll.dll in the specified process.");
 				}
 				IntPtr intPtr = Class171.smethod_221(gClass, "LdrLoadDll", bool_0: false);
+				InjectionDebugger.Detail("Remote LdrLoadDll address", intPtr);
 				if (!(intPtr == IntPtr.Zero))
 				{
+					InjectionDebugger.Line("Scanning for the internal LdrpLoadDll entry point...");
 					IntPtr intptr_ = (Class171.smethod_419(method_19()) ? Class171.smethod_195(this, intPtr, gClass) : Class171.smethod_330(intPtr, this, gClass));
+					InjectionDebugger.Detail("Resolved LdrpLoadDll entry", intptr_);
 					int int_;
 					int int_2;
 					IntPtr intptr_2 = method_24(intptr_, string_0, out int_, out int_2);
+					InjectionDebugger.Detail("Built LdrpLoadDll stub base", intptr_2);
 					IntPtr intPtr2 = Class171.CreateInjectionThread((Class83)this, intptr_2, IntPtr.Zero);
+					InjectionDebugger.Detail("Remote thread handle", intPtr2);
 					if (intPtr2 == IntPtr.Zero)
 					{
 						vmethod_6(intptr_2);
 						throw smethod_14("Unable to create thread in the specified process.");
 					}
 					Class171.smethod_152((Class83)this, intPtr2, -1);
+					InjectionDebugger.Line("Remote thread executed the LdrpLoadDll stub and has been joined.");
 					if (Class171.smethod_297(method_19()))
 					{
 						vmethod_6(intptr_2);
 						throw smethod_15("The target process exited before injection could complete.");
 					}
 					uint num = method_11<uint>(intptr_2.smethod_8(int_2));
+					InjectionDebugger.Detail("LdrpLoadDll returned NTSTATUS", "0x" + num.ToString("X8"));
 					if (num != 0)
 					{
 						vmethod_6(intptr_2);
 						throw new Exception("LdrLoadDll failed to load the specified DLL. (NT Status: 0x" + num.ToString("X8") + ")", Class171.smethod_209(num, (Class84)this));
 					}
 					IntPtr result = (Class171.smethod_419(method_19()) ? ((IntPtr)method_11<uint>(intptr_2.smethod_8(int_))) : method_11<IntPtr>(intptr_2.smethod_8(int_)));
+					InjectionDebugger.Detail("Loaded module base address", result);
 					vmethod_6(intptr_2);
 					Class171.smethod_108((Class83)this, intPtr2);
 					return result;

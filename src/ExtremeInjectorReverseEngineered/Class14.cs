@@ -75,6 +75,9 @@ internal sealed class InjectorOptions
 
 	[DataMember(Name = "UseDirectSyscalls")]
 	public bool UseDirectSyscalls;
+
+	[DataMember(Name = "EnableDebugConsole")]
+	public bool EnableDebugConsole;
 #endif
 
 	[IgnoreDataMember]

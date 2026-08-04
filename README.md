@@ -19,15 +19,17 @@ Progress:
 
 
 ## Modded Version (3.7.5)
-✅ APC Injection Added
-✅ Syscalls Added
-✅ Wallpapers Added
-✅ The silent Downloading Methods of the orginal Extreme Injector REMOVED
-🟨 Obfuscation and Randomization against Heur Analytics OPTIONAL
+✅ APC Injection Added  
+✅ Debug Console Added  
+✅ Elevate to SYSTEM / TrustedInstaller  
+✅ Syscalls Added  
+✅ Wallpapers Added  
+✅ The silent Downloading Methods of the orginal Extreme Injector REMOVED  
+🟨 Obfuscation and Randomization against Heur Analytics OPTIONAL  
 
 
 ### Credits & Copyright
 - Original software created by **master131** (Copyright © 2017 master131)
-- Reverse engineered by [github.com/binathesnowyowl](https://github.com/binathesnowyowl)
+- Reverse engineered by [github.com/binathesnowyowl](https://github.com/binathesnowyowl) and modded with [github.com/hutaoshusband](https://github.com/hutaoshusband) for WallbangBros: [https://discord.com/invite/dUCNKkS2Ve](https://discord.com/invite/dUCNKkS2Ve) and the Game Hacking Scene with 💜
 
 > For educational and authorized research purposes.

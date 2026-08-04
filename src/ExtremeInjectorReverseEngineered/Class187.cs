@@ -21,18 +21,24 @@ internal sealed class Class187 : Class85
 
 	public override IntPtr vmethod_7(string string_0)
 	{
+		InjectionDebugger.Section("Class187.vmethod_7 — APC Injection");
+		InjectionDebugger.Detail("APC: requested DLL path", string_0);
 		if (!smethod_7(string_0))
 		{
 			string_0 = smethod_8(string_0);
 		}
 		if (!smethod_9(string_0))
 		{
+			InjectionDebugger.Line("!! APC: the specified file for injection could not be found.");
 			throw smethod_11(smethod_10("Unable to find the specified file for injection. (", string_0, ")"));
 		}
+		InjectionDebugger.Detail("APC: resolved absolute path", string_0);
 		if (!method_8(method_19().method_0()))
 		{
+			InjectionDebugger.Line("!! APC: unable to open the target process handle.");
 			throw smethod_12("Unable to open the specified process for injection.");
 		}
+		InjectionDebugger.Line("APC: process handle acquired.");
 
 		IntPtr ldrLoadDll = Class171.smethod_221(
 			Class171.EnumerateProcessModules(method_19())["ntdll.dll"] ?? throw smethod_11("Unable to find ntdll.dll in the specified process."),
@@ -42,10 +48,15 @@ internal sealed class Class187 : Class85
 		{
 			throw smethod_13("Unable to find the LdrLoadDll function inside the specified process.");
 		}
+		InjectionDebugger.Line("APC: resolved remote LdrLoadDll export.");
+		InjectionDebugger.Detail("APC: LdrLoadDll address", ldrLoadDll);
 
 		int statusOffset;
 		int moduleOffset;
 		IntPtr stubBase = BuildLoadStub(ldrLoadDll, string_0, out statusOffset, out moduleOffset);
+		InjectionDebugger.Detail("APC: built load stub base", stubBase);
+		InjectionDebugger.Detail("APC: status slot offset", statusOffset);
+		InjectionDebugger.Detail("APC: module handle slot offset", moduleOffset);
 
 		try
 		{
@@ -54,6 +65,7 @@ internal sealed class Class187 : Class85
 			{
 				throw smethod_15("There are no threads in the target process that can receive an APC.");
 			}
+			InjectionDebugger.Detail("APC: candidate thread id", threadId);
 
 			// THREAD_SET_INFORMATION (0x20) for NtTestAlert,
 			// THREAD_SET_CONTEXT  (0x10) for NtQueueApcThread.
@@ -65,33 +77,42 @@ internal sealed class Class187 : Class85
 			{
 				throw smethod_13("Unable to open a thread in the target process for APC scheduling.");
 			}
+			InjectionDebugger.Detail("APC: opened thread handle", threadHandle);
 
 			try
 			{
 				Class171.NtTestAlert(threadHandle);
+				InjectionDebugger.Line("APC: NtTestAlert issued — forcing the thread into an alertable state.");
 
 				// Queue the load stub as the APC routine.  The stub ignores
 				// its APC parameters (it is a self-contained LdrLoadDll
 				// caller) so passing zeros is fine.
-				if (Class171.NtQueueApcThread(threadHandle, stubBase, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero) != 0)
+				uint queueStatus = Class171.NtQueueApcThread(threadHandle, stubBase, IntPtr.Zero, IntPtr.Zero, IntPtr.Zero);
+				InjectionDebugger.Detail("APC: NtQueueApcThread NTSTATUS", "0x" + queueStatus.ToString("X8"));
+				if (queueStatus != 0)
 				{
 					throw smethod_14("Unable to queue the APC on the target thread.");
 				}
+				InjectionDebugger.Line("APC: load stub queued. Waiting (up to 5s) for the thread to process it...");
 
 				if (!WaitForCompletion(method_19(), stubBase, statusOffset))
 				{
+					InjectionDebugger.Line("!! APC: the target thread did not service the APC within the timeout.");
 					throw smethod_15("The target thread did not process the APC within the timeout. It may never enter an alertable wait.");
 				}
 
 				uint status = method_11<uint>(stubBase.smethod_8(statusOffset));
+				InjectionDebugger.Detail("APC: LdrLoadDll returned NTSTATUS", "0x" + status.ToString("X8"));
 				if (status != 0)
 				{
 					throw new Exception("LdrLoadDll failed to load the specified DLL. (NT Status: 0x" + status.ToString("X8") + ")", Class171.smethod_209(status, (Class84)this));
 				}
 
-				return Class171.smethod_419(method_19())
+				IntPtr moduleBase = Class171.smethod_419(method_19())
 					? (IntPtr)method_11<uint>(stubBase.smethod_8(moduleOffset))
 					: method_11<IntPtr>(stubBase.smethod_8(moduleOffset));
+				InjectionDebugger.Detail("APC: loaded module base address", moduleBase);
+				return moduleBase;
 			}
 			finally
 			{
