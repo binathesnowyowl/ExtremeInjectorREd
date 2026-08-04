@@ -36,9 +36,9 @@ internal static class ModdedSettingsPanel
 
 		internal void Attach()
 		{
-			form.ClientSize = new Size(710, 487);
-			form.button_2.Location = new Point(12, 453);
-			form.button_3.Location = new Point(588, 453);
+			form.ClientSize = new Size(710, 565);
+			form.button_2.Location = new Point(12, 515);
+			form.button_3.Location = new Point(588, 515);
 
 			GroupBox backgroundGroup = new GroupBox
 			{
@@ -102,9 +102,78 @@ internal static class ModdedSettingsPanel
 			};
 			nativeCallGroup.Controls.Add(useDirectSyscalls);
 
+			Button elevateButton = new Button
+			{
+				Location = new Point(12, 453),
+				Size = new Size(686, 50),
+				FlatStyle = FlatStyle.Standard,
+				TextAlign = ContentAlignment.MiddleCenter,
+				Text = string.Empty,
+				Font = new Font(SystemFonts.DefaultFont.FontFamily, 10f, FontStyle.Bold)
+			};
+			bool isElevated = TrustedInstallerElevation.IsElevated();
+			elevateButton.Paint += delegate(object sender, PaintEventArgs e)
+			{
+				Button b = (Button)sender;
+
+				using (Font font = new Font(b.Font.FontFamily, b.Font.SizeInPoints, b.Font.Style))
+				using (StringFormat fmt = new StringFormat
+				{
+					Alignment = StringAlignment.Center,
+					LineAlignment = StringAlignment.Center,
+					Trimming = StringTrimming.None,
+					FormatFlags = StringFormatFlags.NoWrap
+				})
+				{
+					string prefix, accent;
+					Color accentColor;
+					if (isElevated)
+					{
+						prefix = "Degrade to ";
+						accent = "Administrator";
+						accentColor = b.ForeColor;
+					}
+					else
+					{
+						prefix = "Elevate to ";
+						accent = "TrustedInstaller";
+						accentColor = Color.Firebrick;
+					}
+
+					SizeF prefixSize = e.Graphics.MeasureString(prefix, font, b.ClientRectangle.Size, fmt);
+					SizeF accentSize = e.Graphics.MeasureString(accent, font, b.ClientRectangle.Size, fmt);
+					float total = prefixSize.Width + accentSize.Width;
+					float startX = (b.Width - total) / 2f;
+					float y = (b.Height - Math.Max(prefixSize.Height, accentSize.Height)) / 2f;
+
+					using (Brush fore = new SolidBrush(b.ForeColor))
+					{
+						e.Graphics.DrawString(prefix, font, fore, new RectangleF(startX, y, prefixSize.Width, prefixSize.Height), fmt);
+					}
+					using (Brush accentBrush = new SolidBrush(accentColor))
+					{
+						e.Graphics.DrawString(accent, font, accentBrush, new RectangleF(startX + prefixSize.Width, y, accentSize.Width, accentSize.Height), fmt);
+					}
+				}
+			};
+			elevateButton.Click += delegate
+			{
+				bool ok = isElevated ? TrustedInstallerElevation.Degrade() : TrustedInstallerElevation.Elevate();
+				if (!ok)
+				{
+					MessageBox.Show(form,
+						TrustedInstallerElevation.LastError ?? "Unknown error.",
+						isElevated ? "Degrade failed" : "TrustedInstaller elevation failed",
+						MessageBoxButtons.OK, MessageBoxIcon.Error);
+					return;
+				}
+				Environment.Exit(0);
+			};
+
 			form.Controls.Add(backgroundGroup);
 			form.Controls.Add(protectionGroup);
 			form.Controls.Add(nativeCallGroup);
+			form.Controls.Add(elevateButton);
 			form.FormClosing += SaveSettings;
 		}
 

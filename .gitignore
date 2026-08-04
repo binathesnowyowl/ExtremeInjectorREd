@@ -15,6 +15,11 @@ src/**/obj/
 [Bb]in/
 [Oo]bj/
 
+# Native DLL build artifacts (only .c, .dll, .bat are committed)
+src/**/Native/*.exp
+src/**/Native/*.lib
+src/**/Native/*.obj
+
 # OS files
 Thumbs.db
 desktop.ini

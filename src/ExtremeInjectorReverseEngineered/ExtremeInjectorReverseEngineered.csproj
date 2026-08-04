@@ -52,6 +52,13 @@
     <Compile Include="**\*.cs" Exclude="obj\**;bin\**;_whole_module.cs" />
   </ItemGroup>
 
+  <ItemGroup Condition="'$(ModdedBuild)' == 'true'">
+    <None Include="Native\TiElevate.dll">
+      <Link>TiElevate.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
   <ItemGroup>
     <!-- The original online dependency installer uses this ZIP reader. The
          MODDED build uses local files directly and therefore has no package
