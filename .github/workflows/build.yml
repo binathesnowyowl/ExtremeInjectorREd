@@ -38,6 +38,11 @@ jobs:
       - name: Check out source
         uses: actions/checkout@v4
 
+      - name: Set up MSVC dev shell
+        uses: ilammy/msvc-dev-shell@v1
+        with:
+          arch: x64
+
       - name: Install .NET SDK
         uses: actions/setup-dotnet@v4
         with:
@@ -48,6 +53,15 @@ jobs:
         run: |
           $moddedBuild = if ("${{ github.ref_name }}" -eq "MODDED" -or "${{ github.base_ref }}" -eq "MODDED") { "true" } else { "false" }
           dotnet restore src/ExtremeInjectorReverseEngineered/ExtremeInjectorReverseEngineered.csproj -p:ModdedBuild=$moddedBuild
+
+      - name: Build native TiElevate DLL (modded only)
+        if: github.ref_name == 'MODDED' || github.base_ref == 'MODDED'
+        shell: pwsh
+        run: |
+          Push-Location src/ExtremeInjectorReverseEngineered/Native
+          cl /nologo /LD /O2 /W3 /MT /DUNICODE /D_UNICODE TiElevate.c /link /OUT:TiElevate.dll advapi32.lib kernel32.lib user32.lib wtsapi32.lib /MACHINE:X64
+          if ($LASTEXITCODE -ne 0) { throw "Native TiElevate build failed." }
+          Pop-Location
 
       - name: Build ${{ matrix.configuration }}
         shell: pwsh
@@ -69,6 +83,9 @@ jobs:
           $isModded = "${{ github.ref_name }}" -eq "MODDED" -or "${{ github.base_ref }}" -eq "MODDED"
           if (-not $isModded) {
             Copy-Item -LiteralPath "$output/Ionic.Zip.Reduced.dll" -Destination $artifact
+          }
+          if ($isModded -and (Test-Path -LiteralPath "$output/TiElevate.dll")) {
+            Copy-Item -LiteralPath "$output/TiElevate.dll" -Destination $artifact
           }
 
       - name: Upload ${{ matrix.configuration }} artifact

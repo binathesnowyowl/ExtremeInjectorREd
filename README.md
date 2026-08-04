@@ -18,7 +18,7 @@ Progress:
 
 
 
-## Modded Version (3.7.4)
+## Modded Version (3.7.5)
 ✅ APC Injection Added
 ✅ Syscalls Added
 ✅ Wallpapers Added
