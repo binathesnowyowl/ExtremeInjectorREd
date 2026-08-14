@@ -2,6 +2,9 @@ name: Build
 
 on:
   push:
+    branches:
+      - master
+      - MODDED
     paths:
       - "src/**"
       - "global.json"
@@ -41,10 +44,29 @@ jobs:
           global-json-file: global.json
 
       - name: Restore dependencies
-        run: dotnet restore src/ExtremeInjectorReverseEngineered/ExtremeInjectorReverseEngineered.csproj
+        shell: pwsh
+        run: |
+          $moddedBuild = if ("${{ github.ref_name }}" -eq "MODDED" -or "${{ github.base_ref }}" -eq "MODDED") { "true" } else { "false" }
+          dotnet restore src/ExtremeInjectorReverseEngineered/ExtremeInjectorReverseEngineered.csproj -p:ModdedBuild=$moddedBuild
+
+      - name: Build native TiElevate DLL (modded only)
+        if: github.ref_name == 'MODDED' || github.base_ref == 'MODDED'
+        shell: pwsh
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Installers\vswhere.exe"
+          if (-not (Test-Path $vswhere)) { $vswhere = "C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe" }
+          $instance = & $vswhere -latest -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          if (-not $instance) { throw "Visual Studio with VC tools was not found." }
+          $vcvars = Join-Path $instance "VC\Auxiliary\Build\vcvars64.bat"
+          if (-not (Test-Path $vcvars)) { throw "vcvars64.bat not found at $vcvars" }
+          cmd /c "`"$vcvars`" x64 >nul && cd /d src\ExtremeInjectorReverseEngineered\Native && cl /nologo /LD /O2 /W3 /MT /DUNICODE /D_UNICODE TiElevate.c /link /OUT:TiElevate.dll advapi32.lib kernel32.lib user32.lib wtsapi32.lib /MACHINE:X64"
+          if ($LASTEXITCODE -ne 0) { throw "Native TiElevate build failed." }
 
       - name: Build ${{ matrix.configuration }}
-        run: dotnet build src/ExtremeInjectorReverseEngineered/ExtremeInjectorReverseEngineered.csproj --configuration ${{ matrix.configuration }} --no-restore
+        shell: pwsh
+        run: |
+          $moddedBuild = if ("${{ github.ref_name }}" -eq "MODDED" -or "${{ github.base_ref }}" -eq "MODDED") { "true" } else { "false" }
+          dotnet build src/ExtremeInjectorReverseEngineered/ExtremeInjectorReverseEngineered.csproj --configuration ${{ matrix.configuration }} --no-restore -p:ModdedBuild=$moddedBuild
 
       - name: Collect artifact files
         shell: pwsh
@@ -54,27 +76,47 @@ jobs:
           New-Item -ItemType Directory -Path $artifact -Force | Out-Null
           Copy-Item -LiteralPath "$output/Extreme Injector.exe" -Destination $artifact
           Copy-Item -LiteralPath "$output/Extreme Injector.exe.config" -Destination $artifact
-          Copy-Item -LiteralPath "$output/Extreme Injector.pdb" -Destination $artifact
-          Copy-Item -LiteralPath "$output/Ionic.Zip.Reduced.dll" -Destination $artifact
+          if (Test-Path -LiteralPath "$output/Extreme Injector.pdb") {
+            Copy-Item -LiteralPath "$output/Extreme Injector.pdb" -Destination $artifact
+          }
+          $isModded = "${{ github.ref_name }}" -eq "MODDED" -or "${{ github.base_ref }}" -eq "MODDED"
+          if (-not $isModded) {
+            Copy-Item -LiteralPath "$output/Ionic.Zip.Reduced.dll" -Destination $artifact
+          }
+          if ($isModded -and (Test-Path -LiteralPath "$output/TiElevate.dll")) {
+            Copy-Item -LiteralPath "$output/TiElevate.dll" -Destination $artifact
+          }
 
       - name: Upload ${{ matrix.configuration }} artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Extreme-Injector-${{ matrix.configuration }}
+          name: Extreme-Injector-${{ (github.ref_name == 'MODDED' || github.base_ref == 'MODDED') && 'Modded' || 'Normal' }}-${{ matrix.configuration }}
           path: artifacts/${{ matrix.configuration }}/
           if-no-files-found: error
           compression-level: 0
 
       - name: Publish ${{ matrix.configuration }} release
-        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && github.ref_name == github.event.repository.default_branch)
+        if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (github.ref_name == github.event.repository.default_branch || github.ref_name == 'MODDED'))
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           $configuration = "${{ matrix.configuration }}"
-          $tag = "automatic-$($configuration.ToLowerInvariant())"
-          $title = "Automatic $configuration Build"
-          $notes = "Automatically built from commit ${{ github.sha }}."
+          [xml]$project = Get-Content "src/ExtremeInjectorReverseEngineered/ExtremeInjectorReverseEngineered.csproj"
+          $numericVersion = [string]$project.Project.PropertyGroup[0].Version
+          $displayVersion = $numericVersion -replace '\.0$', ''
+          $isModded = "${{ github.ref_name }}" -eq "MODDED"
+          if ($isModded) {
+            $displayVersion = "$displayVersion-modded"
+            $tag = "automatic-modded-$($configuration.ToLowerInvariant())"
+            $flavor = "Modded"
+          }
+          else {
+            $tag = "automatic-$($configuration.ToLowerInvariant())"
+            $flavor = "Normal"
+          }
+          $title = "Extreme Injector $displayVersion ($configuration)"
+          $notes = "$flavor $configuration build $displayVersion from branch ${{ github.ref_name }} at commit ${{ github.sha }}."
           $artifact = "artifacts/${{ matrix.configuration }}"
 
           git tag --force $tag "${{ github.sha }}"

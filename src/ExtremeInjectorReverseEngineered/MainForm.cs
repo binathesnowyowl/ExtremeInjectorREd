@@ -106,6 +106,8 @@ public sealed class MainForm : Form
 			closure8_0.bool_0 = false;
 			Class21[] array = class21_0;
 			IntPtr intptr_ = default(IntPtr);
+			InjectionDebugger.Line("Per-DLL loop starting. {0} module(s) queued, initial delay = {1} ms.", array.Length, ApplicationSettings.class12_0.class14_0.int_1);
+			InjectionDebugger.Indent();
 			foreach (Class21 @class in array)
 			{
 				Class25 closure8_1 = new Class25
@@ -114,9 +116,14 @@ public sealed class MainForm : Form
 				};
 				if (!smethod_0(Class171.smethod_238(@class)))
 				{
+					InjectionDebugger.Line("Skipping module — source file not found: {0}", Class171.smethod_238(@class) ?? "<null>");
 					continue;
 				}
+				InjectionDebugger.Section("Process next DLL");
 				closure8_1.string_0 = smethod_1(Class171.smethod_238(@class));
+				InjectionDebugger.Detail("File name", closure8_1.string_0);
+				InjectionDebugger.Detail("Full path", Class171.smethod_238(@class));
+				InjectionDebugger.Detail("Export routine configured", @class.method_0().string_1 ?? "<none>");
 				smethod_2((Control)gform0_0, new Action(closure8_1.method_0));
 				MainForm gForm = gform0_0;
 				string string_ = Class171.smethod_238(@class);
@@ -125,8 +132,10 @@ public sealed class MainForm : Form
 				{
 					closure8_1.class26_0.bool_0 = true;
 				}
+				InjectionDebugger.Detail("Injection succeeded", closure8_1.class26_0.bool_0);
 				if (closure8_1.class26_0.bool_0 && !smethod_3(@class.method_0().string_1))
 				{
+					InjectionDebugger.Line("Injection succeeded and an export routine is configured — invoking it now.");
 					smethod_2((Control)gform0_0, new Action(closure8_1.method_1));
 					try
 					{
@@ -134,12 +143,23 @@ public sealed class MainForm : Form
 					}
 					catch (Exception exception_)
 					{
+						InjectionDebugger.Failure("Export routine (Class24 loop)", exception_);
 						Class171.smethod_157(gform0_0, "An error occurred while running the export routine.", exception_);
 						closure8_1.class26_0.bool_0 = false;
 					}
 				}
+				else if (!closure8_1.class26_0.bool_0)
+				{
+					InjectionDebugger.Line("Injection failed — skipping export routine for this DLL.");
+				}
+				else
+				{
+					InjectionDebugger.Line("No export routine configured — moving on to the next module.");
+				}
 				Class171.smethod_208(gform0_0, ApplicationSettings.class12_0.class14_0.int_2, "Waiting {0} seconds before injecting the next DLL..");
 			}
+			InjectionDebugger.Outdent();
+			InjectionDebugger.Section("Inject — Complete");
 			smethod_2((Control)gform0_0, new Action(closure8_0.method_0));
 		}
 
@@ -325,7 +345,13 @@ public sealed class MainForm : Form
 		{
 			Enum4.const_1,
 			smethod_33(typeof(Class90).TypeHandle)
-		}
+		},
+#if MODDED
+		{
+			Enum4.const_5,
+			smethod_33(typeof(Class187).TypeHandle)
+		},
+#endif
 	};
 
 	internal IContainer icontainer_0;
@@ -371,6 +397,7 @@ public sealed class MainForm : Form
 	public MainForm()
 	{
 		Class171.smethod_378(this);
+		ModdedAppearance.Apply(this);
 		Class171.smethod_336();
 		smethod_0(timer_0);
 		Class171.smethod_4(FileDropMessageFilter.Instance, smethod_1((Control)dataGridView_0));
@@ -393,6 +420,7 @@ public sealed class MainForm : Form
 		}
 		smethod_3((Control)textBox_0, ApplicationSettings.class12_0.string_0);
 		Class171.smethod_284(this);
+		#if !MODDED
 		if (DateTime.Now.Subtract(ApplicationSettings.class12_0.dateTime_0).TotalDays >= 7.0)
 		{
 			ApplicationSettings.class12_0.dateTime_0 = DateTime.Now;
@@ -401,6 +429,7 @@ public sealed class MainForm : Form
 				Class171.smethod_401();
 			});
 		}
+		#endif
 		Class171.smethod_79(this);
 		ApplicationSettings.Save();
 	}
@@ -442,6 +471,10 @@ public sealed class MainForm : Form
 
 	internal void method_3(object sender, PaintEventArgs e)
 	{
+		if (ModdedAppearance.DrawBackground(e.Graphics, base.ClientRectangle))
+		{
+			return;
+		}
 		if (smethod_5((Form)this).IsEmpty)
 		{
 			return;
@@ -535,6 +568,8 @@ public sealed class MainForm : Form
 		Class171.smethod_239(gclass2_0);
 		smethod_24((Control)this);
 		Class171.smethod_284(this);
+		ModdedAppearance.Apply(this);
+		Invalidate();
 	}
 
 	internal void method_13(object sender, EventArgs e)
@@ -549,6 +584,7 @@ public sealed class MainForm : Form
 		{
 			smethod_3((Control)this, Class171.smethod_270(smethod_25(Class127.random_0, 10, 25)));
 		}
+		ModdedAppearance.ApplyWindowTitle(this);
 	}
 
 	internal void method_15(object sender, MouseEventArgs e)

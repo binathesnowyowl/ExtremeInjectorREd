@@ -1,6 +1,8 @@
 using System;
 using System.ComponentModel;
+#if !MODDED
 using System.Diagnostics;
+#endif
 using System.Reflection;
 using System.Windows.Forms;
 
@@ -27,6 +29,8 @@ internal sealed class AboutForm : Form
 	public AboutForm()
 	{
 		Class171.smethod_302(this);
+		ModdedAppearance.Apply(this);
+		ModdedAppearance.ApplyAboutCredit(this);
 		Version version_ = smethod_2(smethod_1(smethod_0()));
 		smethod_6((Control)label_0, smethod_5((object)smethod_3(version_), (object)".", (object)smethod_4(version_)));
 		if (smethod_7(version_) != 0)
@@ -34,11 +38,16 @@ internal sealed class AboutForm : Form
 			Label control_ = label_0;
 			smethod_6((Control)control_, smethod_5((object)smethod_8((Control)control_), (object)".", (object)smethod_7(version_)));
 		}
+		ModdedAppearance.ApplyVersionSuffix(label_0);
 	}
 
 	internal void method_0(object sender, LinkLabelLinkClickedEventArgs e)
 	{
+		#if MODDED
+		MessageBox.Show(this, "Network access is disabled in the MODDED build. Repository links are shown as text only and are never opened automatically.", "Extreme Injector Modded", MessageBoxButtons.OK, MessageBoxIcon.Information);
+		#else
 		smethod_9("https://github.com/master131/ExtremeInjector");
+		#endif
 	}
 
 	protected override void Dispose(bool disposing)
@@ -95,10 +104,12 @@ internal sealed class AboutForm : Form
 		return control_0.Text;
 	}
 
+	#if !MODDED
 	static Process smethod_9(string string_0)
 	{
 		return Process.Start(string_0);
 	}
+	#endif
 
 	static void smethod_10(IDisposable idisposable_0)
 	{

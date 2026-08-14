@@ -8,8 +8,10 @@ using System.Drawing.Drawing2D;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+#if !MODDED
 using System.Net;
 using System.Net.NetworkInformation;
+#endif
 using System.Reflection;
 using System.Reflection.Emit;
 using System.Resources;
@@ -315,6 +317,51 @@ internal sealed class Class171
 		{
 			return;
 		}
+		InjectionDebugger.Section("Inject — Begin");
+		InjectionDebugger.Detail("Target Process", gform0_0.gclass2_0 == null ? "<none>" : gform0_0.gclass2_0.method_2());
+		InjectionDebugger.Detail("Modules Queued", @class.class21_0.Length);
+		InjectionDebugger.Indent();
+		InjectionDebugger.Section("Options Snapshot");
+		{
+			InjectorOptions opts = ApplicationSettings.class12_0.class14_0;
+			InjectionDebugger.Detail("Injection Method (Enum4)", (int)opts.Enum4_0);
+			InjectionDebugger.Detail("Injection Method Label", InjectionDebuggerNames.MethodName(opts.Enum4_0));
+			InjectionDebugger.Detail("Auto Inject", opts.bool_0);
+			InjectionDebugger.Detail("Close on Inject", opts.bool_1);
+			InjectionDebugger.Detail("Stealth Inject", opts.bool_2);
+			InjectionDebugger.Detail("Erase PE", opts.bool_3);
+			InjectionDebugger.Detail("Hide Module", opts.bool_4);
+			InjectionDebugger.Detail("Inject Delay (ms)", opts.int_1);
+			InjectionDebugger.Detail("Delay Between (ms)", opts.int_2);
+			ManualMapAdvancedOptions adv = opts.class13_0;
+			InjectionDebugger.Detail("  ManualMap.HideFromDebugger", adv.HideFromDebugger);
+			InjectionDebugger.Detail("  ManualMap.ManualResolveImports", adv.ManualResolveImports);
+			InjectionDebugger.Detail("  ManualMap.DisableExceptionSupport", adv.DisableExceptionSupport);
+			InjectionDebugger.Detail("  ManualMap.DisableSEHValidation", adv.DisableSehValidation);
+#if MODDED
+			InjectionDebugger.Detail("Direct Syscalls", opts.UseDirectSyscalls);
+			InjectionDebugger.Detail("Debug Console Enabled", opts.EnableDebugConsole);
+#endif
+			InjectionDebugger.Detail("Scramble Preset (Enum3)", (int)ApplicationSettings.class12_0.class14_0.injectorScrambleOptions_0.Detect());
+			InjectionDebugger.Detail("Scramble Preset Label", InjectionDebuggerNames.PresetName(ApplicationSettings.class12_0.class14_0.injectorScrambleOptions_0.Detect()));
+			InjectionDebugger.Indent();
+			InjectorScrambleOptions scr = opts.injectorScrambleOptions_0;
+			InjectionDebugger.Detail("CreateNewEntryPoint", scr.CreateNewEntryPoint);
+			InjectionDebugger.Detail("InsertExtraSections", scr.InsertExtraSections);
+			InjectionDebugger.Detail("ModifyAssemblyCode", scr.ModifyAssemblyCode);
+			InjectionDebugger.Detail("ScrambleHeaderFields", scr.ScrambleHeaderFields);
+			InjectionDebugger.Detail("ModifyImportTable", scr.ModifyImportTable);
+			InjectionDebugger.Detail("RenameSections", scr.RenameSections);
+			InjectionDebugger.Detail("MoveRelocationTable", scr.MoveRelocationTable);
+			InjectionDebugger.Detail("RemoveDebugData", scr.RemoveDebugData);
+			InjectionDebugger.Detail("ShiftSectionData", scr.ShiftSectionData);
+			InjectionDebugger.Detail("RemoveUselessData", scr.RemoveUselessData);
+			InjectionDebugger.Detail("CreateFakeDebugDirectory", scr.CreateFakeDebugDirectory);
+			InjectionDebugger.Detail("ShiftSectionMemory", scr.ShiftSectionMemory);
+			InjectionDebugger.Detail("StripSectionCharacteristics", scr.StripSectionCharacteristics);
+			InjectionDebugger.Outdent();
+		}
+		InjectionDebugger.Outdent();
 		smethod_467(gform0_0.timer_0);
 		smethod_468(gform0_0.button_5, bool_0: false);
 		smethod_468(gform0_0.button_7, bool_0: false);
@@ -1038,8 +1085,15 @@ internal sealed class Class171
 	{
 		MainForm.Class22 closure8_0 = new MainForm.Class22();
 		closure8_0.class21_0 = class21_0;
+		InjectionDebugger.Section("smethod_37 — Export Routine");
+		InjectionDebugger.Detail("Module DLL", smethod_238(closure8_0.class21_0));
+		InjectionDebugger.Detail("Export name", closure8_0.class21_0.method_0().string_1);
+		InjectionDebugger.Detail("Remote base (for export lookup)", intptr_0);
+		InjectionDebugger.Detail("Calling convention", closure8_0.class21_0.method_0().callingConvention_0);
+		InjectionDebugger.Detail("Parameter count", closure8_0.class21_0.method_0().list_0 == null ? 0 : closure8_0.class21_0.method_0().list_0.Count);
 		if (smethod_297(gform0_0.gclass2_0))
 		{
+			InjectionDebugger.Line("!! Target process is no longer active. Export routine cannot run.");
 			throw smethod_479("The target process is no longer active.");
 		}
 		FileStream fileStream = smethod_512(smethod_238(closure8_0.class21_0), FileMode.Open, FileAccess.Read, FileShare.Read);
@@ -1131,7 +1185,9 @@ internal sealed class Class171
 		Class91 class5 = new Class91(gform0_0.gclass2_0);
 		try
 		{
-			return smethod_139(class5, class3);
+			bool exportResult = smethod_139(class5, class3);
+			InjectionDebugger.Detail("Export routine remote-call result", exportResult);
+			return exportResult;
 		}
 		finally
 		{
@@ -2342,7 +2398,11 @@ internal sealed class Class171
 		form3_0.label_0.Name = "statusLabel";
 		form3_0.label_0.Size = new Size(170, 15);
 		form3_0.label_0.TabIndex = 0;
+		#if MODDED
+		form3_0.label_0.Text = "Waiting for a local dependency package...";
+		#else
 		form3_0.label_0.Text = "Connecting to download link...";
+		#endif
 		form3_0.progressBar_0.Location = new Point(12, 29);
 		form3_0.progressBar_0.Name = "mainProgressBar";
 		form3_0.progressBar_0.Size = new Size(448, 23);
@@ -2358,7 +2418,11 @@ internal sealed class Class171
 		form3_0.MaximizeBox = false;
 		form3_0.MinimizeBox = false;
 		form3_0.Name = "DepedencyDownloadForm";
+		#if MODDED
+		form3_0.Text = "Offline Dependency Installer";
+		#else
 		form3_0.Text = "Dependency Downloader";
+		#endif
 		form3_0.FormClosing += new FormClosingEventHandler(form3_0.method_3);
 		form3_0.Load += new EventHandler(form3_0.method_2);
 		form3_0.ResumeLayout(performLayout: false);
@@ -3779,6 +3843,10 @@ internal sealed class Class171
 
 	internal static bool smethod_191(out string string_0)
 	{
+		#if MODDED
+		string_0 = null;
+		return false;
+		#else
 		string_0 = null;
 		try
 		{
@@ -3810,6 +3878,7 @@ internal sealed class Class171
 		{
 			return false;
 		}
+		#endif
 	}
 
 	internal static Class96.Class168 smethod_192(Type type_0, int int_0)
@@ -3975,7 +4044,11 @@ internal sealed class Class171
 		else if (smethod_332(gform0_0, class154_0.method_2(), string_2, string_3, bool_1, smethod_609("Microsoft Visual C++ {0} Runtime", (object)string_6)))
 		{
 			DependencyDownloaderForm form = new DependencyDownloaderForm();
+			#if MODDED
+			smethod_29(form, smethod_609("Microsoft Visual C++ {0} Runtime", (object)string_6), (string)null, smethod_451("vcredist_", smethod_19(class154_0) ? "x86" : "x64", ".exe"));
+			#else
 			smethod_29(form, string_0, string_1, smethod_451("vcredist_", smethod_19(class154_0) ? "x86" : "x64", ".exe"));
+			#endif
 			smethod_521((Form)form);
 		}
 	}
@@ -4151,6 +4224,9 @@ internal sealed class Class171
 
 	internal static bool smethod_212(ref IntPtr intptr_0, MainForm gform0_0, [Out] Enum3 enum3_0, string string_0)
 	{
+		InjectionDebugger.Section("smethod_212 — Inject DLL (dispatch)");
+		InjectionDebugger.Detail("Source DLL", string_0);
+		InjectionDebugger.Detail("Requested Scramble Preset", InjectionDebuggerNames.PresetName(enum3_0));
 		MainForm.Class30 @class = new MainForm.Class30();
 		@class.gform0_0 = gform0_0;
 		@class.string_0 = string_0;
@@ -4161,6 +4237,9 @@ internal sealed class Class171
 			Class154 class154_ = Class7.smethod_13(fileStream, @class.string_0, bool_0: false, Enum39.const_0);
 			if (smethod_19(class154_) != smethod_419(gform0_0.gclass2_0))
 			{
+				InjectionDebugger.Line("!! Architecture mismatch — DLL bitness does not match target process. Aborting this DLL.");
+				InjectionDebugger.Detail("DLL bitness", smethod_19(class154_) ? "32-bit" : "64-bit");
+				InjectionDebugger.Detail("Process bitness", smethod_419(gform0_0.gclass2_0) ? "32-bit" : "64-bit");
 				MainForm.Class29 closure8_0 = new MainForm.Class29();
 				closure8_0.class30_0 = @class;
 				closure8_0.string_0 = (smethod_19(class154_) ? "32-bit" : "64-bit");
@@ -4178,12 +4257,16 @@ internal sealed class Class171
 		}
 		InjectorOptions class14_ = ApplicationSettings.class12_0.class14_0;
 		string string_ = @class.string_0;
+		InjectionDebugger.Section("Stage DLL");
+		InjectionDebugger.Detail("Stealth Inject (random temp name)", class14_.bool_2);
 		if (class14_.bool_2)
 		{
 			@class.string_0 = smethod_146(".dll");
 		}
 		if (enum3_0 != Enum3.const_0)
 		{
+			InjectionDebugger.Line("Scramble preset active — producing scrambled copy of the DLL before injection.");
+			InjectionDebugger.Detail("Original staged path", string_);
 			if (smethod_604(string_, @class.string_0))
 			{
 				string text = smethod_584(smethod_523(@class.string_0), smethod_509(smethod_619(@class.string_0), "_Scrambled"));
@@ -4219,18 +4302,38 @@ internal sealed class Class171
 		Enum4 enum4_ = class14_.Enum4_0;
 		try
 		{
+			InjectionDebugger.Section("Run Injection Method");
+			InjectionDebugger.Detail("Selected Method", InjectionDebuggerNames.MethodName(enum4_));
+			InjectionDebugger.Detail("Staged DLL path", @class.string_0);
+			InjectionDebugger.Indent();
 			if (enum4_ == Enum4.const_4)
 			{
+				InjectionDebugger.Line("Branch: Manual Map (Class89). Mapping the image by hand instead of via the loader.");
+				InjectionDebugger.Detail("HideFromDebugger", class14_.class13_0.HideFromDebugger);
+				InjectionDebugger.Detail("DisableExceptionSupport", class14_.class13_0.DisableExceptionSupport);
+				InjectionDebugger.Detail("ManualResolveImports", class14_.class13_0.ManualResolveImports);
+				InjectionDebugger.Detail("DisableSEHValidation", class14_.class13_0.DisableSehValidation);
+				InjectionDebugger.Detail("Erase PE after map", class14_.bool_3);
+#if MODDED
+				InjectionDebugger.Detail("Direct syscalls in use", class14_.UseDirectSyscalls && Class127.bool_1);
+#endif
 				ManualMapAdvancedOptions class13_ = class14_.class13_0;
 				Class89 class2 = new Class89(gform0_0.gclass2_0);
 				try
 				{
+#if MODDED
+					if (class14_.UseDirectSyscalls && Class127.bool_1)
+					{
+						class2.method_7(DirectSyscallBackend.Instance);
+					}
+#endif
 					class2.HideFromDebugger = class13_.HideFromDebugger;
 					class2.method_25(class13_.DisableExceptionSupport);
 					class2.method_31(class13_.ManualResolveImports);
 					class2.method_27(class14_.bool_3);
 					class2.method_33(class13_.DisableSehValidation);
 					intptr_0 = class2.vmethod_7(@class.string_0);
+					InjectionDebugger.Detail("Manual Map — mapped base address", intptr_0);
 					if (class2.method_34() != null)
 					{
 						throw class2.method_34();
@@ -4246,11 +4349,26 @@ internal sealed class Class171
 			}
 			else
 			{
+				InjectionDebugger.Line("Branch: loader-based method via " + MainForm.dictionary_0[enum4_].Name + " (Class85 subclass).");
+				InjectionDebugger.Detail("HideFromDebugger", class14_.class13_0.HideFromDebugger);
+				InjectionDebugger.Detail("Erase PE after inject", class14_.bool_3);
+				InjectionDebugger.Detail("Hide Module after inject", class14_.bool_4);
+#if MODDED
+				InjectionDebugger.Detail("Direct syscalls in use", class14_.UseDirectSyscalls && Class127.bool_1);
+#endif
 				Class85 class3 = (Class85)smethod_623(MainForm.dictionary_0[enum4_], new object[1] { gform0_0.gclass2_0 });
+#if MODDED
+				if (class14_.UseDirectSyscalls && Class127.bool_1)
+				{
+					class3.method_7(DirectSyscallBackend.Instance);
+				}
+#endif
 				class3.HideFromDebugger = class14_.class13_0.HideFromDebugger;
 				intptr_0 = class3.vmethod_7(@class.string_0);
+				InjectionDebugger.Detail("Injected module base address", intptr_0);
 				if (class14_.bool_3)
 				{
+					InjectionDebugger.Line("Post-inject: Erasing PE headers from the injected module (Class94).");
 					try
 					{
 						Class94 class4 = new Class94(gform0_0.gclass2_0);
@@ -4268,17 +4386,20 @@ internal sealed class Class171
 					}
 					catch (Exception exception_)
 					{
+						InjectionDebugger.Failure("Erase PE", exception_);
 						smethod_157(gform0_0, smethod_451("An error occurred while erasing the PE for \"", smethod_542(string_), "\""), exception_);
 					}
 				}
 				if (class14_.bool_4)
 				{
+					InjectionDebugger.Line("Post-inject: Hiding the module from the PEB loader lists (Class129).");
 					try
 					{
 						smethod_322(new Class129(gform0_0.gclass2_0), intptr_0);
 					}
 					catch (Exception exception_2)
 					{
+						InjectionDebugger.Failure("Hide Module", exception_2);
 						smethod_157(gform0_0, smethod_451("An error occurred while hiding the module (", smethod_542(string_), ")."), exception_2);
 					}
 				}
@@ -4287,10 +4408,15 @@ internal sealed class Class171
 			{
 				throw smethod_624("The injection method used returned NULL (injection failed).");
 			}
+			InjectionDebugger.Outdent();
+			InjectionDebugger.Section("smethod_212 — Inject DLL (success)");
+			InjectionDebugger.Detail("Returned base address", intptr_0);
 			return true;
 		}
 		catch (Exception exception_3)
 		{
+			InjectionDebugger.Outdent();
+			InjectionDebugger.Failure("smethod_212 (inject)", exception_3);
 			smethod_157(gform0_0, smethod_596(new string[5]
 			{
 				"An error occurred while injecting \"",
@@ -4843,32 +4969,49 @@ internal sealed class Class171
 			if (smethod_426(string_0, "110"))
 			{
 				string string_2 = "2012";
+				#if MODDED
+				smethod_201((string)null, string_, string_0, class154_0, text, gform0_0, (string)null, flag2, (string)null, flag, string_2);
+				#else
 				string string_3 = "https://cdn.rawgit.com/master131/ExtremeInjector/398da9b1/VC/Microsoft%20Visual%20C%2B%2B%202012%20x86%20(Debug).zip";
 				string string_4 = "https://cdn.rawgit.com/master131/ExtremeInjector/398da9b1/VC/Microsoft%20Visual%20C%2B%2B%202012%20x64%20(Debug).zip";
 				string string_5 = "http://www.microsoft.com/download/details.aspx?id=30679";
 				smethod_201(string_5, string_, string_0, class154_0, text, gform0_0, string_3, flag2, string_4, flag, string_2);
+				#endif
 			}
 			else if (smethod_426(string_0, "120"))
 			{
 				string string_2 = "2013";
+				#if MODDED
+				smethod_201((string)null, string_, string_0, class154_0, text, gform0_0, (string)null, flag2, (string)null, flag, string_2);
+				#else
 				string string_3 = "https://cdn.rawgit.com/master131/ExtremeInjector/398da9b1/VC/Microsoft%20Visual%20C%2B%2B%202013%20x86%20(Debug).zip";
 				string string_4 = "https://cdn.rawgit.com/master131/ExtremeInjector/398da9b1/VC/Microsoft%20Visual%20C%2B%2B%202013%20x64%20(Debug).zip";
 				string string_5 = "http://www.microsoft.com/download/details.aspx?id=40784";
 				smethod_201(string_5, string_, string_0, class154_0, text, gform0_0, string_3, flag2, string_4, flag, string_2);
+				#endif
 			}
 			else if (smethod_426(string_0, "140"))
 			{
 				string string_2 = "2015";
+				#if MODDED
+				smethod_201((string)null, string_, string_0, class154_0, text, gform0_0, (string)null, flag2, (string)null, flag2, string_2);
+				#else
 				string string_3 = "https://cdn.rawgit.com/master131/ExtremeInjector/398da9b1/VC/Microsoft%20Visual%20C%2B%2B%202015%20x86%20(Debug).zip";
 				string string_4 = "https://cdn.rawgit.com/master131/ExtremeInjector/398da9b1/VC/Microsoft%20Visual%20C%2B%2B%202015%20x64%20(Debug).zip";
 				string string_5 = "https://www.microsoft.com/download/details.aspx?id=53840";
 				smethod_201(string_5, string_, string_0, class154_0, text, gform0_0, string_3, flag2, string_4, flag2, string_2);
+				#endif
 			}
 		}
 		else if (!flag2)
 		{
 			if (smethod_332(gform0_0, class154_0.method_2(), string_0, text, flag, "Microsoft Visual C++ 2010 Runtime"))
 			{
+				#if MODDED
+				DependencyDownloaderForm form = new DependencyDownloaderForm();
+				smethod_29(form, "Microsoft Visual C++ 2010 Runtime", (string)null, smethod_451("vcredist_", smethod_19(class154_0) ? "x86" : "x64", ".exe"));
+				smethod_521((Form)form);
+				#else
 				if (!smethod_19(class154_0))
 				{
 					smethod_630("http://www.microsoft.com/download/details.aspx?id=13523");
@@ -4877,12 +5020,17 @@ internal sealed class Class171
 				{
 					smethod_630("http://www.microsoft.com/download/details.aspx?id=8328");
 				}
+				#endif
 			}
 		}
 		else
 		{
+			#if MODDED
+			smethod_398(class154_0.method_2(), gform0_0, string_, (string)null, string_0);
+			#else
 			string string_6 = (smethod_19(class154_0) ? "https://cdn.rawgit.com/master131/ExtremeInjector/398da9b1/VC/Microsoft%20Visual%20C%2B%2B%202010%20x86%20(Debug).zip" : "https://cdn.rawgit.com/master131/ExtremeInjector/398da9b1/VC/Microsoft%20Visual%20C%2B%2B%202010%20x64%20(Debug).zip");
 			smethod_398(class154_0.method_2(), gform0_0, string_, string_6, string_0);
+			#endif
 		}
 	}
 
@@ -6194,6 +6342,41 @@ internal sealed class Class171
 	[DllImport("ntdll.dll", SetLastError = true)]
 	internal static extern uint NtQueryInformationThread(IntPtr intptr_0, Class124.ThreadInformationClass threadInformationClass, out Class124.Struct48 struct48_0, int int_0, out int int_1);
 
+#if MODDED
+	[DllImport("ntdll.dll", SetLastError = true)]
+	internal static extern uint NtQueueApcThread(IntPtr threadHandle, IntPtr apcRoutine, IntPtr arg1, IntPtr arg2, IntPtr arg3);
+
+	[DllImport("ntdll.dll", SetLastError = true)]
+	internal static extern uint NtTestAlert(IntPtr threadHandle);
+
+	internal static int PickApcCandidateThread(TargetProcess target)
+	{
+		List<ProcessThreadInfo> threads = EnumerateProcessThreads(target);
+		int fallback = 0;
+		foreach (ProcessThreadInfo t in threads)
+		{
+			if (fallback == 0)
+			{
+				fallback = t.GetThreadId();
+			}
+			NativeThreadInfo native = t.GetNativeThreadInfo();
+			if (native == null)
+			{
+				continue;
+			}
+			uint state = native.ThreadRecord.ThreadState;
+			uint reason = (uint)native.ThreadRecord.WaitReason;
+			// ThreadState.Waiting == 5, DelayExecution == 1, UserRequest == 8
+			// (see KTHREAD_STATE / _KWAIT_REASON).
+			if (state == 5u && (reason == 1u || reason == 8u))
+			{
+				return t.GetThreadId();
+			}
+		}
+		return fallback;
+	}
+#endif
+
 	internal static void smethod_289(SettingsForm gform2_0)
 	{
 		ComponentResourceManager componentResourceManager = smethod_564(smethod_449(typeof(SettingsForm).TypeHandle));
@@ -6254,13 +6437,16 @@ internal sealed class Class171
 		gform2_0.button_0.Click += new EventHandler(gform2_0.method_4);
 		gform2_0.comboBox_0.DropDownStyle = ComboBoxStyle.DropDownList;
 		gform2_0.comboBox_0.FormattingEnabled = true;
-		gform2_0.comboBox_0.Items.AddRange(new object[5]
+		gform2_0.comboBox_0.Items.AddRange(new object[]
 		{
 			"Standard Injection",
 			"Thread Hijacking",
 			"LdrLoadDll Stub",
 			"LdrpLoadDll Stub",
-			"Manual Map"
+			"Manual Map",
+#if MODDED
+			"APC Injection"
+#endif
 		});
 		gform2_0.comboBox_0.Location = new Point(9, 21);
 		gform2_0.comboBox_0.Name = "injectionMethodComboBox";
@@ -6879,9 +7065,16 @@ internal sealed class Class171
 		form1_0.linkLabel_0.Size = new Size(305, 21);
 		form1_0.linkLabel_0.TabIndex = 4;
 		form1_0.linkLabel_0.TabStop = true;
+		#if MODDED
+		form1_0.linkLabel_0.Text = "Offline build - network links disabled";
+		form1_0.linkLabel_0.TabStop = false;
+		#else
 		form1_0.linkLabel_0.Text = "Report Issues && Donate";
+		#endif
 		form1_0.linkLabel_0.TextAlign = ContentAlignment.MiddleCenter;
+		#if !MODDED
 		form1_0.linkLabel_0.LinkClicked += new LinkLabelLinkClickedEventHandler(form1_0.method_0);
+		#endif
 		form1_0.label_4.Font = new Font("Segoe UI", 8.75f);
 		form1_0.label_4.Location = new Point(0, 167);
 		form1_0.label_4.Name = "copyrightLabel";
@@ -7490,6 +7683,21 @@ internal sealed class Class171
 
 	internal static bool smethod_332(MainForm gform0_0, string string_0, string string_1, string string_2, bool bool_0, string string_3)
 	{
+		#if MODDED
+		string problem = bool_0
+			? smethod_596(new string[7]
+			{
+				"The DLL you have selected, \"", string_0, "\" requires \"", string_1,
+				"\", but an incompatible copy is installed at \"", string_2, "\"."
+			})
+			: smethod_596(new string[5]
+			{
+				"The DLL you have selected, \"", string_0, "\" requires \"", string_1, "\", but it is not installed."
+			});
+		return smethod_469((IWin32Window)gform0_0,
+			problem + "\n\nThe MODDED build has no network access. Would you like to select a previously downloaded offline package for " + string_3 + " now?",
+			"Extreme Injector v3", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation) == DialogResult.Yes;
+		#else
 		if (bool_0)
 		{
 			if (smethod_469((IWin32Window)gform0_0, smethod_596(new string[11]
@@ -7516,6 +7724,7 @@ internal sealed class Class171
 			return false;
 		}
 		return true;
+		#endif
 	}
 
 	internal static uint smethod_333(Class62 class62_0)
@@ -7523,6 +7732,7 @@ internal sealed class Class171
 		return smethod_187((Class56)class62_0).uint_1;
 	}
 
+	#if !MODDED
 	internal static void smethod_334(CookieWebClient class20_0, WebResponse webResponse_0)
 	{
 		if (webResponse_0 is HttpWebResponse httpWebResponse_)
@@ -7531,6 +7741,7 @@ internal sealed class Class171
 			smethod_685(class20_0.GetCookieContainer(), cookieCollection_);
 		}
 	}
+	#endif
 
 	internal static bool smethod_335(string string_0, int int_0, byte[] byte_0)
 	{
@@ -7942,7 +8153,11 @@ internal sealed class Class171
 		if (smethod_332(gform0_0, class154_0.method_2(), string_0, text, bool_0: false, "DirectX 9 Runtime"))
 		{
 			DependencyDownloaderForm form = new DependencyDownloaderForm();
+			#if MODDED
+			smethod_29(form, "DirectX End-User Runtimes (June 2010)", (string)null, "DXSETUP.exe");
+			#else
 			smethod_29(form, "https://www.microsoft.com/download/details.aspx?id=35", (string)null, "dxwebsetup.exe");
+			#endif
 			smethod_521((Form)form);
 		}
 	}
@@ -9141,6 +9356,27 @@ internal sealed class Class171
 
 	internal static void smethod_398(string string_0, MainForm gform0_0, string string_1, string string_2, string string_3)
 	{
+		#if MODDED
+		DialogResult result = smethod_469((IWin32Window)gform0_0, smethod_596(new string[5]
+		{
+			"The DLL you have selected, \"",
+			string_0, "\" requires \"",
+			string_3, "\" in order to work properly. The MODDED build never downloads dependencies. Obtain the correct file manually from a trusted source, then choose 'Yes' to select that local file or 'No' to ignore it."
+		}), "Extreme Injector v3", MessageBoxButtons.YesNo, MessageBoxIcon.Exclamation);
+		if (result == DialogResult.Yes)
+		{
+			if (smethod_267())
+			{
+				DependencyDownloaderForm form = new DependencyDownloaderForm();
+				smethod_50(form, string_3, string_1);
+				smethod_521((Form)form);
+			}
+			else
+			{
+				smethod_469((IWin32Window)gform0_0, "Restart Extreme Injector as an administrator so it can copy the selected local file to the required Windows directory.", "Extreme Injector v3", MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+			}
+		}
+		#else
 		switch (smethod_469((IWin32Window)gform0_0, smethod_596(new string[5]
 		{
 			"The DLL you have selected, \"",
@@ -9165,6 +9401,7 @@ internal sealed class Class171
 			smethod_630(string_2);
 			break;
 		}
+		#endif
 	}
 
 	internal static void smethod_399(ProcessToolsForm form4_0)
@@ -9389,10 +9626,14 @@ internal sealed class Class171
 
 	internal static void smethod_401()
 	{
+		#if MODDED
+		return;
+		#else
 		if (smethod_191(out string string_))
 		{
 			smethod_698(smethod_451("A new version of Extreme Injector has been detected (v", string_, ").\n\nTo obtain the latest version either visit the place where you downloaded the injector or head over to Github:\n\nhttps://github.com/master131/ExtremeInjector"), "Extreme Injector v3", MessageBoxButtons.OK, MessageBoxIcon.Asterisk);
 		}
+		#endif
 	}
 
 	internal static bool smethod_402(Class119 class119_0)
@@ -11219,6 +11460,7 @@ internal sealed class Class171
 		return new StringBuilder();
 	}
 
+	#if !MODDED
 	internal static bool smethod_600()
 	{
 		return NetworkInterface.GetIsNetworkAvailable();
@@ -11228,6 +11470,7 @@ internal sealed class Class171
 	{
 		return webClient_0.DownloadString(string_0);
 	}
+	#endif
 
 	internal static Assembly smethod_602()
 	{
@@ -11369,10 +11612,12 @@ internal sealed class Class171
 		return string_0.StartsWith(string_1, stringComparison_0);
 	}
 
+	#if !MODDED
 	internal static Process smethod_630(string string_0)
 	{
 		return Process.Start(string_0);
 	}
+	#endif
 
 	internal static bool smethod_631(Type type_0, Type type_1)
 	{
@@ -11639,6 +11884,7 @@ internal sealed class Class171
 		dataGridView_0.EditMode = dataGridViewEditMode_0;
 	}
 
+	#if !MODDED
 	internal static CookieCollection smethod_684(HttpWebResponse httpWebResponse_0)
 	{
 		return httpWebResponse_0.Cookies;
@@ -11648,6 +11894,7 @@ internal sealed class Class171
 	{
 		cookieContainer_0.Add(cookieCollection_0);
 	}
+	#endif
 
 	internal static ComboBox.ObjectCollection smethod_686(ComboBox comboBox_0)
 	{

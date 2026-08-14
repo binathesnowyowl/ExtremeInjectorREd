@@ -1,3 +1,4 @@
+#if !MODDED
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -411,6 +412,7 @@ internal sealed class DependencyDownloaderForm : Form
 	public DependencyDownloaderForm()
 	{
 		Class171.smethod_113(this);
+		ModdedAppearance.Apply(this);
 		smethod_0((WebClient)class20_0, new DownloadDataCompletedEventHandler(method_1));
 		smethod_1((WebClient)class20_0, new DownloadProgressChangedEventHandler(method_0));
 	}
@@ -661,3 +663,4 @@ internal sealed class DependencyDownloaderForm : Form
 		return Process.Start(string_3);
 	}
 }
+#endif

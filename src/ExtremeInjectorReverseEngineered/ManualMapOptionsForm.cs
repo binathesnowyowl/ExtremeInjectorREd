@@ -21,6 +21,7 @@ internal sealed class ManualMapOptionsForm : Form
 	public ManualMapOptionsForm()
 	{
 		Class171.smethod_228(this);
+		ModdedAppearance.Apply(this);
 		smethod_0(checkBox_2, ApplicationSettings.class12_0.class14_0.class13_0.HideFromDebugger);
 		smethod_0(checkBox_1, ApplicationSettings.class12_0.class14_0.class13_0.ManualResolveImports);
 		smethod_0(checkBox_0, ApplicationSettings.class12_0.class14_0.class13_0.DisableExceptionSupport);

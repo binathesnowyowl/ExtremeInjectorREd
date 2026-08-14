@@ -22,6 +22,8 @@ internal sealed class Class90 : Class85
 
 	public override IntPtr vmethod_7(string string_0)
 	{
+		InjectionDebugger.Section("Class90.vmethod_7 — Thread Hijacking (SetThreadContext + resume)");
+		InjectionDebugger.Detail("DLL path", string_0);
 		if (Class127.bool_0 && !Class127.bool_1)
 		{
 			throw smethod_7("Thread hijack is not supported on 64-bit versions of XP.");
@@ -45,12 +47,15 @@ internal sealed class Class90 : Class85
 				{
 					throw smethod_14("Unable to find the GetLastError function inside the specified process.");
 				}
+				InjectionDebugger.Detail("LoadLibraryW address", intPtr);
+				InjectionDebugger.Detail("GetLastError address", intPtr2);
 				List<ProcessThreadInfo> list = Class171.EnumerateProcessThreads(method_19());
 				if (list.Count == 0)
 				{
 					throw smethod_15("There are no valid threads to hijack.");
 				}
 				ProcessThreadInfo @class = list[0];
+				InjectionDebugger.Detail("Thread to hijack (tid)", @class.GetThreadId());
 				Class124.Enum31 @enum = Class124.Enum31.flag_1 | Class124.Enum31.flag_2 | Class124.Enum31.flag_3;
 				if (Class127.bool_0 && Class171.smethod_419(method_19()))
 				{
@@ -61,18 +66,22 @@ internal sealed class Class90 : Class85
 				{
 					throw smethod_13("Unable to open the main thread of the specified process.");
 				}
+				InjectionDebugger.Detail("Opened thread handle", intPtr3);
 				if (Class171.SuspendThread(intPtr3) != -1)
 				{
+					InjectionDebugger.Line("Thread suspended — capturing context and writing the LoadLibraryW trampoline.");
 					byte[] byte_ = smethod_18(smethod_16(), smethod_17(string_0, "\u0000"));
 					int int_;
 					int int_2;
 					int int_3;
 					IntPtr intptr_ = ((!Class171.smethod_419(method_19())) ? method_25(intPtr3, intPtr, intPtr2, byte_, out int_, out int_2, out int_3) : method_24(intPtr3, intPtr, intPtr2, byte_, out int_, out int_2, out int_3));
+					InjectionDebugger.Detail("Trampoline base", intptr_);
 					if (Class171.ResumeThread(intPtr3) == -1)
 					{
 						Class171.smethod_108((Class83)this, intPtr3);
 						throw smethod_13("Unable to resume the main thread of the specified process, it may be in a corrupt/broken state now.");
 					}
+					InjectionDebugger.Line("Thread resumed — waiting for the hijacked LoadLibraryW call to complete...");
 					bool flag;
 					while (!(flag = Class171.smethod_297(method_19())) && method_11<uint>(intptr_.smethod_8(int_)) == 0)
 					{
@@ -83,6 +92,7 @@ internal sealed class Class90 : Class85
 						throw smethod_20("The target process exited before injection could complete.");
 					}
 					int num = method_11<int>(intptr_.smethod_8(int_3));
+					InjectionDebugger.Detail("GetLastError from hijacked call", num);
 					if (num != 0)
 					{
 						vmethod_6(intptr_);
@@ -90,6 +100,7 @@ internal sealed class Class90 : Class85
 						throw smethod_22("LoadLibrary returned NULL in the target process.", (Exception)smethod_21(num));
 					}
 					IntPtr result = (Class171.smethod_419(method_19()) ? ((IntPtr)method_11<uint>(intptr_.smethod_8(int_2))) : method_11<IntPtr>(intptr_.smethod_8(int_2)));
+					InjectionDebugger.Detail("Loaded module base address", result);
 					vmethod_6(intptr_);
 					Class171.smethod_108((Class83)this, intPtr3);
 					return result;
